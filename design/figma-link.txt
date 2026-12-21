@@ -1,0 +1,3 @@
+# Link Figma / Canva thiết kế giao diện nhóm GeoAtlas
+FIGMA_URL=https://www.figma.com/
+CANVA_URL=
