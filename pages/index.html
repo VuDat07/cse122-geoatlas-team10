@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GeoAtlas — Hệ thống hỗ trợ giảng dạy & học tập Địa lý THPT</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GeoAtlas</span>
+      </a>
+      <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+      <nav aria-label="Điều hướng chính">
+        <ul id="nav-menu" class="nav-links">
+          <li><a href="index.html" class="active">Trang chủ</a></li>
+          <li><a href="visitor-preview.html">Bản đồ mẫu</a></li>
+          <li><a href="student-dashboard.html">Học sinh</a></li>
+          <li><a href="register.html" class="btn btn-primary">Đăng ký</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-tag">Địa lý THPT trực quan · BTL-10 CSE122</span>
+      <h1>Khám phá Bản đồ Tương tác &amp; Lớp chồng Khí hậu – Địa hình</h1>
+      <p>Giúp học sinh nắm vững đặc điểm từng vùng kinh tế - tự nhiên qua bản đồ số SVG, lớp chồng thông tin và quiz ôn tập có hình ảnh.</p>
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+        <a href="visitor-preview.html" class="btn btn-white">Xem bản đồ mẫu →</a>
+        <a href="student-dashboard.html" class="btn btn-secondary">Vào không gian Học sinh</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="regions-heading">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
+        <h2 id="regions-heading">Vùng địa lý nổi bật</h2>
+        <div class="role-switcher">
+          <label for="role-switcher-select">Chuyển nhanh vai trò:</label>
+          <select id="role-switcher-select" class="form-control" style="width:auto;">
+            <option value="index.html" selected>Khách (Visitor)</option>
+            <option value="student-dashboard.html">Học sinh (Student)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="home-regions-list" class="grid grid-3">
+        <!-- Render động bằng JavaScript từ geo-store.js -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    GeoAtlas · BTL-10 CSE122 · Phụ trách Khách &amp; Học sinh: Lợi (SV1)
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/geo-store.js"></script>
+  <script src="../js/modules/visitor.js"></script>
+</body>
+</html>
