@@ -1,3 +1,8 @@
-# Link Figma / Canva thiết kế giao diện nhóm GeoAtlas
+# Link Figma / Canva thiết kế giao diện nhóm GeoAtlas (BTL-10)
 FIGMA_URL=https://www.figma.com/
 CANVA_URL=
+
+# Checklist chuẩn bị cho TASK-03 (Mockup 16 màn hình):
+# 1. Design System (Colors, Typography, Buttons, Cards, Navbar, Sidebar, States: Loading/Empty/Error)
+# 2. Sitemap & User Flow (Khách, Học sinh, Giáo viên, Admin)
+# 3. 16 màn hình Desktop + bản Responsive (Mobile/Tablet)
