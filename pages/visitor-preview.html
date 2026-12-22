@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview Bản đồ mẫu — GeoAtlas</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GeoAtlas</span>
+      </a>
+      <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+      <nav aria-label="Điều hướng chính">
+        <ul id="nav-menu" class="nav-links">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="visitor-preview.html" class="active">Bản đồ mẫu</a></li>
+          <li><a href="student-dashboard.html">Học sinh</a></li>
+          <li><a href="register.html" class="btn btn-primary">Đăng ký</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Preview bản đồ mẫu công khai</h1>
+    <p style="color:var(--color-muted); margin-bottom:1rem;">Chọn vùng hoặc click trực tiếp vào một địa danh trên bản đồ để xem đặc điểm tự nhiên.</p>
+
+    <section class="filter-bar" aria-label="Bộ lọc bản đồ mẫu">
+      <div class="form-group">
+        <label for="preview-region-filter">Lọc theo vùng địa lý</label>
+        <select id="preview-region-filter" class="form-control">
+          <option value="all">Tất cả các vùng</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="preview-search">Tìm địa danh</label>
+        <input id="preview-search" type="search" class="form-control" placeholder="Nhập tên địa danh (vd: Đà Lạt)...">
+      </div>
+      <button type="button" id="btn-simulate-error" class="btn btn-outline">Giả lập lỗi API</button>
+    </section>
+
+    <div id="preview-state-container"></div>
+
+    <section id="preview-workspace" class="grid grid-map">
+      <article class="map-stage" aria-label="Bản đồ SVG mẫu">
+        <h2 style="font-size:1rem; margin-bottom:0.5rem;">Bản đồ Việt Nam thu gọn (Click điểm đánh dấu)</h2>
+        <svg id="preview-svg-map" class="map-svg" viewBox="0 0 400 340" role="img" aria-label="Bản đồ mẫu các vùng địa lý Việt Nam">
+          <path d="M165,25 L255,40 L240,105 L285,180 L265,245 L185,315 L125,290 L165,225 L190,145 L155,75 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="2"></path>
+          <g id="preview-pins-layer"></g>
+        </svg>
+      </article>
+
+      <aside class="card" aria-live="polite">
+        <h2>Chi tiết địa danh</h2>
+        <div id="preview-place-detail">
+          <p style="color:var(--color-muted);">Hãy click vào một điểm xanh trên bản đồ để xem thông tin chi tiết.</p>
+        </div>
+        <hr style="border:0; border-top:1px solid var(--color-border); margin:1rem 0;">
+        <a href="register.html" class="btn btn-primary" style="width:100%;">Đăng ký để mở khóa Lớp chồng &amp; Quiz</a>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    GeoAtlas · BTL-10 CSE122 · Trang Preview Bản đồ mẫu (Khách)
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/geo-store.js"></script>
+  <script src="../js/modules/visitor.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz ôn tập Địa lý — GeoAtlas</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar-menu" class="sidebar" aria-label="Menu Học sinh">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GeoAtlas</span>
+      </a>
+      <p class="sidebar-role">Không gian Học sinh</p>
+      <nav aria-label="Điều hướng học sinh">
+        <ul class="sidebar-nav">
+          <li><a href="student-dashboard.html">Dashboard</a></li>
+          <li><a href="student-map.html">Bản đồ tương tác</a></li>
+          <li><a href="student-layers.html">Lớp chồng thông tin</a></li>
+          <li><a href="student-quiz.html" class="active">Quiz ôn tập</a></li>
+          <li><a href="student-submission.html">Nộp bài tập</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="app-main">
+      <header class="app-header">
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+          <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="sidebar-menu">Menu</button>
+          <div class="breadcrumb">GeoAtlas / Học sinh / <strong>Quiz ôn tập</strong></div>
+        </div>
+        <div class="role-switcher">
+          <label for="role-switcher-select">Chuyển vai trò:</label>
+          <select id="role-switcher-select" class="form-control" style="width:auto;">
+            <option value="student-quiz.html" selected>Học sinh (12A3)</option>
+            <option value="index.html">Khách (Visitor)</option>
+          </select>
+        </div>
+      </header>
+
+      <main class="container" style="max-width:860px;">
+        <h1>Quiz ôn tập Địa lý có hình ảnh</h1>
+
+        <section id="quiz-card" class="card" aria-live="polite">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+            <span id="quiz-progress" class="badge badge-info">Câu 1 / 3</span>
+            <span id="quiz-score-live" style="font-weight:600; color:var(--color-primary);">Điểm: 0</span>
+          </div>
+
+          <h2 id="quiz-question-text" style="font-size:1.15rem;">Đang tải câu hỏi...</h2>
+
+          <figure style="margin:1rem 0; padding:1rem; background:#f0fdf4; border:1px solid var(--color-border); border-radius:var(--radius-sm); text-align:center;">
+            <svg viewBox="0 0 320 120" width="320" height="120" style="margin:0 auto;" role="img" aria-label="Lược đồ minh họa câu hỏi Địa lý">
+              <rect x="8" y="8" width="304" height="104" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"></rect>
+              <path d="M50,90 Q110,30 160,65 T270,40" fill="none" stroke="#166534" stroke-width="3"></path>
+              <circle cx="160" cy="65" r="7" fill="#d97706"></circle>
+            </svg>
+            <figcaption id="quiz-diagram-caption" style="margin-top:0.5rem; font-size:0.875rem; color:var(--color-primary); font-weight:600;"></figcaption>
+          </figure>
+
+          <div id="quiz-options-list"></div>
+
+          <div id="quiz-explanation" class="state-box hidden" style="text-align:left; margin-top:1rem; border-style:solid;"></div>
+
+          <div style="display:flex; gap:0.75rem; margin-top:1rem; flex-wrap:wrap;">
+            <button type="button" id="btn-quiz-check" class="btn btn-primary" disabled>Kiểm tra đáp án</button>
+            <button type="button" id="btn-quiz-next" class="btn btn-secondary hidden">Câu tiếp theo →</button>
+          </div>
+        </section>
+
+        <section id="quiz-summary" class="card hidden" style="text-align:center; margin-top:1.25rem;">
+          <h2>Hoàn thành Quiz ôn tập!</h2>
+          <p id="quiz-final-text" style="font-size:1.15rem; font-weight:700; color:var(--color-primary);"></p>
+          <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap;">
+            <button type="button" id="btn-quiz-retry" class="btn btn-primary">Làm lại Quiz</button>
+            <a href="student-dashboard.html" class="btn btn-secondary">Về Dashboard xem điểm</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        GeoAtlas · BTL-10 CSE122 · Quiz ôn tập Địa lý (Lợi - SV1)
+      </footer>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/geo-store.js"></script>
+  <script src="../js/modules/student-quiz.js"></script>
+</body>
+</html>

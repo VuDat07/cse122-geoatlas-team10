@@ -1,39 +1,12 @@
 {
-  "users": [
-    { "id": 1, "name": "Nguyễn Văn An", "email": "an.nv@school.edu.vn", "role": "student", "class": "12A3", "avgScore": 8.2, "status": "active", "createdAt": "2026-12-01T08:00:00Z" },
-    { "id": 2, "name": "Trần Thị Bình", "email": "binh.tt@school.edu.vn", "role": "teacher", "class": "12A3", "avgScore": 0, "status": "active", "createdAt": "2026-12-01T08:00:00Z" },
-    { "id": 3, "name": "Vũ Đạt", "email": "dat.v@school.edu.vn", "role": "admin", "class": "ALL", "avgScore": 0, "status": "active", "createdAt": "2026-12-01T08:00:00Z" }
-  ],
-  "regions": [
-    { "id": 1, "name": "Tây Nguyên", "desc": "Cao nguyên badan, khí hậu mát mẻ theo độ cao, thế mạnh cây công nghiệp." },
-    { "id": 2, "name": "Đồng bằng sông Hồng", "desc": "Đồng bằng châu thổ màu mỡ, mật độ dân số cao, thâm canh lúa nước." }
-  ],
-  "places": [
-    { "id": 1, "regionId": 1, "name": "Đà Lạt", "lat": 11.94, "lng": 108.44, "desc": "Khí hậu ôn hòa quanh năm.", "image": "dalat.jpg" },
-    { "id": 2, "regionId": 2, "name": "Hà Nội", "lat": 21.03, "lng": 105.85, "desc": "Trung tâm Đồng bằng sông Hồng.", "image": "hanoi.jpg" }
-  ],
-  "mapLayers": [
-    { "id": 1, "code": "climate", "name": "Khí hậu", "color": "#ff9800" },
-    { "id": 2, "code": "terrain", "name": "Địa hình", "color": "#8bc34a" },
-    { "id": 3, "code": "population", "name": "Dân cư", "color": "#2196f3" },
-    { "id": 4, "code": "economy", "name": "Kinh tế", "color": "#9c27b0" }
-  ],
-  "layerData": [
-    { "id": 1, "layerId": 1, "placeId": 1, "value": "Nhiệt đới gió mùa trên cao, mát mẻ (18-21C)" }
-  ],
-  "lessons": [
-    { "id": 1, "title": "Tự nhiên và kinh tế vùng Tây Nguyên", "regionId": 1, "content": "Phân tích quan hệ địa hình - khí hậu - kinh tế.", "layerIds": [1, 2, 4] }
-  ],
-  "quizQuestions": [
-    { "id": 1, "regionId": 1, "question": "Loại đất chủ yếu ở Tây Nguyên là gì?", "image": "taynguyen-soil.jpg", "options": ["Đất phù sa", "Đất feralit trên đá badan", "Đất mặn", "Đất xám"], "answerIndex": 1, "explanation": "Đất đỏ badan thích hợp cây công nghiệp lâu năm." }
-  ],
-  "quizResults": [
-    { "id": 1, "userId": 1, "regionId": 1, "score": 8, "total": 10, "completedAt": "2026-12-05T14:00:00Z" }
-  ],
-  "assignments": [
-    { "id": 1, "title": "Phân tích lớp chồng khí hậu - địa hình Tây Nguyên", "regionId": 1, "teacherId": 2, "dueDate": "2026-12-30T23:59:00Z", "status": "open" }
-  ],
-  "submissions": [
-    { "id": 1, "assignmentId": 1, "studentId": 1, "content": "Cao nguyên trên 1000m giúp khí hậu mát mẻ.", "score": 8.5, "feedback": "Tốt.", "status": "graded", "submittedAt": "2026-12-10T16:00:00Z" }
-  ]
+  "users": [],
+  "regions": [],
+  "places": [],
+  "mapLayers": [],
+  "layerData": [],
+  "lessons": [],
+  "quizQuestions": [],
+  "quizResults": [],
+  "assignments": [],
+  "submissions": []
 }

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nộp bài tập — GeoAtlas</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar-menu" class="sidebar" aria-label="Menu Học sinh">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GeoAtlas</span>
+      </a>
+      <p class="sidebar-role">Không gian Học sinh</p>
+      <nav aria-label="Điều hướng học sinh">
+        <ul class="sidebar-nav">
+          <li><a href="student-dashboard.html">Dashboard</a></li>
+          <li><a href="student-map.html">Bản đồ tương tác</a></li>
+          <li><a href="student-layers.html">Lớp chồng thông tin</a></li>
+          <li><a href="student-quiz.html">Quiz ôn tập</a></li>
+          <li><a href="student-submission.html" class="active">Nộp bài tập</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="app-main">
+      <header class="app-header">
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+          <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="sidebar-menu">Menu</button>
+          <div class="breadcrumb">GeoAtlas / Học sinh / <strong>Nộp bài tập</strong></div>
+        </div>
+        <div class="role-switcher">
+          <label for="role-switcher-select">Chuyển vai trò:</label>
+          <select id="role-switcher-select" class="form-control" style="width:auto;">
+            <option value="student-submission.html" selected>Học sinh (12A3)</option>
+            <option value="index.html">Khách (Visitor)</option>
+          </select>
+        </div>
+      </header>
+
+      <main class="container">
+        <h1>Nộp bài tập &amp; Xem phản hồi</h1>
+
+        <section class="filter-bar" aria-label="Lọc bài tập">
+          <div class="form-group">
+            <label for="sub-filter-status">Trạng thái bài tập</label>
+            <select id="sub-filter-status" class="form-control">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="Pending">Chờ nộp (Pending)</option>
+              <option value="Completed">Đã nộp / Đã chấm (Completed)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="sub-search">Tìm tên bài tập</label>
+            <input id="sub-search" type="search" class="form-control" placeholder="Nhập từ khóa...">
+          </div>
+        </section>
+
+        <section class="grid grid-map">
+          <div id="assignments-container"></div>
+
+          <aside class="card" aria-labelledby="submit-form-title">
+            <h2 id="submit-form-title">Biểu mẫu nộp bài</h2>
+            <p id="selected-assign-label" style="color:var(--color-muted); font-size:0.875rem;">Chọn một bài tập bên trái để nộp bài.</p>
+
+            <form id="submission-form" novalidate>
+              <input type="hidden" id="sub-assign-id">
+              <div class="form-group">
+                <label for="sub-content">Nội dung phân tích Địa lý <span aria-hidden="true">*</span></label>
+                <textarea id="sub-content" class="form-control" rows="5" required minlength="20" placeholder="Nhập tối thiểu 20 ký tự phân tích đặc điểm vùng, khí hậu, kinh tế..."></textarea>
+                <span id="err-sub-content" class="field-error" role="alert"></span>
+              </div>
+              <div class="form-group">
+                <label for="sub-link">Liên kết bản đồ / tài liệu đính kèm (tùy chọn)</label>
+                <input id="sub-link" type="url" class="form-control" placeholder="https://...">
+              </div>
+              <button type="submit" id="sub-submit-btn" class="btn btn-primary" style="width:100%;" disabled>Nộp bài tập</button>
+            </form>
+          </aside>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        GeoAtlas · BTL-10 CSE122 · Trang Nộp bài tập Học sinh (Lợi - SV1)
+      </footer>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/geo-store.js"></script>
+  <script src="../js/modules/student-submission.js"></script>
+</body>
+</html>

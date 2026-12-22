@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Học sinh — GeoAtlas</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar-menu" class="sidebar" aria-label="Menu Học sinh">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GeoAtlas</span>
+      </a>
+      <p class="sidebar-role">Không gian Học sinh</p>
+      <nav aria-label="Điều hướng học sinh">
+        <ul class="sidebar-nav">
+          <li><a href="student-dashboard.html" class="active">Dashboard</a></li>
+          <li><a href="student-map.html">Bản đồ tương tác</a></li>
+          <li><a href="student-layers.html">Lớp chồng thông tin</a></li>
+          <li><a href="student-quiz.html">Quiz ôn tập</a></li>
+          <li><a href="student-submission.html">Nộp bài tập</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="app-main">
+      <header class="app-header">
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+          <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="sidebar-menu">Menu</button>
+          <div class="breadcrumb">GeoAtlas / Học sinh / <strong>Dashboard</strong></div>
+        </div>
+        <div class="role-switcher">
+          <label for="role-switcher-select">Chuyển vai trò:</label>
+          <select id="role-switcher-select" class="form-control" style="width:auto;">
+            <option value="student-dashboard.html" selected>Học sinh (12A3)</option>
+            <option value="index.html">Khách (Visitor)</option>
+          </select>
+        </div>
+      </header>
+
+      <main class="container">
+        <h1>Tổng quan học tập Địa lý</h1>
+        <p style="color:var(--color-muted); margin-bottom:1.25rem;">Theo dõi tiến độ các vùng địa lý, kết quả quiz và bài tập được giao.</p>
+
+        <section class="grid grid-4" aria-label="Chỉ số học tập" style="margin-bottom:1.5rem;">
+          <article class="card">
+            <div class="kpi-label">Vùng địa lý</div>
+            <div id="kpi-regions" class="kpi-value">3 vùng</div>
+          </article>
+          <article class="card">
+            <div class="kpi-label">Lượt làm Quiz</div>
+            <div id="kpi-quizzes" class="kpi-value">0 lượt</div>
+          </article>
+          <article class="card">
+            <div class="kpi-label">Điểm Quiz gần nhất</div>
+            <div id="kpi-last-score" class="kpi-value">--</div>
+          </article>
+          <article class="card">
+            <div class="kpi-label">Bài tập chờ nộp</div>
+            <div id="kpi-pending" class="kpi-value">0 bài</div>
+          </article>
+        </section>
+
+        <section class="grid grid-2">
+          <article class="card">
+            <h2>Vùng đang học</h2>
+            <div id="dash-regions-list" style="margin-top:0.75rem;"></div>
+          </article>
+          <article class="card">
+            <h2>Bài tập cần hoàn thành</h2>
+            <div id="dash-assignments-list" style="margin-top:0.75rem;"></div>
+          </article>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        GeoAtlas · BTL-10 CSE122 · Dashboard Học sinh (Lợi - SV1)
+      </footer>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/geo-store.js"></script>
+  <script src="../js/modules/student-submission.js"></script>
+</body>
+</html>
