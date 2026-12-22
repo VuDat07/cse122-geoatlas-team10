@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng ký tài khoản — GeoAtlas</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GeoAtlas</span>
+      </a>
+      <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+      <nav aria-label="Điều hướng chính">
+        <ul id="nav-menu" class="nav-links">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="visitor-preview.html">Bản đồ mẫu</a></li>
+          <li><a href="student-dashboard.html">Học sinh</a></li>
+          <li><a href="register.html" class="active btn btn-primary">Đăng ký</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="max-width:560px;">
+    <section class="card" aria-labelledby="reg-title">
+      <h1 id="reg-title">Tạo tài khoản GeoAtlas</h1>
+      <p style="color:var(--color-muted); margin-bottom:1.25rem;">Đăng ký tài khoản Học sinh hoặc Giáo viên để sử dụng bản đồ tương tác và quiz ôn tập.</p>
+
+      <form id="register-form" novalidate>
+        <div class="form-group">
+          <label for="reg-name">Họ và tên <span aria-hidden="true">*</span></label>
+          <input id="reg-name" name="name" type="text" class="form-control" required minlength="2" placeholder="Ví dụ: Nguyễn Văn Lợi">
+          <span id="err-name" class="field-error" role="alert"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-email">Email <span aria-hidden="true">*</span></label>
+          <input id="reg-email" name="email" type="email" class="form-control" required placeholder="loi@truong.edu.vn">
+          <span id="err-email" class="field-error" role="alert"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-role">Vai trò <span aria-hidden="true">*</span></label>
+          <select id="reg-role" name="role" class="form-control" required>
+            <option value="">-- Chọn vai trò --</option>
+            <option value="student">Học sinh (THPT)</option>
+            <option value="teacher">Giáo viên Địa lý</option>
+          </select>
+          <span id="err-role" class="field-error" role="alert"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-class">Lớp học</label>
+          <input id="reg-class" name="className" type="text" class="form-control" placeholder="Ví dụ: 12A3">
+          <span id="err-class" class="field-error" role="alert"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-password">Mật khẩu (tối thiểu 6 ký tự) <span aria-hidden="true">*</span></label>
+          <input id="reg-password" name="password" type="password" class="form-control" required minlength="6" placeholder="Nhập mật khẩu">
+          <span id="err-password" class="field-error" role="alert"></span>
+        </div>
+
+        <button type="submit" id="reg-submit-btn" class="btn btn-primary" style="width:100%;">Đăng ký tài khoản</button>
+      </form>
+
+      <div id="register-success-box" class="state-box hidden" style="margin-top:1rem; border-color:var(--color-success); background:#f0fdf4;">
+        <p style="font-weight:700; color:var(--color-primary);">Đăng ký thành công!</p>
+        <p id="register-success-msg" style="margin-bottom:1rem;"></p>
+        <a href="student-dashboard.html" class="btn btn-primary">Vào Dashboard Học sinh</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    GeoAtlas · BTL-10 CSE122 · Trang Đăng ký tài khoản (Khách)
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/geo-store.js"></script>
+  <script src="../js/modules/visitor.js"></script>
+</body>
+</html>

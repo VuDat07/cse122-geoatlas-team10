@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bản đồ tương tác — GeoAtlas</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar-menu" class="sidebar" aria-label="Menu Học sinh">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GeoAtlas</span>
+      </a>
+      <p class="sidebar-role">Không gian Học sinh</p>
+      <nav aria-label="Điều hướng học sinh">
+        <ul class="sidebar-nav">
+          <li><a href="student-dashboard.html">Dashboard</a></li>
+          <li><a href="student-map.html" class="active">Bản đồ tương tác</a></li>
+          <li><a href="student-layers.html">Lớp chồng thông tin</a></li>
+          <li><a href="student-quiz.html">Quiz ôn tập</a></li>
+          <li><a href="student-submission.html">Nộp bài tập</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="app-main">
+      <header class="app-header">
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+          <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="sidebar-menu">Menu</button>
+          <div class="breadcrumb">GeoAtlas / Học sinh / <strong>Bản đồ tương tác</strong></div>
+        </div>
+        <div class="role-switcher">
+          <label for="role-switcher-select">Chuyển vai trò:</label>
+          <select id="role-switcher-select" class="form-control" style="width:auto;">
+            <option value="student-map.html" selected>Học sinh (12A3)</option>
+            <option value="index.html">Khách (Visitor)</option>
+          </select>
+        </div>
+      </header>
+
+      <main class="container">
+        <h1>Bản đồ tương tác &amp; Bài học gắn vùng</h1>
+
+        <section class="filter-bar" aria-label="Tìm kiếm và lọc bản đồ">
+          <div class="form-group">
+            <label for="map-region-filter">Lọc theo vùng</label>
+            <select id="map-region-filter" class="form-control">
+              <option value="all">Tất cả các vùng</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="map-search">Tìm địa danh</label>
+            <input id="map-search" type="search" class="form-control" placeholder="Nhập tên địa danh (Đà Lạt, Hà Nội...)">
+          </div>
+          <button type="button" id="btn-map-error" class="btn btn-outline">Giả lập lỗi tải</button>
+        </section>
+
+        <div id="map-state-box"></div>
+
+        <section id="map-workspace" class="grid grid-map">
+          <article class="map-stage">
+            <h2 style="font-size:1rem; margin-bottom:0.5rem;">Bản đồ SVG tương tác (Click địa danh để xem chi tiết)</h2>
+            <svg id="student-svg-map" class="map-svg" viewBox="0 0 400 340" role="img" aria-label="Bản đồ tương tác Việt Nam">
+              <path d="M165,25 L255,40 L240,105 L285,180 L265,245 L185,315 L125,290 L165,225 L190,145 L155,75 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="2"></path>
+              <g id="student-map-pins"></g>
+            </svg>
+          </article>
+
+          <aside class="card" aria-live="polite">
+            <h2>Chi tiết địa danh &amp; Bài học</h2>
+            <div id="student-place-detail">
+              <p style="color:var(--color-muted);">Chọn một địa danh trên bản đồ để xem đặc điểm tự nhiên, kinh tế và bài học liên quan.</p>
+            </div>
+
+            <div class="ai-box" aria-labelledby="ai2-title">
+              <h3 id="ai2-title" style="color:var(--color-secondary); margin-bottom:0.5rem;">AI-2 · Tóm tắt đặc điểm vùng (6 bước UX)</h3>
+              <div class="form-group">
+                <label for="ai2-prompt-input">Nhập từ khóa hoặc vùng muốn tóm tắt</label>
+                <input id="ai2-prompt-input" type="text" class="form-control" placeholder="Ví dụ: Tây Nguyên hoặc Đà Lạt...">
+              </div>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                <button type="button" id="btn-ai2-run" class="btn btn-primary">Phân tích bằng AI</button>
+                <button type="button" id="btn-ai2-fail" class="btn btn-outline">Thử kịch bản thiếu dữ liệu</button>
+              </div>
+              <div id="ai2-result-area" style="margin-top:0.75rem;"></div>
+            </div>
+          </aside>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        GeoAtlas · BTL-10 CSE122 · Bản đồ tương tác (Lợi - SV1)
+      </footer>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/geo-store.js"></script>
+  <script src="../js/modules/student-map.js"></script>
+</body>
+</html>
