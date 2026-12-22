@@ -8,7 +8,7 @@ GeoAtlas giúp giáo viên dựng học liệu trực quan (bản đồ tương 
 ## 2. Thành viên nhóm & Phân công
 | Vai trò | Thành viên | Phụ trách chính | Trách nhiệm chéo |
 |---|---|---|---|
-| **SV1** | Thành viên 1 | Khách (3) + Học sinh (5): bản đồ tương tác, lớp chồng, quiz, nộp bài | Giao diện dùng chung, Responsive |
+| **SV1** | Lợi | Khách (3) + Học sinh (5): bản đồ tương tác, lớp chồng, quiz, nộp bài | Giao diện dùng chung, Responsive |
 | **SV2** | Quyền | Giáo viên (5): vùng/địa danh, dựng bản đồ/lớp, bài học, giao & chấm bài | JavaScript, dữ liệu, Mock API, Review PR |
 | **SV3 (Trưởng nhóm)** | Đạt | Quản trị viên (3) + Khởi tạo repo, tích hợp bố cục, điều hướng | Nhất quán toàn dự án, phát hành (`dev` → `main`) |
 
