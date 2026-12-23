@@ -6,6 +6,152 @@
 (function () {
   'use strict';
 
+  /* Phần trình bày của thẻ vùng: ảnh, lược đồ vị trí, tông màu và nhãn chuyên đề.
+     Tên và mô tả vẫn lấy từ GeoStore, tra theo region.code. */
+  const REGION_PRESENTATION = {
+    'tay-nguyen': {
+      photo: '../assets/images/regions/cay-ca-phe-trong-tren-dat-do-bazan.jpg',
+      photoAlt: 'Cây cà phê trồng trên đất đỏ bazan ở Tây Nguyên',
+      photoPosition: '50% 55%',
+      locator: '../assets/images/vn-focus-tn.svg',
+      locatorAlt: 'Vị trí Tây Nguyên trên lược đồ Việt Nam',
+      tone: 'var(--r-tn)',
+      chips: ['Đất đỏ bazan', 'Cà phê', 'Cao nguyên xếp tầng']
+    },
+    'dbsh': {
+      photo: '../assets/images/regions/dong-bang-bac-bo-1536x102420250313101227.jpg',
+      photoAlt: 'Quang cảnh đồng bằng sông Hồng',
+      photoPosition: '50% 42%',
+      locator: '../assets/images/vn-focus-dbsh.svg',
+      locatorAlt: 'Vị trí đồng bằng sông Hồng trên lược đồ Việt Nam',
+      tone: 'var(--r-dbsh)',
+      chips: ['Đất phù sa', 'Lúa nước', 'Hệ thống đê']
+    },
+    'dbscl': {
+      photo: '../assets/images/regions/canh-dong-lua-tom-1780029866771703231720.webp',
+      photoAlt: 'Mô hình cánh đồng lúa tôm ở đồng bằng sông Cửu Long',
+      photoPosition: '50% 48%',
+      locator: '../assets/images/vn-focus-dbscl.svg',
+      locatorAlt: 'Vị trí đồng bằng sông Cửu Long trên lược đồ Việt Nam',
+      tone: 'var(--r-dbscl)',
+      chips: ['Sông ngòi', 'Lúa gạo', 'Thủy sản']
+    }
+  };
+
+  /* Cấu hình vị trí nhãn địa danh để tránh đè nhau (Hà Nội ở Tây, Hải Phòng ở Đông). */
+  const LABEL_CONFIG = {
+    'Hà Nội': { direction: 'left', offset: [-8, -2] },
+    'Hải Phòng': { direction: 'right', offset: [8, 4] }
+  };
+
+  /* Chuẩn hóa tiếng Việt (NFC, bỏ dấu, đổi đ/Đ -> d) để tìm kiếm không phân biệt dấu. */
+  function normalizeSearchText(value) {
+    return String(value === null || value === undefined ? '' : value)
+      .normalize('NFC')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[đĐ]/g, 'd')
+      .toLowerCase()
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  /* Toạ độ trong db.json ở dạng chuỗi ("11.94°N", "108.44°E"). */
+  function parseCoord(value, negativeHemisphere) {
+    if (typeof value === 'number' && isFinite(value)) {
+      return value;
+    }
+    const text = String(value === null || value === undefined ? '' : value).toUpperCase();
+    const match = text.match(/-?\d+(?:[.,]\d+)?/);
+    if (!match) {
+      return null;
+    }
+    const num = parseFloat(match[0].replace(',', '.'));
+    if (!isFinite(num)) {
+      return null;
+    }
+    if (text.indexOf(negativeHemisphere) !== -1 || num < 0) {
+      return -Math.abs(num);
+    }
+    return num;
+  }
+
+  function buildRegionCard(region) {
+    const pres = REGION_PRESENTATION[region.code] || null;
+
+    const card = document.createElement('article');
+    card.className = 'card region-card';
+    if (pres && pres.tone) {
+      card.style.setProperty('--tone', pres.tone);
+    }
+
+    const media = document.createElement('div');
+    media.className = 'region-card__media';
+
+    if (pres && pres.photo) {
+      const photo = document.createElement('img');
+      photo.src = pres.photo;
+      photo.alt = pres.photoAlt || '';
+      photo.decoding = 'async';
+      photo.loading = 'lazy';
+      if (pres.photoPosition) {
+        photo.style.objectPosition = pres.photoPosition;
+      }
+      media.appendChild(photo);
+    }
+
+    if (pres && pres.locator) {
+      const locator = document.createElement('img');
+      locator.className = 'region-card__locator';
+      locator.src = pres.locator;
+      locator.alt = pres.locatorAlt || '';
+      locator.decoding = 'async';
+      locator.loading = 'lazy';
+      media.appendChild(locator);
+    }
+
+    const rule = document.createElement('div');
+    rule.className = 'region-card__rule';
+
+    const body = document.createElement('div');
+    body.className = 'region-card__body';
+
+    const title = document.createElement('h3');
+    title.className = 'region-card__title';
+    title.textContent = region.name;
+
+    const desc = document.createElement('p');
+    desc.className = 'region-card__desc';
+    desc.textContent = region.desc;
+
+    body.appendChild(title);
+    body.appendChild(desc);
+
+    if (pres && pres.chips && pres.chips.length > 0) {
+      const chips = document.createElement('ul');
+      chips.className = 'chips';
+      pres.chips.forEach(function (label) {
+        const chip = document.createElement('li');
+        chip.className = 'chip';
+        chip.textContent = label;
+        chips.appendChild(chip);
+      });
+      body.appendChild(chips);
+    }
+
+    const link = document.createElement('a');
+    link.href = 'visitor-preview.html';
+    link.className = 'region-card__link';
+    link.textContent = 'Xem trên bản đồ';
+    body.appendChild(link);
+
+    card.appendChild(media);
+    card.appendChild(rule);
+    card.appendChild(body);
+
+    return card;
+  }
+
   async function initHomePage() {
     const container = document.getElementById('home-regions-list');
     if (!container) return;
@@ -20,26 +166,7 @@
       }
 
       store.regions.forEach(function (region) {
-        const card = document.createElement('article');
-        card.className = 'card';
-
-        const title = document.createElement('h3');
-        title.style.color = 'var(--color-primary)';
-        title.textContent = region.name;
-
-        const desc = document.createElement('p');
-        desc.style.color = 'var(--color-muted)';
-        desc.textContent = region.desc;
-
-        const link = document.createElement('a');
-        link.href = 'visitor-preview.html';
-        link.className = 'btn btn-secondary';
-        link.textContent = 'Xem thử trên bản đồ →';
-
-        card.appendChild(title);
-        card.appendChild(desc);
-        card.appendChild(link);
-        container.appendChild(card);
+        container.appendChild(buildRegionCard(region));
       });
     } catch (err) {
       container.innerHTML = '<div class="state-box is-error"><p>Không thể tải danh sách vùng địa lý.</p></div>';
@@ -47,8 +174,8 @@
   }
 
   async function initPreviewPage() {
-    const pinsLayer = document.getElementById('preview-pins-layer');
-    if (!pinsLayer) return;
+    const mapEl = document.getElementById('preview-pins-layer');
+    if (!mapEl) return;
 
     const regionSelect = document.getElementById('preview-region-filter');
     const searchInput = document.getElementById('preview-search');
@@ -56,93 +183,308 @@
     const workspace = document.getElementById('preview-workspace');
     const detailBox = document.getElementById('preview-place-detail');
     const errBtn = document.getElementById('btn-simulate-error');
+    const mapNote = document.getElementById('preview-map-note');
+
+    const MAP_DATA_URL = '../assets/data/vietnam.geojson';
+
+    const mapStage = mapEl.closest('.map-stage');
 
     let storeData = null;
+    let map = null;
+    let markerLayer = null;
+    let countryLayer = null;
+    let selectedPlaceId = null;
+
+    let emptyOverlay = mapStage ? mapStage.querySelector('.map-empty-state') : null;
+    if (mapStage && !emptyOverlay) {
+      emptyOverlay = document.createElement('div');
+      emptyOverlay.className = 'map-empty-state hidden';
+      emptyOverlay.setAttribute('role', 'status');
+      emptyOverlay.setAttribute('aria-live', 'polite');
+
+      const emptyMsg = document.createElement('p');
+      emptyMsg.textContent = 'Không tìm thấy địa danh phù hợp với bộ lọc.';
+
+      const resetBtn = document.createElement('button');
+      resetBtn.type = 'button';
+      resetBtn.className = 'btn btn-secondary';
+      resetBtn.textContent = 'Xóa bộ lọc';
+      resetBtn.addEventListener('click', function () {
+        regionSelect.value = 'all';
+        searchInput.value = '';
+        renderPins();
+      });
+
+      emptyOverlay.appendChild(emptyMsg);
+      emptyOverlay.appendChild(resetBtn);
+      mapStage.appendChild(emptyOverlay);
+    }
+
+    function renderDefaultDetail() {
+      detailBox.innerHTML = '';
+      const p = document.createElement('p');
+      p.style.color = 'var(--color-muted)';
+      p.textContent = 'Hãy click vào một điểm xanh trên bản đồ để xem thông tin chi tiết.';
+      detailBox.appendChild(p);
+    }
+
+    function renderNoResultDetail() {
+      detailBox.innerHTML = '';
+      const p = document.createElement('p');
+      p.style.color = 'var(--color-muted)';
+      p.textContent = 'Không tìm thấy địa danh phù hợp với bộ lọc.';
+      detailBox.appendChild(p);
+    }
+
+    function syncSelectedMarkers() {
+      if (!markerLayer) return;
+      markerLayer.eachLayer(function (layer) {
+        const el = typeof layer.getElement === 'function' ? layer.getElement() : null;
+        if (!el) return;
+        const isSelected = selectedPlaceId !== null && el.dataset.placeId === String(selectedPlaceId);
+        el.classList.toggle('is-selected', isSelected);
+        el.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+      });
+    }
+
+    function selectPlace(place) {
+      selectedPlaceId = place.id;
+      renderDetail(place);
+      syncSelectedMarkers();
+    }
+
+    function getRegionForPlace(place) {
+      if (!storeData || !Array.isArray(storeData.regions)) return null;
+      return storeData.regions.find(function (r) { return r.id === place.regionId; }) || null;
+    }
+
+    function buildDetailMedia(place) {
+      const region = getRegionForPlace(place);
+      const pres = region && REGION_PRESENTATION[region.code] ? REGION_PRESENTATION[region.code] : null;
+      if (!pres || !pres.photo) return null;
+
+      const figure = document.createElement('figure');
+      figure.className = 'detail-media';
+      if (pres.tone) {
+        figure.style.setProperty('--tone', pres.tone);
+      }
+
+      const frame = document.createElement('div');
+      frame.className = 'detail-media__frame';
+
+      const img = document.createElement('img');
+      img.src = pres.photo;
+      img.alt = pres.photoAlt || region.name;
+      img.decoding = 'async';
+      img.loading = 'lazy';
+      if (pres.photoPosition) {
+        img.style.objectPosition = pres.photoPosition;
+      }
+
+      const rule = document.createElement('div');
+      rule.className = 'detail-media__rule';
+
+      frame.appendChild(img);
+      figure.appendChild(frame);
+      figure.appendChild(rule);
+
+      if (region && region.name) {
+        const cap = document.createElement('figcaption');
+        cap.className = 'detail-media__caption';
+        cap.textContent = region.name;
+        figure.appendChild(cap);
+      }
+
+      return figure;
+    }
 
     function renderDetail(place) {
       detailBox.innerHTML = '';
+
+      const mediaEl = buildDetailMedia(place);
+      if (mediaEl) {
+        detailBox.appendChild(mediaEl);
+      }
+
       const h3 = document.createElement('h3');
-      h3.style.color = 'var(--color-primary)';
+      h3.className = 'detail-place-title';
       h3.textContent = place.name;
 
-      const p1 = document.createElement('p');
-      p1.textContent = 'Tọa độ: ' + place.lat + ', ' + place.lng;
+      const list = document.createElement('ul');
+      list.className = 'detail-facts';
 
-      const p2 = document.createElement('p');
-      p2.textContent = 'Khí hậu: ' + place.climate;
-
-      const p3 = document.createElement('p');
-      p3.textContent = 'Địa hình: ' + place.terrain;
+      [
+        ['Tọa độ', place.lat + ', ' + place.lng],
+        ['Khí hậu', place.climate],
+        ['Địa hình', place.terrain]
+      ].forEach(function (pair) {
+        const li = document.createElement('li');
+        const label = document.createElement('strong');
+        label.textContent = pair[0] + ': ';
+        li.appendChild(label);
+        li.appendChild(document.createTextNode(pair[1]));
+        list.appendChild(li);
+      });
 
       detailBox.appendChild(h3);
-      detailBox.appendChild(p1);
-      detailBox.appendChild(p2);
-      detailBox.appendChild(p3);
+      detailBox.appendChild(list);
+    }
+
+    function showMapNote(message) {
+      if (!mapNote) return;
+      mapNote.textContent = message;
+      mapNote.classList.remove('hidden');
+    }
+
+    function hideMapNote() {
+      if (!mapNote) return;
+      mapNote.classList.add('hidden');
+      mapNote.textContent = '';
+    }
+
+    /* Khởi tạo Leaflet một lần. Trả về false nếu thư viện chưa tải được. */
+    function ensureMap() {
+      if (map) return true;
+      if (!window.L) return false;
+
+      map = window.L.map(mapEl, {
+        zoomControl: true,
+        scrollWheelZoom: false,
+        attributionControl: false,
+        minZoom: 3,
+        maxZoom: 10
+      });
+      map.setView([16.2, 107.6], 4);
+      markerLayer = window.L.layerGroup().addTo(map);
+      return true;
+    }
+
+    /* Ranh giới quốc gia + hai quần đảo, vẽ từ assets/data/vietnam.geojson. */
+    async function loadOutline() {
+      if (countryLayer) return;
+      try {
+        const res = await fetch(MAP_DATA_URL);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const geo = await res.json();
+
+        countryLayer = window.L.geoJSON(geo, {
+          style: function (feature) {
+            if (feature.properties.kind === 'archipelago') {
+              return { color: '#4f6477', weight: 1, fillColor: '#7d94a8', fillOpacity: 0.95 };
+            }
+            return { color: '#8a7d5c', weight: 1, fillColor: '#cfc09b', fillOpacity: 1 };
+          },
+          onEachFeature: function (feature, layer) {
+            if (feature.properties.kind === 'archipelago') {
+              layer.bindTooltip(feature.properties.name, {
+                direction: 'top',
+                className: 'map-pin-label'
+              });
+            } else {
+              layer.options.interactive = false;
+            }
+          }
+        }).addTo(map);
+
+        map.fitBounds(countryLayer.getBounds(), { padding: [18, 18] });
+        map.setMinZoom(Math.max(3, map.getZoom() - 1));
+        hideMapNote();
+      } catch (err) {
+        showMapNote('Không tải được dữ liệu bản đồ Việt Nam. Kiểm tra kết nối rồi tải lại trang.');
+      }
     }
 
     function renderPins() {
+      if (!map || !markerLayer || !storeData) return;
+
       const regionId = regionSelect.value;
-      const keyword = searchInput.value.trim().toLowerCase();
+      const keyword = normalizeSearchText(searchInput.value);
+      const isFiltered = regionId !== 'all' || keyword.length > 0;
 
       const filtered = storeData.places.filter(function (p) {
         const matchRegion = regionId === 'all' || String(p.regionId) === regionId;
-        const matchKey = !keyword || p.name.toLowerCase().includes(keyword);
+        const matchKey = !keyword || normalizeSearchText(p.name).includes(keyword);
         return matchRegion && matchKey;
       });
 
-      pinsLayer.innerHTML = '';
+      markerLayer.clearLayers();
       stateBox.innerHTML = '';
+      workspace.classList.remove('hidden');
 
       if (filtered.length === 0) {
-        workspace.classList.add('hidden');
-        const empty = document.createElement('div');
-        empty.className = 'state-box';
-        const msg = document.createElement('p');
-        msg.textContent = 'Không tìm thấy địa danh phù hợp với bộ lọc.';
-        const resetBtn = document.createElement('button');
-        resetBtn.type = 'button';
-        resetBtn.className = 'btn btn-secondary';
-        resetBtn.textContent = 'Xóa bộ lọc';
-        resetBtn.addEventListener('click', function () {
-          regionSelect.value = 'all';
-          searchInput.value = '';
-          renderPins();
-        });
-        empty.appendChild(msg);
-        empty.appendChild(resetBtn);
-        stateBox.appendChild(empty);
+        selectedPlaceId = null;
+        if (emptyOverlay) {
+          emptyOverlay.classList.remove('hidden');
+        }
+        renderNoResultDetail();
         return;
       }
 
-      workspace.classList.remove('hidden');
+      if (emptyOverlay) {
+        emptyOverlay.classList.add('hidden');
+      }
+
+      const existingSelected = selectedPlaceId !== null
+        ? filtered.find(function (p) { return p.id === selectedPlaceId; })
+        : null;
+
+      if (existingSelected) {
+        renderDetail(existingSelected);
+      } else if (filtered.length === 1 || isFiltered) {
+        selectedPlaceId = filtered[0].id;
+        renderDetail(filtered[0]);
+      } else {
+        selectedPlaceId = null;
+        renderDefaultDetail();
+      }
+
       filtered.forEach(function (place) {
-        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-        g.setAttribute('class', 'map-pin');
-        g.setAttribute('tabindex', '0');
-        g.setAttribute('role', 'button');
-        g.setAttribute('aria-label', 'Xem địa danh ' + place.name);
-        g.dataset.placeId = String(place.id);
+        const lat = parseCoord(place.lat, 'S');
+        const lng = parseCoord(place.lng, 'W');
+        if (lat === null || lng === null) return;
 
-        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        circle.setAttribute('cx', String(place.x));
-        circle.setAttribute('cy', String(place.y));
-        circle.setAttribute('r', '9');
-        circle.setAttribute('fill', '#15803d');
-        circle.setAttribute('stroke', '#ffffff');
-        circle.setAttribute('stroke-width', '2.5');
+        const marker = window.L.marker([lat, lng], {
+          keyboard: true,
+          title: place.name,
+          riseOnHover: true,
+          icon: window.L.divIcon({
+            className: 'map-pin',
+            html: '<span class="map-pin__dot" aria-hidden="true"></span>',
+            iconSize: [12, 12],
+            iconAnchor: [6, 6]
+          })
+        });
 
-        const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-        label.setAttribute('x', String(place.x + 12));
-        label.setAttribute('y', String(place.y + 4));
-        label.setAttribute('font-size', '12');
-        label.setAttribute('font-weight', '600');
-        label.setAttribute('fill', '#0f291e');
-        label.textContent = place.name;
+        /* Nhãn luôn hiển thị. Hà Nội đặt bên trái, Hải Phòng đặt bên phải để không đè nhau. */
+        const labelCfg = LABEL_CONFIG[place.name] || { direction: 'right', offset: [8, 0] };
+        marker.bindTooltip(place.name, {
+          permanent: true,
+          direction: labelCfg.direction,
+          offset: labelCfg.offset,
+          className: 'map-pin-label'
+        });
 
-        g.appendChild(circle);
-        g.appendChild(label);
-        pinsLayer.appendChild(g);
+        marker.on('click', function () {
+          selectPlace(place);
+        });
+
+        marker.addTo(markerLayer);
+
+        const el = marker.getElement();
+        if (el) {
+          el.dataset.placeId = String(place.id);
+          el.setAttribute('role', 'button');
+          el.setAttribute('aria-label', 'Xem địa danh ' + place.name);
+          el.addEventListener('keydown', function (e) {
+            if (e.key === ' ') {
+              e.preventDefault();
+              selectPlace(place);
+            }
+          });
+        }
       });
+
+      syncSelectedMarkers();
     }
 
     async function load(simulateError) {
@@ -151,6 +493,7 @@
 
       try {
         storeData = await window.GeoStore.loadInitialData(simulateError);
+
         if (regionSelect.options.length === 1) {
           storeData.regions.forEach(function (r) {
             const opt = document.createElement('option');
@@ -159,6 +502,17 @@
             regionSelect.appendChild(opt);
           });
         }
+
+        stateBox.innerHTML = '';
+        workspace.classList.remove('hidden');
+
+        if (!ensureMap()) {
+          showMapNote('Không tải được thư viện bản đồ (Leaflet). Kiểm tra kết nối rồi tải lại trang.');
+          return;
+        }
+
+        map.invalidateSize();
+        await loadOutline();
         renderPins();
       } catch (err) {
         stateBox.innerHTML = '';
@@ -179,26 +533,9 @@
       }
     }
 
-    // Event Delegation cho click & phím Enter trên SVG pins
-    pinsLayer.addEventListener('click', function (e) {
-      const pin = e.target.closest('.map-pin');
-      if (!pin || !storeData) return;
-      const place = storeData.places.find(function (p) { return String(p.id) === pin.dataset.placeId; });
-      if (place) renderDetail(place);
-    });
-
-    pinsLayer.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') {
-        const pin = e.target.closest('.map-pin');
-        if (!pin || !storeData) return;
-        e.preventDefault();
-        const place = storeData.places.find(function (p) { return String(p.id) === pin.dataset.placeId; });
-        if (place) renderDetail(place);
-      }
-    });
-
     regionSelect.addEventListener('change', renderPins);
     searchInput.addEventListener('input', renderPins);
+    searchInput.addEventListener('compositionend', renderPins);
     if (errBtn) {
       errBtn.addEventListener('click', function () { load(true); });
     }

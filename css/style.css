@@ -143,15 +143,15 @@ h3 { font-size: 1.125rem; line-height: 1.35; }
   padding: 0;
 }
 
-.nav-links a {
+.nav-links a:not(.btn) {
   color: var(--color-muted);
   font-weight: 500;
   padding: 0.35rem 0.6rem;
   border-radius: var(--radius-sm);
 }
 
-.nav-links a.active,
-.nav-links a:hover {
+.nav-links a:not(.btn).active,
+.nav-links a:not(.btn):hover {
   color: var(--color-primary);
   background: var(--color-primary-soft);
   text-decoration: none;
@@ -607,4 +607,1362 @@ h3 { font-size: 1.125rem; line-height: 1.35; }
 
 .hidden {
   display: none !important;
+}
+
+/* ==========================================================================
+   Visitor Home — index.html (body.page-home)
+   Scoped to this screen so the other role pages keep their current look.
+   Region tones: bảy vùng kinh tế - xã hội của Việt Nam.
+   ========================================================================== */
+body.page-home {
+  --r-tdmnpb: #6f7f6a;
+  --r-dbsh: #cfc09b;
+  --r-btb: #c29179;
+  --r-dhntb: #78a09c;
+  --r-tn: #a3a86b;
+  --r-dnb: #b08d5f;
+  --r-dbscl: #7d94a8;
+  --sea: #e9f2ec;
+  --home-inset: 64px;
+}
+
+body.page-home .home-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--home-inset);
+}
+
+/* --- Topbar --- */
+body.page-home .topbar {
+  box-shadow: none;
+}
+
+body.page-home .topbar-inner {
+  height: 72px;
+  gap: 32px;
+  padding: 0 var(--home-inset);
+}
+
+body.page-home .brand {
+  gap: 10px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  color: var(--color-text);
+}
+
+body.page-home .brand-mark {
+  width: 22px;
+  height: 22px;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-primary);
+}
+
+body.page-home .brand-mark svg {
+  width: 22px;
+  height: 22px;
+}
+
+body.page-home .nav-links {
+  gap: 32px;
+}
+
+body.page-home .nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+body.page-home .nav-links a:hover {
+  color: var(--color-text);
+  background: transparent;
+}
+
+body.page-home .nav-links a.active {
+  color: var(--color-text);
+  font-weight: 600;
+  background: transparent;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+body.page-home .topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+body.page-home .btn {
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 0.9375rem;
+}
+
+body.page-home .menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+body.page-home .menu-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* --- Hero --- */
+body.page-home .home-hero {
+  padding: 56px 0 64px;
+}
+
+body.page-home .home-hero__grid {
+  display: grid;
+  grid-template-columns: 480px minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+
+body.page-home .home-hero__label {
+  margin: 0 0 18px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+body.page-home .home-hero h1 {
+  margin: 0 0 20px;
+  max-width: 15ch;
+  font-size: 2.25rem;
+  line-height: 1.16;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+}
+
+body.page-home .home-hero__lede {
+  margin: 0 0 32px;
+  max-width: 42ch;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-muted);
+}
+
+body.page-home .home-hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+body.page-home .home-link-quiet {
+  font-size: 0.9375rem;
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-color: var(--color-border);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+body.page-home .home-link-quiet:hover {
+  text-decoration-color: var(--color-text);
+}
+
+/* --- HeroMap + region index --- */
+body.page-home .hero-map {
+  margin: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+body.page-home .hero-map__panel {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  padding: 16px;
+}
+
+body.page-home .hero-map__pane {
+  position: relative;
+  flex: 0 0 376px;
+  height: 398px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sea);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+body.page-home .hero-map__art {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 977 / 1036;
+}
+
+body.page-home .hero-map__art img {
+  width: 100%;
+  height: 100%;
+}
+
+body.page-home .hero-map__pin {
+  position: absolute;
+  font-size: 0.75rem;
+  line-height: 1;
+  color: #3f5a4c;
+  white-space: nowrap;
+}
+
+body.page-home .hero-map__pin--left {
+  transform: translate(-100%, -50%);
+}
+
+body.page-home .hero-map__pin--above {
+  transform: translate(-50%, -100%);
+}
+
+body.page-home .hero-map__sea-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6c8a7b;
+}
+
+body.page-home .hero-map__side {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+body.page-home .hero-map__index {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2px;
+}
+
+body.page-home .region-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+body.page-home .region-row:hover {
+  background: var(--color-bg);
+  text-decoration: none;
+}
+
+body.page-home .region-row__swatch {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 2px;
+}
+
+body.page-home .region-row--active {
+  background: var(--color-bg);
+  border-color: var(--color-text);
+  font-weight: 600;
+}
+
+body.page-home .hero-map__selection {
+  padding: 12px 2px 2px;
+  border-top: 1px solid var(--color-border);
+}
+
+body.page-home .hero-map__selection-name {
+  margin: 0 0 4px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+body.page-home .hero-map__selection-link {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+body.page-home .hero-map__selection-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* --- StatStrip --- */
+body.page-home .stat-strip {
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+body.page-home .stat-strip__row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+body.page-home .stat {
+  padding: 30px 32px 30px 0;
+}
+
+body.page-home .stat + .stat {
+  padding-left: 32px;
+  border-left: 1px solid var(--color-border);
+}
+
+body.page-home .stat__value {
+  font-size: 1.875rem;
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+
+body.page-home .stat__label {
+  margin-top: 6px;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+
+/* --- Sections --- */
+body.page-home .home-section {
+  padding: 64px 0;
+}
+
+body.page-home .home-section--white {
+  background: var(--color-surface);
+}
+
+body.page-home .home-section--bg {
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+}
+
+body.page-home .home-section__title {
+  margin: 0 0 32px;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+/* --- RegionCard (rendered by js/modules/visitor.js) --- */
+body.page-home #home-regions-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+body.page-home .region-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: none;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+body.page-home .region-card__media {
+  position: relative;
+  flex: none;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #e4ede7;
+}
+
+body.page-home .region-card__media img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+body.page-home .region-card__media img.region-card__locator {
+  top: auto;
+  right: 12px;
+  bottom: 12px;
+  left: auto;
+  width: 64px;
+  height: auto;
+  padding: 4px;
+  object-fit: fill;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+}
+
+body.page-home .region-card__rule {
+  height: 3px;
+  background: var(--tone, var(--color-border));
+}
+
+body.page-home .region-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 20px 24px;
+}
+
+body.page-home .region-card__title {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+}
+
+body.page-home .region-card__desc {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+body.page-home .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.page-home .chip {
+  padding: 3px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+body.page-home .region-card__link {
+  margin-top: 0;
+  padding-top: 4px;
+  align-self: flex-start;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+body.page-home .region-card__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* --- StepTimeline --- */
+body.page-home .step-timeline {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.page-home .step {
+  position: relative;
+  padding-right: 40px;
+}
+
+body.page-home .step::before {
+  content: "";
+  position: absolute;
+  top: 17px;
+  left: 36px;
+  right: 0;
+  height: 1px;
+  background: var(--color-border);
+}
+
+body.page-home .step:last-child::before {
+  display: none;
+}
+
+body.page-home .step__num {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-bg);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+body.page-home .step__title {
+  margin: 16px 0 0;
+  max-width: 26ch;
+  font-size: 1rem;
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+/* --- CtaBand --- */
+body.page-home .cta-band {
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+body.page-home .cta-band__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 52px 0;
+}
+
+body.page-home .cta-band__title {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+body.page-home .cta-band__actions {
+  display: flex;
+  flex: none;
+  gap: 12px;
+}
+
+/* --- Footer --- */
+body.page-home .site-footer {
+  padding: 0;
+  text-align: left;
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+}
+
+body.page-home .site-footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 28px 0;
+}
+
+body.page-home .site-footer__course {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+
+body.page-home .site-footer .role-switcher label {
+  font-size: 0.75rem;
+}
+
+body.page-home .site-footer .form-control {
+  width: auto;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.8125rem;
+}
+
+/* --- Responsive: tablet --- */
+@media (max-width: 1100px) {
+  body.page-home {
+    --home-inset: 24px;
+  }
+
+  body.page-home .home-hero {
+    padding: 40px 0 48px;
+  }
+
+  body.page-home .home-hero__grid {
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  body.page-home .home-hero h1 {
+    max-width: 16ch;
+    font-size: 1.875rem;
+  }
+
+  body.page-home .home-hero__lede {
+    margin-bottom: 24px;
+    font-size: 0.9375rem;
+  }
+
+  body.page-home .home-hero__actions {
+    gap: 20px;
+  }
+
+  body.page-home .hero-map__panel {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  body.page-home .hero-map__pane {
+    flex: none;
+    width: 100%;
+    height: 365px;
+  }
+
+  body.page-home .hero-map__side {
+    display: block;
+  }
+
+  body.page-home .hero-map__index {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 12px;
+  }
+
+  body.page-home .hero-map__selection {
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+
+  body.page-home .region-row {
+    font-size: 0.75rem;
+  }
+
+  body.page-home .home-section {
+    padding: 48px 0;
+  }
+
+  body.page-home .home-section__title {
+    margin-bottom: 24px;
+  }
+
+  body.page-home #home-regions-list {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  body.page-home .region-card {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  body.page-home .region-card__media {
+    flex: 0 0 300px;
+    width: 300px;
+    align-self: flex-start;
+  }
+
+  body.page-home .region-card__rule {
+    width: 3px;
+    height: auto;
+  }
+
+  body.page-home .region-card__body {
+    padding: 24px;
+  }
+
+  body.page-home .stat {
+    padding: 26px 20px 26px 0;
+  }
+
+  body.page-home .stat + .stat {
+    padding-left: 20px;
+  }
+
+  body.page-home .stat__value {
+    font-size: 1.625rem;
+  }
+
+  body.page-home .step {
+    padding-right: 24px;
+  }
+
+  body.page-home .step__title {
+    font-size: 0.9375rem;
+  }
+
+  body.page-home .cta-band__inner {
+    padding: 40px 0;
+  }
+}
+
+/* --- Responsive: phone --- */
+@media (max-width: 767px) {
+  body.page-home {
+    --home-inset: 16px;
+  }
+
+  body.page-home .topbar-inner {
+    height: 64px;
+    gap: 12px;
+  }
+
+  body.page-home .menu-toggle {
+    display: inline-flex;
+  }
+
+  body.page-home .home-hero {
+    padding: 28px 0 36px;
+  }
+
+  body.page-home .home-hero__grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  body.page-home .home-hero__label {
+    margin-bottom: 14px;
+  }
+
+  body.page-home .home-hero h1 {
+    margin-bottom: 16px;
+    max-width: 20ch;
+    font-size: 1.6875rem;
+  }
+
+  body.page-home .home-hero__lede {
+    margin-bottom: 24px;
+    font-size: 0.9375rem;
+  }
+
+  body.page-home .home-hero__actions {
+    gap: 16px;
+  }
+
+  body.page-home .home-hero__actions .btn-primary {
+    flex: 1 1 100%;
+  }
+
+  body.page-home .hero-map {
+    margin-top: 24px;
+  }
+
+  body.page-home .hero-map__panel {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  body.page-home .hero-map__pane {
+    height: 340px;
+  }
+
+  body.page-home .hero-map__index {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 8px;
+  }
+
+  body.page-home .region-row {
+    gap: 7px;
+    min-height: 44px;
+    padding: 4px 6px;
+    font-size: 0.75rem;
+  }
+
+  body.page-home .hero-map__pin {
+    font-size: 0.625rem;
+  }
+
+  body.page-home .hero-map__sea-label {
+    font-size: 0.5625rem;
+    letter-spacing: 0.08em;
+  }
+
+  body.page-home .stat {
+    padding: 20px 10px 20px 0;
+  }
+
+  body.page-home .stat + .stat {
+    padding-left: 10px;
+  }
+
+  body.page-home .stat__value {
+    font-size: 1.3125rem;
+  }
+
+  body.page-home .stat__label {
+    font-size: 0.75rem;
+    line-height: 1.35;
+  }
+
+  body.page-home .home-section {
+    padding: 36px 0;
+  }
+
+  body.page-home .home-section__title {
+    margin-bottom: 20px;
+    font-size: 1.3125rem;
+  }
+
+  body.page-home .region-card {
+    flex-direction: column;
+  }
+
+  body.page-home .region-card__media {
+    flex: none;
+    width: 100%;
+  }
+
+  body.page-home .region-card__rule {
+    width: auto;
+    height: 3px;
+  }
+
+  body.page-home .region-card__body {
+    padding: 18px 18px 20px;
+  }
+
+  body.page-home .step-timeline {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  body.page-home .step {
+    padding: 0 0 24px 50px;
+  }
+
+  body.page-home .step::before {
+    top: 36px;
+    left: 17px;
+    right: auto;
+    bottom: 0;
+    width: 1px;
+    height: auto;
+  }
+
+  body.page-home .step:last-child {
+    padding-bottom: 0;
+  }
+
+  body.page-home .step__num {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  body.page-home .step__title {
+    margin: 6px 0 0;
+    max-width: 26ch;
+    font-size: 0.9375rem;
+  }
+
+  body.page-home .cta-band__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 32px 0;
+  }
+
+  body.page-home .cta-band__title {
+    font-size: 1.3125rem;
+  }
+
+  body.page-home .cta-band__actions {
+    width: 100%;
+    gap: 8px;
+  }
+
+  body.page-home .cta-band__actions .btn {
+    flex: 1;
+  }
+
+  body.page-home .site-footer__inner {
+    padding: 24px 0;
+  }
+}
+
+/* ==========================================================================
+   Map Pages — visitor-preview.html (body.page-preview) &
+   student-map.html (body.page-student-map)
+   Matches index.html typography, spacing, colors, cards, and Leaflet map.
+   ========================================================================== */
+body.page-preview,
+body.page-student-map {
+  --r-tdmnpb: #6f7f6a;
+  --r-dbsh: #cfc09b;
+  --r-btb: #c29179;
+  --r-dhntb: #78a09c;
+  --r-tn: #a3a86b;
+  --r-dnb: #b08d5f;
+  --r-dbscl: #7d94a8;
+  --sea: #e9f2ec;
+}
+
+/* --- Typography & Editorial Surfaces --- */
+body.page-preview h1,
+body.page-student-map h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.875rem;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  color: var(--color-text);
+}
+
+body.page-preview h2,
+body.page-student-map h2 {
+  font-size: 1.125rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--color-text);
+}
+
+body.page-preview h3,
+body.page-student-map h3 {
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+body.page-preview .container {
+  max-width: 1280px;
+  padding: 36px 32px 56px;
+}
+
+body.page-student-map .container {
+  max-width: 1200px;
+  padding: 28px 32px 48px;
+}
+
+/* --- Topbar on visitor-preview.html (matches index.html) --- */
+body.page-preview .topbar {
+  box-shadow: none;
+}
+
+body.page-preview .topbar-inner {
+  height: 72px;
+  gap: 32px;
+  padding: 0 32px;
+}
+
+body.page-preview .brand {
+  gap: 10px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  color: var(--color-text);
+}
+
+body.page-preview .nav-links {
+  gap: 24px;
+}
+
+body.page-preview .nav-links a:not(.btn) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+body.page-preview .nav-links a:not(.btn):hover {
+  color: var(--color-text);
+  background: transparent;
+}
+
+body.page-preview .nav-links a:not(.btn).active {
+  color: var(--color-text);
+  font-weight: 600;
+  background: transparent;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+body.page-preview .nav-links a.btn {
+  min-height: 40px;
+  padding: 0 18px;
+  font-size: 0.9375rem;
+}
+
+/* --- Student Sidebar & Header on student-map.html --- */
+body.page-student-map .sidebar {
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  padding: 1.5rem 1rem;
+}
+
+body.page-student-map .sidebar .brand {
+  gap: 10px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  color: var(--color-text);
+}
+
+body.page-student-map .sidebar-nav a {
+  font-size: 0.9375rem;
+  border: 1px solid transparent;
+}
+
+body.page-student-map .sidebar-nav a:hover {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+body.page-student-map .sidebar-nav a.active {
+  background: var(--color-bg);
+  border-color: var(--color-border);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+body.page-student-map .app-header {
+  min-height: 64px;
+  padding: 0.75rem 2rem;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* --- Filter Bar, Cards & Workspace Grid --- */
+body.page-preview .filter-bar,
+body.page-student-map .filter-bar {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+body.page-preview .form-control,
+body.page-student-map .form-control {
+  min-height: 42px;
+}
+
+body.page-preview .btn,
+body.page-student-map .btn {
+  min-height: 42px;
+  padding: 0 18px;
+  font-size: 0.9375rem;
+}
+
+body.page-preview .grid-map,
+body.page-student-map .grid-map {
+  gap: 24px;
+  align-items: start;
+}
+
+body.page-preview .card,
+body.page-student-map .card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  box-shadow: none;
+}
+
+body.page-student-map .ai-box {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  padding: 18px;
+  margin-top: 20px;
+}
+
+body.page-preview .site-footer,
+body.page-student-map .site-footer {
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+
+/* --- Map Stage & Leaflet Canvas --- */
+body.page-preview .map-stage,
+body.page-student-map .map-stage {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: none;
+  isolation: isolate;
+}
+
+body.page-preview .map-canvas,
+body.page-student-map .map-canvas {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  height: 460px;
+  overflow: hidden;
+  background: var(--sea);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+body.page-preview .leaflet-container,
+body.page-student-map .leaflet-container {
+  font-family: inherit;
+  background: var(--sea);
+}
+
+body.page-preview .map-canvas:focus:not(:focus-visible),
+body.page-preview .leaflet-interactive:focus:not(:focus-visible),
+body.page-student-map .map-canvas:focus:not(:focus-visible),
+body.page-student-map .leaflet-interactive:focus:not(:focus-visible) {
+  outline: none;
+}
+
+body.page-preview .map-canvas:focus-visible,
+body.page-student-map .map-canvas:focus-visible {
+  outline: 3px solid #16a34a;
+  outline-offset: 2px;
+}
+
+/* floating empty-filter overlay over map (no layout jump) */
+body.page-preview .map-empty-state,
+body.page-student-map .map-empty-state {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  width: min(88%, 320px);
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+}
+
+body.page-preview .map-empty-state p,
+body.page-student-map .map-empty-state p {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  color: var(--color-text);
+}
+
+/* marker */
+body.page-preview .map-pin,
+body.page-student-map .map-pin {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+body.page-preview .map-pin__dot,
+body.page-student-map .map-pin__dot {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary-hover);
+  box-shadow: 0 0 0 2.5px #ffffff;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+body.page-preview .map-pin.is-selected .map-pin__dot,
+body.page-student-map .map-pin.is-selected .map-pin__dot {
+  background: var(--color-primary-hover);
+  transform: scale(1.2);
+}
+
+body.page-preview .map-pin:focus,
+body.page-student-map .map-pin:focus {
+  outline: none;
+}
+
+body.page-preview .map-pin:focus-visible .map-pin__dot,
+body.page-student-map .map-pin:focus-visible .map-pin__dot {
+  box-shadow: 0 0 0 2.5px #ffffff, 0 0 0 5px #16a34a;
+}
+
+/* permanent place label */
+body.page-preview .leaflet-tooltip.map-pin-label,
+body.page-student-map .leaflet-tooltip.map-pin-label {
+  padding: 0 2px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text);
+  text-shadow: 0 1px 0 #ffffff, 0 0 3px #ffffff;
+  white-space: nowrap;
+}
+
+body.page-preview .leaflet-tooltip.map-pin-label::before,
+body.page-student-map .leaflet-tooltip.map-pin-label::before {
+  display: none;
+}
+
+/* map legend + inline note */
+body.page-preview .map-stage__legend,
+body.page-student-map .map-stage__legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.35rem;
+  margin: 0.75rem 0 0;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+
+body.page-preview .map-stage__swatch,
+body.page-student-map .map-stage__swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: #cfc09b;
+  border: 1px solid #8a7d5c;
+}
+
+body.page-preview .map-stage__swatch--islands,
+body.page-student-map .map-stage__swatch--islands {
+  margin-left: 0.5rem;
+  background: #7d94a8;
+  border-color: #4f6477;
+}
+
+body.page-preview .map-note,
+body.page-student-map .map-note {
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #fca5a5;
+  border-radius: var(--radius-sm);
+  background: #fef2f2;
+  color: #991b1b;
+  font-size: 0.8125rem;
+}
+
+/* --- Detail Panel Region Photo & Facts --- */
+body.page-preview .detail-media,
+body.page-student-map .detail-media {
+  margin: 0 0 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+body.page-preview .detail-media__frame,
+body.page-student-map .detail-media__frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #e4ede7;
+}
+
+body.page-preview .detail-media__frame img,
+body.page-student-map .detail-media__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+body.page-preview .detail-media__rule,
+body.page-student-map .detail-media__rule {
+  height: 3px;
+  background: var(--tone, var(--color-border));
+}
+
+body.page-preview .detail-media__caption,
+body.page-student-map .detail-media__caption {
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  background: var(--color-surface);
+}
+
+body.page-preview .detail-place-title,
+body.page-student-map .detail-place-title {
+  margin: 0 0 10px;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+}
+
+body.page-preview .detail-facts,
+body.page-student-map .detail-facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--color-muted);
+}
+
+body.page-preview .detail-facts strong,
+body.page-student-map .detail-facts strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+@media (max-width: 767px) {
+  body.page-preview .topbar-inner {
+    height: 60px;
+    padding: 0 1rem;
+  }
+
+  body.page-preview .container,
+  body.page-student-map .container {
+    padding: 20px 1rem 36px;
+  }
+
+  body.page-student-map .app-header {
+    padding: 0.75rem 1rem;
+  }
+
+  body.page-preview h1,
+  body.page-student-map h1 {
+    font-size: 1.5rem;
+  }
+
+  body.page-preview .map-canvas,
+  body.page-student-map .map-canvas {
+    height: 380px;
+  }
+
+  body.page-preview .leaflet-tooltip.map-pin-label,
+  body.page-student-map .leaflet-tooltip.map-pin-label {
+    font-size: 0.6875rem;
+  }
 }
