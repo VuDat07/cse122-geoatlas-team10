@@ -76,11 +76,17 @@
     return num;
   }
 
-  function buildRegionCard(region) {
+  function buildRegionCard(region, index, total) {
     const pres = REGION_PRESENTATION[region.code] || null;
 
     const card = document.createElement('article');
     card.className = 'card region-card';
+    if (typeof index === 'number') {
+      card.dataset.regionIndex = String(index);
+      if (index === 0) {
+        card.classList.add('is-active');
+      }
+    }
     if (pres && pres.tone) {
       card.style.setProperty('--tone', pres.tone);
     }
@@ -93,7 +99,7 @@
       photo.src = pres.photo;
       photo.alt = pres.photoAlt || '';
       photo.decoding = 'async';
-      photo.loading = 'lazy';
+      photo.loading = index === 0 ? 'eager' : 'lazy';
       if (pres.photoPosition) {
         photo.style.objectPosition = pres.photoPosition;
       }
@@ -115,6 +121,15 @@
 
     const body = document.createElement('div');
     body.className = 'region-card__body';
+
+    if (typeof index === 'number' && typeof total === 'number') {
+      const counter = document.createElement('p');
+      counter.className = 'region-card__index';
+      const num = String(index + 1).padStart(2, '0');
+      const all = String(total).padStart(2, '0');
+      counter.textContent = num + ' / ' + all + ' · Vùng trọng điểm';
+      body.appendChild(counter);
+    }
 
     const title = document.createElement('h3');
     title.className = 'region-card__title';
@@ -142,7 +157,7 @@
     const link = document.createElement('a');
     link.href = 'visitor-preview.html';
     link.className = 'region-card__link';
-    link.textContent = 'Xem trên bản đồ';
+    link.textContent = 'Xem trên bản đồ →';
     body.appendChild(link);
 
     card.appendChild(media);
@@ -152,9 +167,211 @@
     return card;
   }
 
+  function initHomeScrollEffects(regionCards) {
+    if (!document.body.classList.contains('page-home')) return;
+
+    const topbar = document.querySelector('body.page-home .topbar');
+    const heroEl = document.getElementById('home-hero');
+    const heroMedia = heroEl ? heroEl.querySelector('.home-hero__media') : null;
+    const regionsSection = document.getElementById('home-regions-section');
+    const regionsTrack = document.getElementById('home-regions-track');
+    const dotsContainer = document.getElementById('home-regions-dots');
+    const methodSection = document.getElementById('home-method-section');
+    const methodPath = document.getElementById('home-method-path');
+    const methodNodes = methodSection ? Array.prototype.slice.call(methodSection.querySelectorAll('.home-method__node')) : [];
+    const methodSteps = methodSection ? Array.prototype.slice.call(methodSection.querySelectorAll('.step')) : [];
+
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const desktopQuery = window.matchMedia('(min-width: 768px)');
+    let prefersReduced = reducedMotionQuery.matches;
+    let isDesktop = desktopQuery.matches;
+
+    let activeRegionIdx = 0;
+    const dotButtons = [];
+
+    function setActiveRegion(idx) {
+      if (!regionCards || regionCards.length === 0) return;
+      const clamped = Math.max(0, Math.min(regionCards.length - 1, idx));
+      activeRegionIdx = clamped;
+      regionCards.forEach(function (card, i) {
+        card.classList.toggle('is-active', i === clamped);
+      });
+      dotButtons.forEach(function (btn, i) {
+        const active = i === clamped;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    }
+
+    if (dotsContainer && regionCards && regionCards.length > 0) {
+      dotsContainer.innerHTML = '';
+      regionCards.forEach(function (card, idx) {
+        const titleEl = card.querySelector('.region-card__title');
+        const label = titleEl ? titleEl.textContent : 'Vùng ' + (idx + 1);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'home-regions__dot' + (idx === 0 ? ' is-active' : '');
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+        btn.setAttribute('aria-label', 'Xem ' + label);
+        btn.addEventListener('click', function () {
+          if (!regionsTrack || !isDesktop || prefersReduced) return;
+          const rect = regionsTrack.getBoundingClientRect();
+          const trackTop = window.scrollY + rect.top - 64;
+          const scrollable = Math.max(1, regionsTrack.offsetHeight - (window.innerHeight - 64));
+          const targetRatio = regionCards.length > 1 ? (idx + 0.15) / regionCards.length : 0;
+          window.scrollTo({
+            top: trackTop + scrollable * Math.min(0.98, targetRatio),
+            behavior: 'smooth'
+          });
+        });
+        dotsContainer.appendChild(btn);
+        dotButtons.push(btn);
+      });
+    }
+
+    // Prepare SVG path stroke length for scroll draw
+    let pathLength = 0;
+    if (methodPath && typeof methodPath.getTotalLength === 'function') {
+      pathLength = methodPath.getTotalLength();
+      methodPath.style.strokeDasharray = String(pathLength);
+    }
+
+    function applyModeClasses() {
+      prefersReduced = reducedMotionQuery.matches;
+      isDesktop = desktopQuery.matches;
+
+      if (regionsSection) {
+        const enablePin = isDesktop && !prefersReduced && regionCards && regionCards.length > 1;
+        regionsSection.classList.toggle('is-pinned', enablePin);
+      }
+
+      if (methodSection) {
+        if (prefersReduced) {
+          methodSection.classList.remove('is-scroll-animated');
+          if (methodPath) {
+            methodPath.style.strokeDashoffset = '0';
+          }
+          methodSteps.forEach(function (s) { s.classList.add('is-visible'); });
+          methodNodes.forEach(function (n) { n.classList.add('is-active'); });
+        } else {
+          methodSection.classList.add('is-scroll-animated');
+        }
+      }
+    }
+
+    let maxMethodProgress = 0;
+
+    function updateOnScroll() {
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const vh = window.innerHeight || 800;
+
+      // 1. Topbar transparent -> solid transition
+      if (topbar) {
+        topbar.classList.toggle('is-scrolled', scrollY > 40);
+      }
+
+      // 2. Subtle hero scroll parallax / gentle zoom
+      if (heroMedia && heroEl) {
+        if (prefersReduced) {
+          heroMedia.style.transform = '';
+        } else {
+          const heroH = heroEl.offsetHeight || vh;
+          const p = Math.max(0, Math.min(1, scrollY / (heroH * 0.85)));
+          const scale = 1 + p * 0.05;
+          const shift = p * 24;
+          heroMedia.style.transform = 'translate3d(0, ' + shift.toFixed(1) + 'px, 0) scale(' + scale.toFixed(4) + ')';
+        }
+      }
+
+      // 3. Pinned 3-region scroll swap on desktop
+      if (regionsSection && regionsTrack && regionCards && regionCards.length > 1 && isDesktop && !prefersReduced) {
+        const rect = regionsTrack.getBoundingClientRect();
+        const stickyH = Math.max(1, vh - 64);
+        const scrollable = Math.max(1, regionsTrack.offsetHeight - stickyH);
+        const scrolledInto = 64 - rect.top;
+        const progress = Math.max(0, Math.min(0.9999, scrolledInto / scrollable));
+        const nextIdx = Math.floor(progress * regionCards.length);
+        if (nextIdx !== activeRegionIdx) {
+          setActiveRegion(nextIdx);
+        }
+      }
+
+      // 4. "Học như thế nào" SVG path draw + 3 steps fade in
+      if (methodSection && !prefersReduced) {
+        const rect = methodSection.getBoundingClientRect();
+        const docMaxScroll = Math.max(0, document.documentElement.scrollHeight - vh);
+        let progress = 0;
+
+        if (docMaxScroll > 0 && scrollY >= docMaxScroll - 24) {
+          progress = 1;
+        } else {
+          const start = vh * 0.86;
+          const end = vh * 0.24;
+          progress = (start - rect.top) / Math.max(1, start - end);
+          progress = Math.max(0, Math.min(1, progress));
+        }
+
+        if (methodPath && pathLength > 0) {
+          methodPath.style.strokeDashoffset = String(pathLength * (1 - progress));
+        }
+
+        if (progress > maxMethodProgress) {
+          maxMethodProgress = progress;
+        }
+
+        const thresholds = [0.14, 0.48, 0.78];
+        methodSteps.forEach(function (step, idx) {
+          const th = thresholds[idx] !== undefined ? thresholds[idx] : 0.5;
+          if (maxMethodProgress >= th || progress >= th) {
+            step.classList.add('is-visible');
+          }
+        });
+        methodNodes.forEach(function (node, idx) {
+          const th = thresholds[idx] !== undefined ? thresholds[idx] : 0.5;
+          node.classList.toggle('is-active', progress >= th);
+        });
+      }
+    }
+
+    let rafId = null;
+    function scheduleUpdate() {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(function () {
+        rafId = null;
+        updateOnScroll();
+      });
+    }
+
+    applyModeClasses();
+    setActiveRegion(0);
+    updateOnScroll();
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', function () {
+      applyModeClasses();
+      scheduleUpdate();
+    }, { passive: true });
+
+    if (typeof reducedMotionQuery.addEventListener === 'function') {
+      reducedMotionQuery.addEventListener('change', function () {
+        applyModeClasses();
+        scheduleUpdate();
+      });
+    }
+    if (typeof desktopQuery.addEventListener === 'function') {
+      desktopQuery.addEventListener('change', function () {
+        applyModeClasses();
+        scheduleUpdate();
+      });
+    }
+  }
+
   async function initHomePage() {
     const container = document.getElementById('home-regions-list');
     if (!container) return;
+
+    const renderedCards = [];
 
     try {
       const store = await window.GeoStore.loadInitialData(false);
@@ -162,15 +379,19 @@
 
       if (!store.regions || store.regions.length === 0) {
         container.innerHTML = '<div class="state-box"><p>Chưa có vùng địa lý nào được công bố.</p></div>';
-        return;
+      } else {
+        const total = store.regions.length;
+        store.regions.forEach(function (region, idx) {
+          const card = buildRegionCard(region, idx, total);
+          renderedCards.push(card);
+          container.appendChild(card);
+        });
       }
-
-      store.regions.forEach(function (region) {
-        container.appendChild(buildRegionCard(region));
-      });
     } catch (err) {
       container.innerHTML = '<div class="state-box is-error"><p>Không thể tải danh sách vùng địa lý.</p></div>';
     }
+
+    initHomeScrollEffects(renderedCards);
   }
 
   async function initPreviewPage() {

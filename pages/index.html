@@ -7,12 +7,12 @@
   <meta name="description" content="Bản đồ tương tác bảy vùng địa lí Việt Nam, lớp chồng khí hậu, địa hình, dân cư, kinh tế và câu hỏi ôn tập có hình ảnh cho học sinh THPT.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&amp;family=Lora:ital,wght@0,600;0,700;1,600;1,700&amp;display=swap">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
 </head>
 <body class="page-home">
-  <header class="topbar">
+  <header class="topbar" id="home-topbar">
     <div class="topbar-inner">
       <a class="brand" href="index.html">
         <span class="brand-mark" aria-hidden="true">
@@ -43,16 +43,48 @@
   </header>
 
   <main>
-    <section class="home-hero">
-      <div class="home-shell home-hero__grid">
+    <!-- 2. Full-screen Hero -->
+    <section class="home-hero" id="home-hero">
+      <div class="home-hero__media" aria-hidden="true">
+        <img class="home-hero__bg"
+             src="../assets/images/regions/nui-lua-co-dai-o-tay-nguyen.jpg"
+             alt=""
+             decoding="async"
+             fetchpriority="high">
+      </div>
+      <div class="home-hero__scrim" aria-hidden="true"></div>
+
+      <div class="home-shell home-hero__inner">
         <div class="home-hero__body">
-          <p class="home-hero__label">Địa lí 10-12</p>
-          <h1>Học địa lí Việt Nam trên bản đồ thật</h1>
+          <p class="home-hero__label">Địa lí 10-12 · Bản đồ tương tác</p>
+          <h1>
+            <span class="home-hero__line"><span>Học địa lí Việt Nam</span></span>
+            <span class="home-hero__line"><span>trên bản đồ thật</span></span>
+          </h1>
           <p class="home-hero__lede">Bật từng lớp khí hậu, địa hình, dân cư, kinh tế và ôn tập bằng câu hỏi có hình ảnh.</p>
           <div class="home-hero__actions">
-            <a class="btn btn-primary" href="visitor-preview.html">Xem bản đồ mẫu</a>
+            <a class="btn btn-primary" href="visitor-preview.html">
+              <span>Xem bản đồ mẫu</span>
+              <span aria-hidden="true">→</span>
+            </a>
             <a class="home-link-quiet" href="register.html">Đăng nhập học sinh</a>
           </div>
+        </div>
+
+        <p class="home-hero__cue" aria-hidden="true">
+          <span>Cuộn để khám phá</span>
+          <span class="home-hero__cue-arrow">↓</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. Existing Vietnam map with 7 regions, Hoàng Sa & Trường Sa, and stats strip -->
+    <section class="home-map-section" aria-labelledby="map-section-heading">
+      <div class="home-shell">
+        <div class="home-map-section__header">
+          <p class="home-eyebrow">Lãnh thổ &amp; phân vùng</p>
+          <h2 id="map-section-heading" class="home-section__title">Bảy vùng địa lí Việt Nam và hai quần đảo</h2>
+          <p class="home-map-section__lede">Quan sát toàn cảnh bảy vùng kinh tế - xã hội cùng quần đảo Hoàng Sa và Trường Sa trước khi mở các lớp dữ liệu chuyên đề.</p>
         </div>
 
         <figure class="hero-map" aria-labelledby="hero-map-caption">
@@ -80,7 +112,7 @@
               </ul>
               <div class="hero-map__selection">
                 <p class="hero-map__selection-name">Tây Nguyên</p>
-                <a class="hero-map__selection-link" href="visitor-preview.html">Xem trên bản đồ</a>
+                <a class="hero-map__selection-link" href="visitor-preview.html">Xem trên bản đồ →</a>
               </div>
             </div>
           </div>
@@ -108,29 +140,76 @@
       </div>
     </section>
 
-    <section class="home-section home-section--white" aria-labelledby="regions-heading">
-      <div class="home-shell">
-        <h2 id="regions-heading" class="home-section__title">Vùng địa lí nổi bật</h2>
-        <div id="home-regions-list" class="grid grid-3">
-          <!-- Thẻ vùng do js/modules/visitor.js render từ GeoStore -->
+    <!-- 4. Pinned scroll: 3 regions rendered from GeoStore -->
+    <section class="home-section home-section--white home-regions" id="home-regions-section" aria-labelledby="regions-heading">
+      <div class="home-regions__track" id="home-regions-track">
+        <div class="home-regions__sticky">
+          <div class="home-shell home-regions__header">
+            <div>
+              <p class="home-eyebrow">Ba vùng trọng điểm</p>
+              <h2 id="regions-heading" class="home-section__title">Vùng địa lí nổi bật</h2>
+            </div>
+            <p class="home-regions__hint" aria-hidden="true">Cuộn để chuyển từng vùng</p>
+          </div>
+
+          <div class="home-shell home-regions__viewport">
+            <div id="home-regions-list" class="grid grid-3 home-regions__stage">
+              <!-- Thẻ vùng do js/modules/visitor.js render từ GeoStore -->
+            </div>
+            <div id="home-regions-dots" class="home-regions__dots" role="tablist" aria-label="Chuyển vùng địa lí nổi bật"></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="home-section home-section--bg" aria-labelledby="steps-heading">
+    <!-- 5. "Học như thế nào": SVG path draws on scroll, 3 steps fade in -->
+    <section class="home-section home-section--bg home-method" id="home-method-section" aria-labelledby="steps-heading">
       <div class="home-shell">
-        <h2 id="steps-heading" class="home-section__title">Học như thế nào</h2>
-        <ol class="step-timeline">
-          <li class="step"><span class="step__num">1</span><p class="step__title">Chọn vùng trên bản đồ</p></li>
-          <li class="step"><span class="step__num">2</span><p class="step__title">Bật lớp chuyên đề để so sánh</p></li>
-          <li class="step"><span class="step__num">3</span><p class="step__title">Làm quiz có hình ảnh</p></li>
+        <div class="home-method__header">
+          <p class="home-eyebrow">Lộ trình học tập</p>
+          <h2 id="steps-heading" class="home-section__title">Học như thế nào</h2>
+        </div>
+
+        <div class="home-method__route-wrap" aria-hidden="true">
+          <svg class="home-method__svg" viewBox="0 0 960 96" preserveAspectRatio="xMidYMid meet" fill="none">
+            <path class="home-method__track-path"
+                  d="M 40 62 C 90 62, 115 44, 160 44 C 265 44, 345 14, 480 48 C 615 82, 695 52, 800 52 C 845 52, 875 34, 920 34"/>
+            <path id="home-method-path"
+                  class="home-method__draw-path"
+                  d="M 40 62 C 90 62, 115 44, 160 44 C 265 44, 345 14, 480 48 C 615 82, 695 52, 800 52 C 845 52, 875 34, 920 34"/>
+            <circle class="home-method__node" data-step="0" cx="160" cy="44" r="5"/>
+            <circle class="home-method__node" data-step="1" cx="480" cy="48" r="5"/>
+            <circle class="home-method__node" data-step="2" cx="800" cy="52" r="5"/>
+          </svg>
+        </div>
+
+        <ol class="step-timeline" id="home-step-timeline">
+          <li class="step" data-step="0">
+            <span class="step__num">01</span>
+            <p class="step__title">Chọn vùng trên bản đồ</p>
+            <p class="step__desc">Mở bản đồ Việt Nam và chọn trực tiếp vùng hoặc địa danh để xem đặc điểm tự nhiên và tọa độ.</p>
+          </li>
+          <li class="step" data-step="1">
+            <span class="step__num">02</span>
+            <p class="step__title">Bật lớp chuyên đề để so sánh</p>
+            <p class="step__desc">Kết hợp các lớp khí hậu, địa hình, dân cư và kinh tế để đối chiếu sự phân hóa giữa các vùng.</p>
+          </li>
+          <li class="step" data-step="2">
+            <span class="step__num">03</span>
+            <p class="step__title">Làm quiz có hình ảnh</p>
+            <p class="step__desc">Luyện tập với câu hỏi trắc nghiệm kèm lược đồ minh họa và phần giải thích rõ ràng sau mỗi đáp án.</p>
+          </li>
         </ol>
       </div>
     </section>
 
+    <!-- 6. Existing register/login band -->
     <section class="cta-band" aria-labelledby="cta-heading">
       <div class="home-shell cta-band__inner">
-        <h2 id="cta-heading" class="cta-band__title">Đăng ký để lưu tiến độ học</h2>
+        <div>
+          <p class="home-eyebrow">Tài khoản học sinh</p>
+          <h2 id="cta-heading" class="cta-band__title">Đăng ký để lưu tiến độ học</h2>
+        </div>
         <div class="cta-band__actions">
           <a class="btn btn-primary" href="register.html">Đăng ký</a>
           <a class="btn btn-outline" href="register.html">Đăng nhập</a>
