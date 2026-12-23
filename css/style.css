@@ -610,11 +610,12 @@ h3 { font-size: 1.125rem; line-height: 1.35; }
 }
 
 /* ==========================================================================
-   Visitor Home — index.html (body.page-home)
-   Scoped strictly to body.page-home so all other pages keep their styles.
-   Colors strictly derived from :root & body.page-home CSS variables.
+   GeoAtlas UI v2 — Shared Opt-In Editorial Theme (body.ui-v2)
+   Opt in per page with <body class="ui-v2"> (optionally alongside a page class).
+   Pages without .ui-v2 keep the original styles unchanged.
+   Colors strictly derived from :root & region CSS variables.
    ========================================================================== */
-body.page-home {
+body.ui-v2 {
   --r-tdmnpb: #6f7f6a;
   --r-dbsh: #cfc09b;
   --r-btb: #c29179;
@@ -623,24 +624,72 @@ body.page-home {
   --r-dnb: #b08d5f;
   --r-dbscl: #7d94a8;
   --sea: #e9f2ec;
-  --home-inset: clamp(20px, 5vw, 64px);
-  --home-display: 'Lora', Georgia, 'Times New Roman', serif;
-  --home-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --home-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --ui-inset: clamp(20px, 5vw, 64px);
+  --ui-display: 'Lora', Georgia, 'Times New Roman', serif;
+  --ui-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ui-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
   background-color: var(--color-bg);
   color: var(--color-text);
 }
 
-body.page-home .home-shell {
+/* --- UI v2 Layout Shell & Section Surfaces --- */
+body.ui-v2 .ui-shell,
+body.ui-v2 .home-shell {
   width: 100%;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 0 var(--home-inset);
+  padding: 0 var(--ui-inset);
 }
 
-body.page-home .home-eyebrow {
+body.ui-v2 .ui-section,
+body.ui-v2 .home-section {
+  padding: 88px 0;
+}
+
+body.ui-v2 .ui-section--white,
+body.ui-v2 .home-section--white {
+  background: var(--color-surface);
+}
+
+body.ui-v2 .ui-section--bg,
+body.ui-v2 .home-section--bg {
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+}
+
+/* --- UI v2 Typography & Headings --- */
+body.ui-v2 h1,
+body.ui-v2 h2,
+body.ui-v2 h3 {
+  font-family: var(--ui-display);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+body.ui-v2 h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.14;
+}
+
+body.ui-v2 h2 {
+  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+  line-height: 1.18;
+}
+
+body.ui-v2 h3 {
+  font-size: 1.375rem;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+body.ui-v2 .ui-eyebrow,
+body.ui-v2 .home-eyebrow {
   margin: 0 0 12px;
-  font-family: var(--home-mono);
+  font-family: var(--ui-mono);
   font-size: 0.75rem;
   font-style: italic;
   font-weight: 500;
@@ -649,97 +698,37 @@ body.page-home .home-eyebrow {
   color: var(--color-primary);
 }
 
-/* --- 1. Topbar (transparent over hero -> solid light surface on scroll) --- */
-body.page-home .topbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 40;
-  background: transparent;
-  border-bottom: 1px solid transparent;
-  box-shadow: none;
-  transition: background-color 0.35s var(--home-ease),
-              border-color 0.35s var(--home-ease),
-              backdrop-filter 0.35s var(--home-ease);
-}
-
-body.page-home .topbar-inner {
-  height: 76px;
-  gap: 32px;
-  padding: 0 var(--home-inset);
-  transition: height 0.35s var(--home-ease);
-}
-
-body.page-home .brand {
-  gap: 10px;
-  font-family: var(--home-display);
-  font-size: 1.25rem;
+body.ui-v2 .ui-section-title,
+body.ui-v2 .home-section__title {
+  margin: 0;
+  font-family: var(--ui-display);
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
   font-style: italic;
+  line-height: 1.16;
   font-weight: 700;
-  letter-spacing: -0.015em;
-  color: var(--color-surface);
-  text-shadow: 0 1px 2px color-mix(in srgb, var(--color-text) 35%, transparent);
-  transition: color 0.3s ease;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
 }
 
-body.page-home .brand:hover {
-  text-decoration: none;
-}
-
-body.page-home .brand-mark {
-  width: 22px;
-  height: 22px;
-  border-radius: 0;
-  background: transparent;
-  color: var(--color-primary-soft);
-  transition: color 0.3s ease;
-}
-
-body.page-home .brand-mark svg {
-  width: 22px;
-  height: 22px;
-}
-
-body.page-home .nav-links {
-  gap: 32px;
-}
-
-body.page-home .nav-links a:not(.btn) {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0;
-  border-radius: 0;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: color-mix(in srgb, var(--color-surface) 92%, transparent);
-  text-shadow: 0 1px 2px color-mix(in srgb, var(--color-text) 35%, transparent);
-  transition: color 0.25s ease;
-}
-
-body.page-home .nav-links a:not(.btn):hover {
-  color: var(--color-surface);
-  background: transparent;
-  text-decoration: none;
-}
-
-body.page-home .nav-links a:not(.btn).active {
-  color: var(--color-surface);
+body.ui-v2 .ui-link {
+  display: inline-block;
+  padding-bottom: 3px;
+  font-size: 0.875rem;
   font-weight: 600;
-  background: transparent;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 8px;
+  color: var(--color-primary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-primary);
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-body.page-home .topbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+body.ui-v2 .ui-link:hover {
+  color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+  text-decoration: none;
 }
 
-body.page-home .btn {
+/* --- UI v2 Buttons & Form Controls --- */
+body.ui-v2 .btn {
   min-height: 44px;
   padding: 0 22px;
   border-radius: 0;
@@ -748,82 +737,461 @@ body.page-home .btn {
   letter-spacing: 0.01em;
 }
 
-body.page-home .topbar-actions .btn-outline {
-  background: color-mix(in srgb, var(--color-text) 22%, transparent);
+body.ui-v2 .btn-primary {
+  background: var(--color-primary);
   color: var(--color-surface);
-  border-color: color-mix(in srgb, var(--color-surface) 60%, transparent);
+  border-color: var(--color-primary);
 }
 
-body.page-home .topbar-actions .btn-outline:hover {
-  background: color-mix(in srgb, var(--color-surface) 18%, transparent);
-  border-color: var(--color-surface);
-  color: var(--color-surface);
+body.ui-v2 .btn-primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
 }
 
-body.page-home .menu-toggle {
+body.ui-v2 .btn-outline {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+body.ui-v2 .btn-outline:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+body.ui-v2 .btn-secondary {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  border-color: var(--color-border);
+}
+
+body.ui-v2 .form-control {
+  border-radius: 0;
+}
+
+/* --- UI v2 Cards, Region Cards & Chips --- */
+body.ui-v2 .card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+  padding: 24px;
+  box-shadow: none;
+}
+
+body.ui-v2 .region-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: none;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+}
+
+body.ui-v2 .region-card__media {
+  position: relative;
+  flex: none;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--sea);
+}
+
+body.ui-v2 .region-card__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+body.ui-v2 .region-card__media img.region-card__locator {
+  top: auto;
+  right: 14px;
+  bottom: 14px;
+  left: auto;
+  width: 68px;
+  height: auto;
+  padding: 5px;
+  object-fit: fill;
+  background: color-mix(in srgb, var(--color-surface) 95%, transparent);
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+}
+
+body.ui-v2 .region-card__rule {
+  height: 3px;
+  background: var(--tone, var(--color-border));
+}
+
+body.ui-v2 .region-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px 24px 28px;
+}
+
+body.ui-v2 .region-card__index {
+  margin: 0;
+  font-family: var(--ui-mono);
+  font-size: 0.75rem;
+  font-style: italic;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+body.ui-v2 .region-card__title {
+  margin: 0;
+  font-family: var(--ui-display);
+  font-size: 1.375rem;
+  font-style: italic;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--color-text);
+}
+
+body.ui-v2 .region-card__desc {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--color-muted);
+}
+
+body.ui-v2 .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.ui-v2 .chip {
+  padding: 4px 11px;
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+body.ui-v2 .region-card__link {
+  margin-top: 4px;
+  padding-bottom: 3px;
+  align-self: flex-start;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-primary);
+}
+
+body.ui-v2 .region-card__link:hover {
+  color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+  text-decoration: none;
+}
+
+/* --- UI v2 Navigation (.topbar solid light default + .topbar--overlay hero variant) --- */
+body.ui-v2 .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--color-surface) 95%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: none;
+  transition: background-color 0.35s var(--ui-ease),
+              border-color 0.35s var(--ui-ease),
+              backdrop-filter 0.35s var(--ui-ease);
+}
+
+body.ui-v2 .topbar-inner {
+  height: 68px;
+  gap: 32px;
+  padding: 0 var(--ui-inset);
+  transition: height 0.35s var(--ui-ease);
+}
+
+body.ui-v2 .brand {
+  gap: 10px;
+  font-family: var(--ui-display);
+  font-size: 1.25rem;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--color-text);
+  transition: color 0.3s ease;
+}
+
+body.ui-v2 .brand:hover {
+  text-decoration: none;
+}
+
+body.ui-v2 .brand-mark {
+  width: 22px;
+  height: 22px;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-primary);
+  transition: color 0.3s ease;
+}
+
+body.ui-v2 .brand-mark svg {
+  width: 22px;
+  height: 22px;
+}
+
+body.ui-v2 .nav-links {
+  gap: 32px;
+}
+
+body.ui-v2 .nav-links a:not(.btn) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  transition: color 0.25s ease;
+}
+
+body.ui-v2 .nav-links a:not(.btn):hover {
+  color: var(--color-text);
+  background: transparent;
+  text-decoration: none;
+}
+
+body.ui-v2 .nav-links a:not(.btn).active {
+  color: var(--color-text);
+  font-weight: 600;
+  background: transparent;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+body.ui-v2 .topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+body.ui-v2 .menu-toggle {
   display: none;
   width: 44px;
   height: 44px;
   padding: 0;
   align-items: center;
   justify-content: center;
-  background: color-mix(in srgb, var(--color-text) 24%, transparent);
-  color: var(--color-surface);
-  border: 1px solid color-mix(in srgb, var(--color-surface) 55%, transparent);
+  background: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
   border-radius: 0;
 }
 
-body.page-home .menu-toggle svg {
+body.ui-v2 .menu-toggle svg {
   width: 20px;
   height: 20px;
 }
 
-/* Scrolled solid light navbar */
-body.page-home .topbar.is-scrolled {
+/* Transparent-over-hero nav modifier (transitions to solid when .is-scrolled is toggled) */
+body.ui-v2 .topbar.topbar--overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom-color: transparent;
+}
+
+body.ui-v2 .topbar.topbar--overlay .topbar-inner {
+  height: 76px;
+}
+
+body.ui-v2 .topbar.topbar--overlay .brand {
+  color: var(--color-surface);
+  text-shadow: 0 1px 2px color-mix(in srgb, var(--color-text) 35%, transparent);
+}
+
+body.ui-v2 .topbar.topbar--overlay .brand-mark {
+  color: var(--color-primary-soft);
+}
+
+body.ui-v2 .topbar.topbar--overlay .nav-links a:not(.btn) {
+  color: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  text-shadow: 0 1px 2px color-mix(in srgb, var(--color-text) 35%, transparent);
+}
+
+body.ui-v2 .topbar.topbar--overlay .nav-links a:not(.btn):hover,
+body.ui-v2 .topbar.topbar--overlay .nav-links a:not(.btn).active {
+  color: var(--color-surface);
+}
+
+body.ui-v2 .topbar.topbar--overlay .topbar-actions .btn-outline {
+  background: color-mix(in srgb, var(--color-text) 22%, transparent);
+  color: var(--color-surface);
+  border-color: color-mix(in srgb, var(--color-surface) 60%, transparent);
+}
+
+body.ui-v2 .topbar.topbar--overlay .topbar-actions .btn-outline:hover {
+  background: color-mix(in srgb, var(--color-surface) 18%, transparent);
+  border-color: var(--color-surface);
+  color: var(--color-surface);
+}
+
+body.ui-v2 .topbar.topbar--overlay .menu-toggle {
+  background: color-mix(in srgb, var(--color-text) 24%, transparent);
+  color: var(--color-surface);
+  border-color: color-mix(in srgb, var(--color-surface) 55%, transparent);
+}
+
+body.ui-v2 .topbar.topbar--overlay.is-scrolled {
   background: color-mix(in srgb, var(--color-surface) 95%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom-color: var(--color-border);
 }
 
-body.page-home .topbar.is-scrolled .topbar-inner {
+body.ui-v2 .topbar.topbar--overlay.is-scrolled .topbar-inner {
   height: 64px;
 }
 
-body.page-home .topbar.is-scrolled .brand {
+body.ui-v2 .topbar.topbar--overlay.is-scrolled .brand {
   color: var(--color-text);
   text-shadow: none;
 }
 
-body.page-home .topbar.is-scrolled .brand-mark {
+body.ui-v2 .topbar.topbar--overlay.is-scrolled .brand-mark {
   color: var(--color-primary);
 }
 
-body.page-home .topbar.is-scrolled .nav-links a:not(.btn) {
+body.ui-v2 .topbar.topbar--overlay.is-scrolled .nav-links a:not(.btn) {
   color: var(--color-muted);
   text-shadow: none;
 }
 
-body.page-home .topbar.is-scrolled .nav-links a:not(.btn):hover,
-body.page-home .topbar.is-scrolled .nav-links a:not(.btn).active {
+body.ui-v2 .topbar.topbar--overlay.is-scrolled .nav-links a:not(.btn):hover,
+body.ui-v2 .topbar.topbar--overlay.is-scrolled .nav-links a:not(.btn).active {
   color: var(--color-text);
 }
 
-body.page-home .topbar.is-scrolled .topbar-actions .btn-outline {
+body.ui-v2 .topbar.topbar--overlay.is-scrolled .topbar-actions .btn-outline {
   background: var(--color-surface);
   color: var(--color-text);
   border-color: var(--color-border);
 }
 
-body.page-home .topbar.is-scrolled .topbar-actions .btn-outline:hover {
+body.ui-v2 .topbar.topbar--overlay.is-scrolled .topbar-actions .btn-outline:hover {
   border-color: var(--color-primary);
   color: var(--color-primary);
 }
 
-body.page-home .topbar.is-scrolled .menu-toggle {
+body.ui-v2 .topbar.topbar--overlay.is-scrolled .menu-toggle {
   background: transparent;
   color: var(--color-text);
   border-color: var(--color-border);
+}
+
+/* --- UI v2 Footer --- */
+body.ui-v2 .site-footer {
+  padding: 0;
+  text-align: left;
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+}
+
+body.ui-v2 .site-footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 28px;
+  padding-bottom: 28px;
+}
+
+body.ui-v2 .site-footer__course {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+
+body.ui-v2 .site-footer .role-switcher label {
+  font-size: 0.75rem;
+}
+
+body.ui-v2 .site-footer .form-control {
+  width: auto;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.8125rem;
+}
+
+/* --- UI v2 Shared Responsive Rules --- */
+@media (max-width: 1100px) {
+  body.ui-v2 {
+    --ui-inset: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  body.ui-v2 {
+    --ui-inset: 16px;
+  }
+
+  body.ui-v2 .topbar-inner,
+  body.ui-v2 .topbar.topbar--overlay .topbar-inner {
+    height: 64px;
+    gap: 12px;
+  }
+
+  body.ui-v2 .menu-toggle {
+    display: inline-flex;
+  }
+
+  body.ui-v2 .topbar .nav-links.is-open,
+  body.ui-v2 .topbar.topbar--overlay .nav-links.is-open {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  body.ui-v2 .topbar .nav-links.is-open a:not(.btn),
+  body.ui-v2 .topbar.topbar--overlay .nav-links.is-open a:not(.btn) {
+    color: var(--color-muted);
+    text-shadow: none;
+    padding: 0.4rem 0;
+  }
+
+  body.ui-v2 .topbar .nav-links.is-open a:not(.btn).active,
+  body.ui-v2 .topbar .nav-links.is-open a:not(.btn):hover,
+  body.ui-v2 .topbar.topbar--overlay .nav-links.is-open a:not(.btn).active,
+  body.ui-v2 .topbar.topbar--overlay .nav-links.is-open a:not(.btn):hover {
+    color: var(--color-text);
+  }
+
+  body.ui-v2 .site-footer__inner {
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+}
+
+/* ==========================================================================
+   Visitor Home — index.html (body.page-home)
+   Home-page-only sections, layout, and scroll motion layered on top of .ui-v2.
+   ========================================================================== */
+body.page-home {
+  --home-inset: var(--ui-inset);
+  --home-display: var(--ui-display);
+  --home-mono: var(--ui-mono);
+  --home-ease: var(--ui-ease);
 }
 
 /* --- 2. Full-Screen Hero --- */
@@ -995,15 +1363,7 @@ body.page-home .home-hero__actions {
 }
 
 body.page-home .home-hero__actions .btn-primary {
-  background: var(--color-primary);
-  color: var(--color-surface);
-  border-color: var(--color-primary);
   padding: 0 26px;
-}
-
-body.page-home .home-hero__actions .btn-primary:hover {
-  background: var(--color-primary-hover);
-  border-color: var(--color-primary-hover);
 }
 
 body.page-home .home-link-quiet {
@@ -1245,31 +1605,6 @@ body.page-home .stat__label {
   color: var(--color-muted);
 }
 
-/* --- Shared Home Sections --- */
-body.page-home .home-section {
-  padding: 88px 0;
-}
-
-body.page-home .home-section--white {
-  background: var(--color-surface);
-}
-
-body.page-home .home-section--bg {
-  background: var(--color-bg);
-  border-top: 1px solid var(--color-border);
-}
-
-body.page-home .home-section__title {
-  margin: 0;
-  font-family: var(--home-display);
-  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-  font-style: italic;
-  line-height: 1.16;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--color-text);
-}
-
 /* --- 4. Pinned Scroll: 3 Regions (#home-regions-list) --- */
 body.page-home .home-regions {
   padding: 0;
@@ -1311,123 +1646,6 @@ body.page-home #home-regions-list {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
   align-items: stretch;
-}
-
-body.page-home .region-card {
-  display: flex;
-  flex-direction: column;
-  padding: 0;
-  overflow: hidden;
-  box-shadow: none;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 0;
-}
-
-body.page-home .region-card__media {
-  position: relative;
-  flex: none;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background: var(--sea);
-}
-
-body.page-home .region-card__media img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-body.page-home .region-card__media img.region-card__locator {
-  top: auto;
-  right: 14px;
-  bottom: 14px;
-  left: auto;
-  width: 68px;
-  height: auto;
-  padding: 5px;
-  object-fit: fill;
-  background: color-mix(in srgb, var(--color-surface) 95%, transparent);
-  border: 1px solid var(--color-border);
-  border-radius: 0;
-}
-
-body.page-home .region-card__rule {
-  height: 3px;
-  background: var(--tone, var(--color-border));
-}
-
-body.page-home .region-card__body {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 24px 24px 28px;
-}
-
-body.page-home .region-card__index {
-  margin: 0;
-  font-family: var(--home-mono);
-  font-size: 0.75rem;
-  font-style: italic;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-primary);
-}
-
-body.page-home .region-card__title {
-  margin: 0;
-  font-family: var(--home-display);
-  font-size: 1.375rem;
-  font-style: italic;
-  line-height: 1.25;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  color: var(--color-text);
-}
-
-body.page-home .region-card__desc {
-  margin: 0;
-  font-size: 0.9375rem;
-  line-height: 1.65;
-  color: var(--color-muted);
-}
-
-body.page-home .chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-body.page-home .chip {
-  padding: 4px 11px;
-  border: 1px solid var(--color-border);
-  border-radius: 0;
-  font-size: 0.8125rem;
-  line-height: 1.45;
-  color: var(--color-text);
-  background: var(--color-bg);
-}
-
-body.page-home .region-card__link {
-  margin-top: 4px;
-  padding-bottom: 3px;
-  align-self: flex-start;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--color-primary);
-  text-decoration: none;
-  border-bottom: 1px solid var(--color-primary);
-}
-
-body.page-home .region-card__link:hover {
-  color: var(--color-primary-hover);
-  border-color: var(--color-primary-hover);
-  text-decoration: none;
 }
 
 body.page-home .home-regions__dots {
@@ -1689,7 +1907,7 @@ body.page-home .step__desc {
   color: var(--color-muted);
 }
 
-/* --- 6. CtaBand & Footer --- */
+/* --- 6. CtaBand --- */
 body.page-home .cta-band {
   background: var(--color-surface);
   border-top: 1px solid var(--color-border);
@@ -1721,46 +1939,8 @@ body.page-home .cta-band__actions {
   gap: 12px;
 }
 
-body.page-home .site-footer {
-  padding: 0;
-  text-align: left;
-  background: var(--color-bg);
-  border-top: 1px solid var(--color-border);
-}
-
-body.page-home .site-footer__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  padding-top: 28px;
-  padding-bottom: 28px;
-}
-
-body.page-home .site-footer__course {
-  margin: 0;
-  font-size: 0.8125rem;
-  color: var(--color-muted);
-}
-
-body.page-home .site-footer .role-switcher label {
-  font-size: 0.75rem;
-}
-
-body.page-home .site-footer .form-control {
-  width: auto;
-  padding: 0.35rem 0.6rem;
-  font-size: 0.8125rem;
-  border-radius: 0;
-}
-
-/* --- Responsive: tablet (<= 1100px) --- */
+/* --- Home-Specific Responsive: tablet (<= 1100px) --- */
 @media (max-width: 1100px) {
-  body.page-home {
-    --home-inset: 24px;
-  }
-
   body.page-home .home-map-section {
     padding: 64px 0 56px;
   }
@@ -1813,38 +1993,8 @@ body.page-home .site-footer .form-control {
   }
 }
 
-/* --- Responsive: mobile (<= 767px, incl. 390px) — no pinning, stack content --- */
+/* --- Home-Specific Responsive: mobile (<= 767px, incl. 390px) — no pinning, stack content --- */
 @media (max-width: 767px) {
-  body.page-home {
-    --home-inset: 16px;
-  }
-
-  body.page-home .topbar-inner {
-    height: 64px;
-    gap: 12px;
-  }
-
-  body.page-home .menu-toggle {
-    display: inline-flex;
-  }
-
-  /* Ensure opened mobile dropdown always has solid light surface & dark readable ink */
-  body.page-home .topbar .nav-links.is-open {
-    background: var(--color-surface);
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  body.page-home .topbar .nav-links.is-open a:not(.btn) {
-    color: var(--color-muted);
-    text-shadow: none;
-    padding: 0.4rem 0;
-  }
-
-  body.page-home .topbar .nav-links.is-open a:not(.btn).active,
-  body.page-home .topbar .nav-links.is-open a:not(.btn):hover {
-    color: var(--color-text);
-  }
-
   body.page-home .home-hero__inner {
     flex-direction: column;
     align-items: flex-start;
@@ -2028,11 +2178,6 @@ body.page-home .site-footer .form-control {
 
   body.page-home .cta-band__actions .btn {
     flex: 1;
-  }
-
-  body.page-home .site-footer__inner {
-    padding-top: 24px;
-    padding-bottom: 24px;
   }
 }
 
