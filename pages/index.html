@@ -3,60 +3,232 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GeoAtlas — Hệ thống hỗ trợ giảng dạy & học tập Địa lý THPT</title>
+  <title>GeoAtlas — Học địa lí Việt Nam trên bản đồ</title>
+  <meta name="description" content="Bản đồ tương tác bảy vùng địa lí Việt Nam, lớp chồng khí hậu, địa hình, dân cư, kinh tế và câu hỏi ôn tập có hình ảnh cho học sinh THPT.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&amp;family=Lora:ital,wght@0,600;0,700;1,600;1,700&amp;display=swap">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
 </head>
-<body>
-  <header class="topbar">
+<body class="page-home ui-v2">
+  <header class="topbar topbar--overlay" id="home-topbar">
     <div class="topbar-inner">
       <a class="brand" href="index.html">
-        <span class="brand-mark" aria-hidden="true">G</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/>
+            <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/>
+            <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>
+          </svg>
+        </span>
         <span>GeoAtlas</span>
       </a>
-      <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="nav-menu">Menu</button>
       <nav aria-label="Điều hướng chính">
         <ul id="nav-menu" class="nav-links">
-          <li><a href="index.html" class="active">Trang chủ</a></li>
+          <li><a href="index.html" class="active" aria-current="page">Trang chủ</a></li>
           <li><a href="visitor-preview.html">Bản đồ mẫu</a></li>
-          <li><a href="student-dashboard.html">Học sinh</a></li>
-          <li><a href="register.html" class="btn btn-primary">Đăng ký</a></li>
+          <li><a href="register.html">Đăng ký</a></li>
         </ul>
       </nav>
+      <div class="topbar-actions">
+        <a class="btn btn-outline" href="register.html">Đăng nhập</a>
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Mở menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <span class="hero-tag">Địa lý THPT trực quan · BTL-10 CSE122</span>
-      <h1>Khám phá Bản đồ Tương tác &amp; Lớp chồng Khí hậu – Địa hình</h1>
-      <p>Giúp học sinh nắm vững đặc điểm từng vùng kinh tế - tự nhiên qua bản đồ số SVG, lớp chồng thông tin và quiz ôn tập có hình ảnh.</p>
-      <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
-        <a href="visitor-preview.html" class="btn btn-white">Xem bản đồ mẫu →</a>
-        <a href="student-dashboard.html" class="btn btn-secondary">Vào không gian Học sinh</a>
+  <main>
+    <!-- 2. Full-screen Hero -->
+    <section class="home-hero" id="home-hero">
+      <div class="home-hero__media" aria-hidden="true">
+        <img class="home-hero__bg"
+             src="../assets/images/regions/nui-lua-co-dai-o-tay-nguyen.jpg"
+             alt=""
+             decoding="async"
+             fetchpriority="high">
+      </div>
+      <div class="home-hero__scrim" aria-hidden="true"></div>
+
+      <div class="home-shell home-hero__inner">
+        <div class="home-hero__body">
+          <p class="home-hero__label">Địa lí 10-12 · Bản đồ tương tác</p>
+          <h1>
+            <span class="home-hero__line"><span>Học địa lí Việt Nam</span></span>
+            <span class="home-hero__line"><span>trên bản đồ thật</span></span>
+          </h1>
+          <p class="home-hero__lede">Bật từng lớp khí hậu, địa hình, dân cư, kinh tế và ôn tập bằng câu hỏi có hình ảnh.</p>
+          <div class="home-hero__actions">
+            <a class="btn btn-primary" href="visitor-preview.html">
+              <span>Xem bản đồ mẫu</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="home-link-quiet" href="register.html">Đăng nhập học sinh</a>
+          </div>
+        </div>
+
+        <p class="home-hero__cue" aria-hidden="true">
+          <span>Cuộn để khám phá</span>
+          <span class="home-hero__cue-arrow">↓</span>
+        </p>
       </div>
     </section>
 
-    <section aria-labelledby="regions-heading">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
-        <h2 id="regions-heading">Vùng địa lý nổi bật</h2>
-        <div class="role-switcher">
-          <label for="role-switcher-select">Chuyển nhanh vai trò:</label>
-          <select id="role-switcher-select" class="form-control" style="width:auto;">
-            <option value="index.html" selected>Khách (Visitor)</option>
-            <option value="student-dashboard.html">Học sinh (Student)</option>
-          </select>
+    <!-- 3. Existing Vietnam map with 7 regions, Hoàng Sa & Trường Sa, and stats strip -->
+    <section class="home-map-section" aria-labelledby="map-section-heading">
+      <div class="home-shell">
+        <div class="home-map-section__header">
+          <p class="home-eyebrow">Lãnh thổ &amp; phân vùng</p>
+          <h2 id="map-section-heading" class="home-section__title">Bảy vùng địa lí Việt Nam và hai quần đảo</h2>
+          <p class="home-map-section__lede">Quan sát toàn cảnh bảy vùng kinh tế - xã hội cùng quần đảo Hoàng Sa và Trường Sa trước khi mở các lớp dữ liệu chuyên đề.</p>
+        </div>
+
+        <figure class="hero-map" aria-labelledby="hero-map-caption">
+          <div class="hero-map__panel">
+            <div class="hero-map__pane">
+              <div class="hero-map__art">
+                <img src="../assets/images/vn-regions-tn.svg"
+                     alt="Bản đồ Việt Nam chia thành bảy vùng địa lí, vùng Tây Nguyên được đánh dấu, kèm quần đảo Hoàng Sa và Trường Sa ở Biển Đông"
+                     decoding="async" loading="lazy">
+                <span class="hero-map__pin hero-map__pin--left" style="left:57%;top:44.3%">Hoàng Sa</span>
+                <span class="hero-map__pin hero-map__pin--above" style="left:80%;top:72%">Trường Sa</span>
+                <span class="hero-map__sea-label" style="left:76%;top:59%">Biển Đông</span>
+              </div>
+            </div>
+
+            <div class="hero-map__side">
+              <ul class="hero-map__index" aria-label="Bảy vùng địa lí">
+                <li><a class="region-row" href="visitor-preview.html"><span class="region-row__swatch" style="background:var(--r-tdmnpb)" aria-hidden="true"></span>Trung du và miền núi phía Bắc</a></li>
+                <li><a class="region-row" href="visitor-preview.html"><span class="region-row__swatch" style="background:var(--r-dbsh)" aria-hidden="true"></span>Đồng bằng sông Hồng</a></li>
+                <li><a class="region-row" href="visitor-preview.html"><span class="region-row__swatch" style="background:var(--r-btb)" aria-hidden="true"></span>Bắc Trung Bộ</a></li>
+                <li><a class="region-row" href="visitor-preview.html"><span class="region-row__swatch" style="background:var(--r-dhntb)" aria-hidden="true"></span>Duyên hải Nam Trung Bộ</a></li>
+                <li><a class="region-row region-row--active" href="visitor-preview.html" aria-current="true"><span class="region-row__swatch" style="background:var(--r-tn)" aria-hidden="true"></span>Tây Nguyên</a></li>
+                <li><a class="region-row" href="visitor-preview.html"><span class="region-row__swatch" style="background:var(--r-dnb)" aria-hidden="true"></span>Đông Nam Bộ</a></li>
+                <li><a class="region-row" href="visitor-preview.html"><span class="region-row__swatch" style="background:var(--r-dbscl)" aria-hidden="true"></span>Đồng bằng sông Cửu Long</a></li>
+              </ul>
+              <div class="hero-map__selection">
+                <p class="hero-map__selection-name">Tây Nguyên</p>
+                <a class="hero-map__selection-link" href="visitor-preview.html">Xem trên bản đồ →</a>
+              </div>
+            </div>
+          </div>
+          <figcaption id="hero-map-caption" class="sr-only">Bảy vùng kinh tế - xã hội của Việt Nam</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="stat-strip" aria-label="Số liệu học liệu">
+      <div class="home-shell">
+        <div class="stat-strip__row">
+          <div class="stat">
+            <div class="stat__value">7</div>
+            <div class="stat__label">vùng địa lí</div>
+          </div>
+          <div class="stat">
+            <div class="stat__value">4</div>
+            <div class="stat__label">lớp bản đồ</div>
+          </div>
+          <div class="stat">
+            <div class="stat__value">3</div>
+            <div class="stat__label">câu hỏi ôn tập</div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div id="home-regions-list" class="grid grid-3">
-        <!-- Render động bằng JavaScript từ geo-store.js -->
+    <!-- 4. Pinned scroll: 3 regions rendered from GeoStore -->
+    <section class="home-section home-section--white home-regions" id="home-regions-section" aria-labelledby="regions-heading">
+      <div class="home-regions__track" id="home-regions-track">
+        <div class="home-regions__sticky">
+          <div class="home-shell home-regions__header">
+            <div>
+              <p class="home-eyebrow">Ba vùng trọng điểm</p>
+              <h2 id="regions-heading" class="home-section__title">Vùng địa lí nổi bật</h2>
+            </div>
+            <p class="home-regions__hint" aria-hidden="true">Cuộn để chuyển từng vùng</p>
+          </div>
+
+          <div class="home-shell home-regions__viewport">
+            <div id="home-regions-list" class="grid grid-3 home-regions__stage">
+              <!-- Thẻ vùng do js/modules/visitor.js render từ GeoStore -->
+            </div>
+            <div id="home-regions-dots" class="home-regions__dots" role="tablist" aria-label="Chuyển vùng địa lí nổi bật"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. "Học như thế nào": SVG path draws on scroll, 3 steps fade in -->
+    <section class="home-section home-section--bg home-method" id="home-method-section" aria-labelledby="steps-heading">
+      <div class="home-shell">
+        <div class="home-method__header">
+          <p class="home-eyebrow">Lộ trình học tập</p>
+          <h2 id="steps-heading" class="home-section__title">Học như thế nào</h2>
+        </div>
+
+        <div class="home-method__route-wrap" aria-hidden="true">
+          <svg class="home-method__svg" viewBox="0 0 960 96" preserveAspectRatio="xMidYMid meet" fill="none">
+            <path class="home-method__track-path"
+                  d="M 40 62 C 90 62, 115 44, 160 44 C 265 44, 345 14, 480 48 C 615 82, 695 52, 800 52 C 845 52, 875 34, 920 34"/>
+            <path id="home-method-path"
+                  class="home-method__draw-path"
+                  d="M 40 62 C 90 62, 115 44, 160 44 C 265 44, 345 14, 480 48 C 615 82, 695 52, 800 52 C 845 52, 875 34, 920 34"/>
+            <circle class="home-method__node" data-step="0" cx="160" cy="44" r="5"/>
+            <circle class="home-method__node" data-step="1" cx="480" cy="48" r="5"/>
+            <circle class="home-method__node" data-step="2" cx="800" cy="52" r="5"/>
+          </svg>
+        </div>
+
+        <ol class="step-timeline" id="home-step-timeline">
+          <li class="step" data-step="0">
+            <span class="step__num">01</span>
+            <p class="step__title">Chọn vùng trên bản đồ</p>
+            <p class="step__desc">Mở bản đồ Việt Nam và chọn trực tiếp vùng hoặc địa danh để xem đặc điểm tự nhiên và tọa độ.</p>
+          </li>
+          <li class="step" data-step="1">
+            <span class="step__num">02</span>
+            <p class="step__title">Bật lớp chuyên đề để so sánh</p>
+            <p class="step__desc">Kết hợp các lớp khí hậu, địa hình, dân cư và kinh tế để đối chiếu sự phân hóa giữa các vùng.</p>
+          </li>
+          <li class="step" data-step="2">
+            <span class="step__num">03</span>
+            <p class="step__title">Làm quiz có hình ảnh</p>
+            <p class="step__desc">Luyện tập với câu hỏi trắc nghiệm kèm lược đồ minh họa và phần giải thích rõ ràng sau mỗi đáp án.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. Existing register/login band -->
+    <section class="cta-band" aria-labelledby="cta-heading">
+      <div class="home-shell cta-band__inner">
+        <div>
+          <p class="home-eyebrow">Tài khoản học sinh</p>
+          <h2 id="cta-heading" class="cta-band__title">Đăng ký để lưu tiến độ học</h2>
+        </div>
+        <div class="cta-band__actions">
+          <a class="btn btn-primary" href="register.html">Đăng ký</a>
+          <a class="btn btn-outline" href="register.html">Đăng nhập</a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    GeoAtlas · BTL-10 CSE122 · Phụ trách Khách &amp; Học sinh: Lợi (SV1)
+    <div class="home-shell site-footer__inner">
+      <p class="site-footer__course">Học phần Phát triển ứng dụng Web cơ bản (CSE122)</p>
+      <div class="role-switcher">
+        <label for="role-switcher-select">Chuyển vai trò:</label>
+        <select id="role-switcher-select" class="form-control">
+          <option value="index.html" selected>Khách (Visitor)</option>
+          <option value="student-dashboard.html">Học sinh (Student)</option>
+        </select>
+      </div>
+    </div>
   </footer>
 
   <script src="../js/main.js"></script>

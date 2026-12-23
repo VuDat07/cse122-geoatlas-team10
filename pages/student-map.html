@@ -4,10 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bản đồ tương tác — GeoAtlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
 </head>
-<body>
+<body class="page-student-map">
   <div class="app-shell">
     <aside id="sidebar-menu" class="sidebar" aria-label="Menu Học sinh">
       <a class="brand" href="index.html">
@@ -61,12 +65,14 @@
         <div id="map-state-box"></div>
 
         <section id="map-workspace" class="grid grid-map">
-          <article class="map-stage">
-            <h2 style="font-size:1rem; margin-bottom:0.5rem;">Bản đồ SVG tương tác (Click địa danh để xem chi tiết)</h2>
-            <svg id="student-svg-map" class="map-svg" viewBox="0 0 400 340" role="img" aria-label="Bản đồ tương tác Việt Nam">
-              <path d="M165,25 L255,40 L240,105 L285,180 L265,245 L185,315 L125,290 L165,225 L190,145 L155,75 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="2"></path>
-              <g id="student-map-pins"></g>
-            </svg>
+          <article class="map-stage" aria-label="Bản đồ Việt Nam">
+            <h2 style="font-size:1rem; margin-bottom:0.5rem;">Bản đồ Việt Nam tương tác (Click điểm đánh dấu)</h2>
+            <p id="student-map-note" class="map-note hidden" role="alert"></p>
+            <div id="student-map-pins" class="map-canvas"></div>
+            <p class="map-stage__legend">
+              <span class="map-stage__swatch" aria-hidden="true"></span>Lãnh thổ Việt Nam
+              <span class="map-stage__swatch map-stage__swatch--islands" aria-hidden="true"></span>Quần đảo Hoàng Sa, Trường Sa
+            </p>
           </article>
 
           <aside class="card" aria-live="polite">
@@ -97,6 +103,7 @@
     </div>
   </div>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="../js/main.js"></script>
   <script src="../js/modules/geo-store.js"></script>
   <script src="../js/modules/student-map.js"></script>

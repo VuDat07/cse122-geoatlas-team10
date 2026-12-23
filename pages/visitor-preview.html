@@ -4,10 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Preview Bản đồ mẫu — GeoAtlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
 </head>
-<body>
+<body class="page-preview">
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="index.html">
@@ -47,12 +51,14 @@
     <div id="preview-state-container"></div>
 
     <section id="preview-workspace" class="grid grid-map">
-      <article class="map-stage" aria-label="Bản đồ SVG mẫu">
+      <article class="map-stage" aria-label="Bản đồ Việt Nam">
         <h2 style="font-size:1rem; margin-bottom:0.5rem;">Bản đồ Việt Nam thu gọn (Click điểm đánh dấu)</h2>
-        <svg id="preview-svg-map" class="map-svg" viewBox="0 0 400 340" role="img" aria-label="Bản đồ mẫu các vùng địa lý Việt Nam">
-          <path d="M165,25 L255,40 L240,105 L285,180 L265,245 L185,315 L125,290 L165,225 L190,145 L155,75 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="2"></path>
-          <g id="preview-pins-layer"></g>
-        </svg>
+        <p id="preview-map-note" class="map-note hidden" role="alert"></p>
+        <div id="preview-pins-layer" class="map-canvas"></div>
+        <p class="map-stage__legend">
+          <span class="map-stage__swatch" aria-hidden="true"></span>Lãnh thổ Việt Nam
+          <span class="map-stage__swatch map-stage__swatch--islands" aria-hidden="true"></span>Quần đảo Hoàng Sa, Trường Sa
+        </p>
       </article>
 
       <aside class="card" aria-live="polite">
@@ -70,6 +76,7 @@
     GeoAtlas · BTL-10 CSE122 · Trang Preview Bản đồ mẫu (Khách)
   </footer>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="../js/main.js"></script>
   <script src="../js/modules/geo-store.js"></script>
   <script src="../js/modules/visitor.js"></script>
