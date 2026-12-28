@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý Vùng &amp; Địa danh — GeoAtlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&amp;family=Lora:ital,wght@0,600;0,700;1,600;1,700&amp;display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/teacher.css">
+</head>
+<body class="ui-v2 page-student page-teacher page-teacher-regions">
+  <header class="stu-topbar" id="stu-topbar">
+    <div class="stu-topbar__inner">
+      <div class="stu-topbar__left">
+        <a class="brand" href="teacher-dashboard.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/>
+              <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/>
+              <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>
+            </svg>
+          </span>
+          <span>GeoAtlas</span>
+        </a>
+
+        <nav aria-label="Điều hướng giáo viên">
+          <ul class="stu-nav">
+            <li><a class="stu-nav__link" href="teacher-dashboard.html">Tổng quan</a></li>
+            <li><a class="stu-nav__link active" aria-current="page" href="teacher-region-manage.html">Vùng &amp; Địa danh</a></li>
+            <li><a class="stu-nav__link" href="teacher-map-build.html">Lớp bản đồ</a></li>
+            <li><a class="stu-nav__link" href="teacher-lesson-build.html">Bài giảng</a></li>
+            <li><a class="stu-nav__link" href="teacher-assignment.html">Bài tập &amp; Chấm</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="stu-topbar__right">
+        <span class="stu-role-pill">Giáo viên</span>
+        <div class="stu-dropdown">
+          <button type="button" class="stu-avatar-btn" data-dropdown-toggle="tea-account-menu" aria-expanded="false" aria-haspopup="true" aria-label="Tài khoản giáo viên">
+            <span class="stu-avatar-circle" data-tea-initial aria-hidden="true">G</span>
+            <span class="stu-avatar-name" data-tea-name>Giáo viên Địa lí</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="tea-account-menu" class="stu-dropdown__menu stu-dropdown__menu--right" role="menu">
+            <div class="stu-account-head">
+              <p class="stu-account-head__name" data-tea-name>Giáo viên Địa lí</p>
+              <p class="stu-account-head__meta" data-tea-email>giaovien@geoatlas.edu.vn</p>
+              <p class="stu-account-head__meta" data-tea-class>Phụ trách lớp 12A3 · Mã GV GV001</p>
+            </div>
+            <button type="button" class="stu-dropdown__item" role="menuitem" data-tea-modal="profile">Hồ sơ giáo viên</button>
+            <button type="button" class="stu-dropdown__item" role="menuitem" data-tea-modal="notifications">
+              <span class="stu-dropdown__item-left">Thông báo</span>
+              <span class="stu-badge-dot hidden" data-tea-unread></span>
+            </button>
+            <button type="button" class="stu-dropdown__item" role="menuitem" data-tea-modal="guide">Hướng dẫn sử dụng</button>
+            <div class="stu-dropdown__divider"></div>
+            <button type="button" class="stu-dropdown__item" role="menuitem" data-tea-logout style="color:var(--color-danger);">Đăng xuất</button>
+          </div>
+        </div>
+
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="stu-mobile-drawer" aria-label="Mở menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="stu-drawer-backdrop" class="stu-drawer-backdrop" aria-hidden="true"></div>
+  <aside id="stu-mobile-drawer" class="stu-mobile-drawer" aria-label="Menu Giáo viên di động">
+    <div class="stu-mobile-drawer__head">
+      <strong style="font-family:var(--ui-display); font-style:italic;">Không gian Giáo viên</strong>
+      <button type="button" id="stu-drawer-close" class="stu-mobile-drawer__close" aria-label="Đóng menu">×</button>
+    </div>
+    <a class="stu-dropdown__item" href="teacher-dashboard.html">Tổng quan lớp học</a>
+    <a class="stu-dropdown__item active" href="teacher-region-manage.html">Vùng &amp; Địa danh</a>
+    <a class="stu-dropdown__item" href="teacher-map-build.html">Lớp bản đồ chuyên đề</a>
+    <a class="stu-dropdown__item" href="teacher-lesson-build.html">Soạn bài giảng</a>
+    <a class="stu-dropdown__item" href="teacher-assignment.html">Giao bài tập &amp; Chấm điểm</a>
+    <div class="stu-dropdown__divider"></div>
+    <button type="button" class="stu-dropdown__item" data-tea-modal="notifications">Thông báo</button>
+    <button type="button" class="stu-dropdown__item" data-tea-modal="profile">Hồ sơ giáo viên</button>
+    <button type="button" class="stu-dropdown__item" data-tea-modal="guide">Hướng dẫn sử dụng</button>
+    <button type="button" class="stu-dropdown__item" data-tea-logout style="color:var(--color-danger);">Đăng xuất</button>
+  </aside>
+
+  <main class="stu-main">
+    <div class="stu-page-head">
+      <div>
+        <p class="ui-eyebrow">Không gian Giáo viên · Biên tập dữ liệu địa lí</p>
+        <h1>Quản lý Vùng địa lí &amp; Địa danh tọa độ</h1>
+        <p class="stu-page-head__sub">Thêm, sửa, xóa vùng trọng điểm và địa danh tiêu biểu; kiểm tra vị trí trực tiếp trên bản đồ Leaflet Việt Nam và đồng bộ về GeoStore.</p>
+      </div>
+      <div class="tea-actions-row">
+        <span id="tea-api-status" class="tea-api-pill">Đang kiểm tra kết nối...</span>
+        <button type="button" id="btn-new-place" class="btn btn-primary">+ Thêm địa danh</button>
+        <button type="button" id="btn-new-region" class="btn btn-outline">+ Thêm vùng</button>
+      </div>
+    </div>
+
+    <section class="stu-stat-strip" aria-label="Thống kê vùng và địa danh">
+      <div class="stu-stat-cell">
+        <div class="stu-stat-cell__label">Vùng trọng điểm</div>
+        <div id="kpi-reg-count" class="stu-stat-cell__val">--</div>
+      </div>
+      <div class="stu-stat-cell">
+        <div class="stu-stat-cell__label">Địa danh đã gắn ghim</div>
+        <div id="kpi-place-count" class="stu-stat-cell__val">--</div>
+      </div>
+      <div class="stu-stat-cell">
+        <div class="stu-stat-cell__label">Đơn vị bản đồ</div>
+        <div class="stu-stat-cell__val">7 vùng · 34 tỉnh</div>
+      </div>
+      <div class="stu-stat-cell">
+        <div class="stu-stat-cell__label">Đang chọn</div>
+        <div id="kpi-selected-label" class="stu-stat-cell__val" style="font-size:1.25rem;">Toàn quốc</div>
+      </div>
+    </section>
+
+    <section class="stu-filter-bar" aria-label="Lọc vùng và địa danh">
+      <div class="form-group">
+        <label for="reg-filter-select">Lọc theo vùng địa lí</label>
+        <select id="reg-filter-select" class="form-control">
+          <option value="all">Tất cả 7 vùng (Toàn quốc)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="reg-search-input">Tìm tên địa danh, vùng, đặc điểm</label>
+        <input id="reg-search-input" type="search" class="form-control" placeholder="Nhập Đà Lạt, Hà Nội, bazan...">
+      </div>
+      <button type="button" id="btn-reg-reset" class="btn btn-outline">Đặt lại lọc</button>
+    </section>
+
+    <section class="stu-map-workspace">
+      <article class="vn-map-stage" aria-label="Bản đồ quản lý vùng và địa danh Việt Nam">
+        <div id="teacher-region-map" class="vn-map-canvas"></div>
+      </article>
+
+      <aside class="stu-panel" aria-live="polite">
+        <div class="stu-tabs" role="tablist" aria-label="Chuyển giữa Địa danh và Vùng địa lí">
+          <button type="button" class="stu-tab is-active" role="tab" aria-selected="true" data-reg-tab="places">Địa danh (<span id="tab-place-count">0</span>)</button>
+          <button type="button" class="stu-tab" role="tab" aria-selected="false" data-reg-tab="regions">Vùng địa lí (<span id="tab-region-count">0</span>)</button>
+        </div>
+
+        <!-- TAB 1: PLACES CRUD -->
+        <div id="panel-places">
+          <div id="place-form-wrap" class="hidden" style="margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid var(--color-border);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <h2 id="place-form-heading" class="stu-panel__title" style="margin:0; font-size:1.125rem;">Thêm địa danh mới</h2>
+              <button type="button" id="btn-cancel-place" class="btn btn-outline btn-sm">Đóng</button>
+            </div>
+            <form id="place-form" novalidate>
+              <input type="hidden" id="place-id">
+              <div class="tea-form-grid">
+                <div class="form-group tea-form-full">
+                  <label for="place-name">Tên địa danh *</label>
+                  <input id="place-name" type="text" class="form-control" required placeholder="Ví dụ: Pleiku">
+                  <span id="err-place-name" class="field-error" role="alert"></span>
+                </div>
+                <div class="form-group tea-form-full">
+                  <label for="place-region">Thuộc vùng *</label>
+                  <select id="place-region" class="form-control" required></select>
+                  <span id="err-place-region" class="field-error" role="alert"></span>
+                </div>
+                <div class="form-group">
+                  <label for="place-lat">Vĩ độ (Lat) *</label>
+                  <input id="place-lat" type="text" class="form-control" required placeholder="13.98°N">
+                  <span id="err-place-lat" class="field-error" role="alert"></span>
+                </div>
+                <div class="form-group">
+                  <label for="place-lng">Kinh độ (Lng) *</label>
+                  <input id="place-lng" type="text" class="form-control" required placeholder="108.00°E">
+                  <span id="err-place-lng" class="field-error" role="alert"></span>
+                </div>
+                <div class="form-group tea-form-full">
+                  <label for="place-climate">Khí hậu</label>
+                  <input id="place-climate" type="text" class="form-control" placeholder="Cận xích đạo cao nguyên mát mẻ">
+                </div>
+                <div class="form-group tea-form-full">
+                  <label for="place-terrain">Địa hình</label>
+                  <input id="place-terrain" type="text" class="form-control" placeholder="Cao nguyên đất đỏ bazan">
+                </div>
+                <div class="form-group tea-form-full">
+                  <label for="place-economy">Kinh tế nổi bật</label>
+                  <input id="place-economy" type="text" class="form-control" placeholder="Cà phê, cao su, du lịch sinh thái">
+                </div>
+              </div>
+              <div class="tea-actions-row" style="margin-top:12px;">
+                <button type="submit" class="btn btn-primary btn-sm">Lưu địa danh</button>
+                <button type="button" id="btn-reset-place-form" class="btn btn-outline btn-sm">Nhập lại</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="places-list" class="tea-item-list"></div>
+        </div>
+
+        <!-- TAB 2: REGIONS CRUD -->
+        <div id="panel-regions" class="hidden">
+          <div id="region-form-wrap" class="hidden" style="margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid var(--color-border);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <h2 id="region-form-heading" class="stu-panel__title" style="margin:0; font-size:1.125rem;">Thêm vùng địa lí</h2>
+              <button type="button" id="btn-cancel-region" class="btn btn-outline btn-sm">Đóng</button>
+            </div>
+            <form id="region-form" novalidate>
+              <input type="hidden" id="region-id">
+              <div class="form-group">
+                <label for="region-name">Tên vùng địa lí *</label>
+                <input id="region-name" type="text" class="form-control" required placeholder="Ví dụ: Đông Nam Bộ">
+                <span id="err-region-name" class="field-error" role="alert"></span>
+              </div>
+              <div class="form-group">
+                <label for="region-code">Mã vùng (khớp GeoJSON) *</label>
+                <select id="region-code" class="form-control" required>
+                  <option value="">-- Chọn mã vùng --</option>
+                  <option value="tdmnpb">tdmnpb — Trung du và miền núi phía Bắc</option>
+                  <option value="dbsh">dbsh — Đồng bằng sông Hồng</option>
+                  <option value="btb">btb — Bắc Trung Bộ</option>
+                  <option value="dhntb">dhntb — Duyên hải Nam Trung Bộ</option>
+                  <option value="tay-nguyen">tay-nguyen — Tây Nguyên</option>
+                  <option value="dnb">dnb — Đông Nam Bộ</option>
+                  <option value="dbscl">dbscl — Đồng bằng sông Cửu Long</option>
+                </select>
+                <span id="err-region-code" class="field-error" role="alert"></span>
+              </div>
+              <div class="form-group">
+                <label for="region-desc">Mô tả đặc điểm tự nhiên &amp; kinh tế *</label>
+                <textarea id="region-desc" rows="3" class="form-control" required placeholder="Tóm tắt đặc điểm nổi bật của vùng..."></textarea>
+                <span id="err-region-desc" class="field-error" role="alert"></span>
+              </div>
+              <div class="tea-actions-row">
+                <button type="submit" class="btn btn-primary btn-sm">Lưu vùng địa lí</button>
+                <button type="button" id="btn-reset-region-form" class="btn btn-outline btn-sm">Nhập lại</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="regions-list" class="tea-item-list"></div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="ui-shell site-footer__inner">
+      <p class="site-footer__course">GeoAtlas · Học phần Phát triển ứng dụng Web cơ bản (CSE122)</p>
+      <p class="site-footer__course">Không gian Giáo viên · Bản đồ Leaflet (VNMap) &amp; Đồng bộ GeoStore</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../js/main.js?v=2"></script>
+  <script src="../js/modules/geo-store.js?v=3"></script>
+  <script src="../js/modules/teacher-nav.js?v=1"></script>
+  <script src="../js/modules/vn-map.js?v=2"></script>
+  <script src="../js/modules/teacher-region-manage.js?v=1"></script>
+</body>
+</html>
