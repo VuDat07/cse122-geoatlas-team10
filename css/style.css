@@ -3828,6 +3828,8 @@ body.ui-v2.page-admin .stu-footer__inner {
   gap: 8px;
   font-family: var(--ui-mono);
   font-size: 0.75rem;
+}
+
 /* --- Visitor Preview UI v2 Editorial Alignment (body.ui-v2.page-preview) --- */
 body.ui-v2.page-preview {
   min-height: 100vh;
@@ -4021,7 +4023,8 @@ body.ui-v2.page-auth .auth-demo-btn:hover {
   color: var(--color-primary);
 }
 
-/* --- Student Area — Scoped UI v2 Editorial Styles (body.ui-v2.page-student) --- */
+/* ==========================================================================
+   Student Area — Scoped UI v2 Editorial Styles (body.ui-v2.page-student)
    Strictly scoped to student pages; Visitor, Teacher, and Admin untouched.
    Uses only :root & ui-v2 palette, 8px spacing grid, crisp 1px borders.
    ========================================================================== */
@@ -6291,6 +6294,8 @@ body.ui-v2.page-student-map .leaflet-control-attribution {
   body.ui-v2.page-admin .stu-stat-cell:nth-child(1),
   body.ui-v2.page-admin .stu-stat-cell:nth-child(2) {
     border-bottom: 1px solid var(--color-border);
+  }
+
   body.ui-v2.page-student-map .vmap-toolbar {
     grid-template-columns: 1fr 1fr;
   }
