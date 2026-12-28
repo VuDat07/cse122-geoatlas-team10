@@ -6,106 +6,277 @@
   <title>Bản đồ tương tác — GeoAtlas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&amp;family=Lora:ital,wght@0,600;0,700;1,600;1,700&amp;display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
 </head>
-<body class="page-student-map">
-  <div class="app-shell">
-    <aside id="sidebar-menu" class="sidebar" aria-label="Menu Học sinh">
-      <a class="brand" href="index.html">
-        <span class="brand-mark" aria-hidden="true">G</span>
-        <span>GeoAtlas</span>
-      </a>
-      <p class="sidebar-role">Không gian Học sinh</p>
-      <nav aria-label="Điều hướng học sinh">
-        <ul class="sidebar-nav">
-          <li><a href="student-dashboard.html">Dashboard</a></li>
-          <li><a href="student-map.html" class="active">Bản đồ tương tác</a></li>
-          <li><a href="student-layers.html">Lớp chồng thông tin</a></li>
-          <li><a href="student-quiz.html">Quiz ôn tập</a></li>
-          <li><a href="student-submission.html">Nộp bài tập</a></li>
-        </ul>
-      </nav>
-    </aside>
+<body class="ui-v2 page-student page-student-map">
+  <header class="stu-topbar" id="stu-topbar">
+    <div class="stu-topbar__inner">
+      <div class="stu-topbar__left">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/>
+              <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/>
+              <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>
+            </svg>
+          </span>
+          <span>GeoAtlas</span>
+        </a>
 
-    <div class="app-main">
-      <header class="app-header">
-        <div style="display:flex; align-items:center; gap:0.75rem;">
-          <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="sidebar-menu">Menu</button>
-          <div class="breadcrumb">GeoAtlas / Học sinh / <strong>Bản đồ tương tác</strong></div>
-        </div>
-        <div class="role-switcher">
-          <label for="role-switcher-select">Chuyển vai trò:</label>
-          <select id="role-switcher-select" class="form-control" style="width:auto;">
-            <option value="student-map.html" selected>Học sinh (12A3)</option>
-            <option value="index.html">Khách (Visitor)</option>
-          </select>
-        </div>
-      </header>
-
-      <main class="container">
-        <h1>Bản đồ tương tác &amp; Bài học gắn vùng</h1>
-
-        <section class="filter-bar" aria-label="Tìm kiếm và lọc bản đồ">
-          <div class="form-group">
-            <label for="map-region-filter">Lọc theo vùng</label>
-            <select id="map-region-filter" class="form-control">
-              <option value="all">Tất cả các vùng</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="map-search">Tìm địa danh</label>
-            <input id="map-search" type="search" class="form-control" placeholder="Nhập tên địa danh (Đà Lạt, Hà Nội...)">
-          </div>
-          <button type="button" id="btn-map-error" class="btn btn-outline">Giả lập lỗi tải</button>
-        </section>
-
-        <div id="map-state-box"></div>
-
-        <section id="map-workspace" class="grid grid-map">
-          <article class="map-stage" aria-label="Bản đồ Việt Nam">
-            <h2 style="font-size:1rem; margin-bottom:0.5rem;">Bản đồ Việt Nam tương tác (Click điểm đánh dấu)</h2>
-            <p id="student-map-note" class="map-note hidden" role="alert"></p>
-            <div id="student-map-pins" class="map-canvas"></div>
-            <p class="map-stage__legend">
-              <span class="map-stage__swatch" aria-hidden="true"></span>Lãnh thổ Việt Nam
-              <span class="map-stage__swatch map-stage__swatch--islands" aria-hidden="true"></span>Quần đảo Hoàng Sa, Trường Sa
-            </p>
-          </article>
-
-          <aside class="card" aria-live="polite">
-            <h2>Chi tiết địa danh &amp; Bài học</h2>
-            <div id="student-place-detail">
-              <p style="color:var(--color-muted);">Chọn một địa danh trên bản đồ để xem đặc điểm tự nhiên, kinh tế và bài học liên quan.</p>
-            </div>
-
-            <div class="ai-box" aria-labelledby="ai2-title">
-              <h3 id="ai2-title" style="color:var(--color-secondary); margin-bottom:0.5rem;">AI-2 · Tóm tắt đặc điểm vùng (6 bước UX)</h3>
-              <div class="form-group">
-                <label for="ai2-prompt-input">Nhập từ khóa hoặc vùng muốn tóm tắt</label>
-                <input id="ai2-prompt-input" type="text" class="form-control" placeholder="Ví dụ: Tây Nguyên hoặc Đà Lạt...">
+        <nav aria-label="Điều hướng học sinh">
+          <ul class="stu-nav">
+            <li><a class="stu-nav__link" href="student-dashboard.html">Giáo trình</a></li>
+            <li><a class="stu-nav__link active" aria-current="page" href="student-map.html">Bản đồ</a></li>
+            <li><a class="stu-nav__link" href="student-submission.html">Bài tập</a></li>
+            <li><a class="stu-nav__link" href="student-grades.html">Điểm</a></li>
+            <li class="stu-dropdown">
+              <button type="button" class="stu-nav__btn" data-dropdown-toggle="stu-more-menu" aria-expanded="false" aria-haspopup="true">
+                <span>Khác</span>
+                <span class="stu-badge-dot hidden" data-stu-unread aria-label="Thông báo chưa đọc"></span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div id="stu-more-menu" class="stu-dropdown__menu" role="menu">
+                <a class="stu-dropdown__item" role="menuitem" href="student-layers.html">
+                  <span class="stu-dropdown__item-left">Lớp chồng thông tin</span>
+                </a>
+                <a class="stu-dropdown__item" role="menuitem" href="student-quiz.html">
+                  <span class="stu-dropdown__item-left">Quiz ôn tập</span>
+                </a>
+                <a class="stu-dropdown__item" role="menuitem" href="student-quiz.html?mode=exam">
+                  <span class="stu-dropdown__item-left">Thi trắc nghiệm</span>
+                </a>
+                <div class="stu-dropdown__divider"></div>
+                <button type="button" class="stu-dropdown__item" role="menuitem" data-stu-modal="notifications">
+                  <span class="stu-dropdown__item-left">Thông báo</span>
+                  <span class="stu-badge-dot hidden" data-stu-unread></span>
+                </button>
+                <a class="stu-dropdown__item" role="menuitem" href="student-dashboard.html">
+                  <span class="stu-dropdown__item-left">Lớp của tôi</span>
+                </a>
+                <button type="button" class="stu-dropdown__item" role="menuitem" data-stu-modal="guide">
+                  <span class="stu-dropdown__item-left">Hướng dẫn sử dụng</span>
+                </button>
               </div>
-              <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-                <button type="button" id="btn-ai2-run" class="btn btn-primary">Phân tích bằng AI</button>
-                <button type="button" id="btn-ai2-fail" class="btn btn-outline">Thử kịch bản thiếu dữ liệu</button>
-              </div>
-              <div id="ai2-result-area" style="margin-top:0.75rem;"></div>
-            </div>
-          </aside>
-        </section>
-      </main>
+            </li>
+          </ul>
+        </nav>
+      </div>
 
-      <footer class="site-footer">
-        GeoAtlas · BTL-10 CSE122 · Bản đồ tương tác (Lợi - SV1)
-      </footer>
+      <div class="stu-topbar__right">
+        <span class="stu-role-pill">Học sinh</span>
+        <div class="stu-dropdown">
+          <button type="button" class="stu-avatar-btn" data-dropdown-toggle="stu-account-menu" aria-expanded="false" aria-haspopup="true" aria-label="Tài khoản học sinh">
+            <span class="stu-avatar-circle" data-stu-initial aria-hidden="true">V</span>
+            <span class="stu-avatar-name" data-stu-name>Vũ Đức Lợi</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="stu-account-menu" class="stu-dropdown__menu stu-dropdown__menu--right" role="menu">
+            <div class="stu-account-head">
+              <p class="stu-account-head__name" data-stu-name>Vũ Đức Lợi</p>
+              <p class="stu-account-head__meta" data-stu-email>vuducloi@geoatlas.edu.vn</p>
+              <p class="stu-account-head__meta" data-stu-class>Lớp 12A3 · MSSV 2551271177</p>
+            </div>
+            <button type="button" class="stu-dropdown__item" role="menuitem" data-stu-modal="profile">Hồ sơ cá nhân</button>
+            <div class="stu-dropdown__divider"></div>
+            <div class="stu-role-switch-wrap">
+              <label for="role-switcher-select">Chuyển vai trò</label>
+              <select id="role-switcher-select" class="form-control">
+                <option value="student-map.html" selected>Học sinh (12A3)</option>
+                <option value="index.html">Khách (Visitor)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="stu-mobile-drawer" aria-label="Mở menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
     </div>
-  </div>
+  </header>
+
+  <div id="stu-drawer-backdrop" class="stu-drawer-backdrop" aria-hidden="true"></div>
+  <aside id="stu-mobile-drawer" class="stu-mobile-drawer" aria-label="Menu Học sinh di động">
+    <div class="stu-mobile-drawer__head">
+      <strong style="font-family:var(--ui-display); font-style:italic;">Không gian Học sinh</strong>
+      <button type="button" id="stu-drawer-close" class="stu-mobile-drawer__close" aria-label="Đóng menu">×</button>
+    </div>
+    <a class="stu-dropdown__item" href="student-dashboard.html">Giáo trình &amp; Học tập</a>
+    <a class="stu-dropdown__item active" href="student-map.html">Bản đồ tương tác</a>
+    <a class="stu-dropdown__item" href="student-layers.html">Lớp chồng thông tin</a>
+    <a class="stu-dropdown__item" href="student-quiz.html">Quiz ôn tập</a>
+    <a class="stu-dropdown__item" href="student-submission.html">Nộp bài tập</a>
+    <div class="stu-dropdown__divider"></div>
+    <button type="button" class="stu-dropdown__item" data-stu-modal="notifications">Thông báo</button>
+    <button type="button" class="stu-dropdown__item" data-stu-modal="profile">Hồ sơ cá nhân</button>
+    <button type="button" class="stu-dropdown__item" data-stu-modal="guide">Hướng dẫn sử dụng</button>
+  </aside>
+
+  <main class="stu-main">
+    <div class="stu-page-head">
+      <div>
+        <p class="ui-eyebrow">Địa lí 10–12 · Bản đồ tương tác</p>
+        <h1>Bản đồ 7 vùng địa lí &amp; Bài học gắn vùng</h1>
+        <p class="stu-page-head__sub">Nhấp vào từng vùng hoặc địa danh để phóng to, bật ranh giới 34 tỉnh/thành (2025), xem chi tiết tự nhiên – dân cư – kinh tế và lưu địa danh yêu thích.</p>
+      </div>
+    </div>
+
+    <div class="stu-mode-bar" aria-label="Chuyển đổi chế độ bản đồ">
+      <div id="map-mode-switch" class="stu-segmented" role="group" aria-label="Chế độ hiển thị bản đồ">
+        <button type="button" id="btn-mode-regional" class="stu-segmented__btn" data-map-mode="regional" aria-pressed="true">Theo vùng</button>
+        <button type="button" id="btn-mode-visual" class="stu-segmented__btn" data-map-mode="visual" aria-pressed="false">Trực quan</button>
+      </div>
+      <p id="map-mode-hint" class="stu-mode-hint">Chế độ Theo vùng: 7 vùng địa lí, bài học gắn vùng và AI tóm tắt.</p>
+    </div>
+
+    <div id="regional-mode-container">
+    <section class="stu-filter-bar" aria-label="Tìm kiếm và lọc bản đồ">
+      <div class="form-group">
+        <label for="map-region-filter">Lọc theo vùng địa lí</label>
+        <select id="map-region-filter" class="form-control">
+          <option value="all">Tất cả 7 vùng (Toàn quốc)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="map-search">Tìm địa danh hoặc vùng (không phân biệt dấu)</label>
+        <input id="map-search" type="search" class="form-control" autocomplete="off" placeholder="Nhập Đà Lạt, Ha Noi, Tay Nguyen..." aria-autocomplete="list" aria-controls="map-search-suggestions">
+        <ul id="map-search-suggestions" class="stu-search-suggest hidden" role="listbox" aria-label="Gợi ý tìm kiếm"></ul>
+      </div>
+      <button type="button" id="btn-map-error" class="btn btn-outline">Giả lập lỗi tải</button>
+    </section>
+
+    <div id="map-state-box"></div>
+
+    <section id="map-workspace" class="stu-map-workspace">
+      <article class="vn-map-stage" aria-label="Bản đồ Việt Nam 7 vùng địa lí">
+        <p id="student-map-note" class="map-note hidden" role="alert"></p>
+        <div id="student-map-pins" class="vn-map-canvas"></div>
+      </article>
+
+      <aside class="stu-detail-panel" aria-live="polite">
+        <div class="stu-detail-head">
+          <div>
+            <p class="ui-eyebrow" id="detail-eyebrow" style="margin-bottom:4px;">Chi tiết địa lí</p>
+            <h2 id="detail-heading">Toàn quốc Việt Nam</h2>
+          </div>
+          <button type="button" id="btn-toggle-fav" class="stu-fav-btn hidden" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            <span id="btn-fav-label">Lưu yêu thích</span>
+          </button>
+        </div>
+
+        <div class="stu-tabs" role="tablist" aria-label="Thông tin chi tiết địa danh và vùng">
+          <button type="button" class="stu-tab is-active" role="tab" aria-selected="true" data-tab="overview">Tổng quan</button>
+          <button type="button" class="stu-tab" role="tab" aria-selected="false" data-tab="nature">Tự nhiên</button>
+          <button type="button" class="stu-tab" role="tab" aria-selected="false" data-tab="socio">Dân cư - Kinh tế</button>
+          <button type="button" class="stu-tab" role="tab" aria-selected="false" data-tab="lesson">Bài học</button>
+        </div>
+
+        <div id="student-place-detail" role="tabpanel">
+          <p style="color:var(--color-muted);">Chọn một vùng hoặc địa danh trên bản đồ để xem đặc điểm tự nhiên, dân cư – kinh tế và bài học liên quan.</p>
+        </div>
+
+        <div class="stu-fav-strip" aria-label="Địa danh đã lưu">
+          <p class="ui-eyebrow" style="margin-bottom:4px;">Địa danh yêu thích</p>
+          <div id="stu-favorites-list" class="stu-fav-chips"></div>
+        </div>
+
+        <div class="ai-box" aria-labelledby="ai2-title">
+          <p class="ui-eyebrow" style="margin-bottom:4px;">Trợ lý học tập</p>
+          <h3 id="ai2-title" style="margin-bottom:10px; font-size:1.125rem;">AI-2 · Tóm tắt đặc điểm vùng</h3>
+          <div class="form-group">
+            <label for="ai2-prompt-input">Từ khóa hoặc vùng muốn tóm tắt</label>
+            <input id="ai2-prompt-input" type="text" class="form-control" placeholder="Ví dụ: Tây Nguyên hoặc Đà Lạt...">
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="btn-ai2-run" class="btn btn-primary">Phân tích bằng AI</button>
+            <button type="button" id="btn-ai2-fail" class="btn btn-outline">Thử thiếu dữ liệu</button>
+          </div>
+          <div id="ai2-result-area" style="margin-top:12px;"></div>
+          <div id="ai2-saved-notes" class="stu-saved-notes hidden"></div>
+        </div>
+      </aside>
+    </section>
+    </div>
+
+    <section id="visual-mode-container" class="hidden" aria-label="Chế độ bản đồ Trực quan">
+      <div class="vmap-toolbar" aria-label="Công cụ chế độ Trực quan">
+        <div class="form-group">
+          <label>Nền bản đồ</label>
+          <div id="vmap-basemap-switch" class="vmap-basemaps" role="group" aria-label="Chọn lớp nền bản đồ">
+            <button type="button" class="vmap-basemap-btn" data-basemap="satellite" aria-pressed="true">Vệ tinh</button>
+            <button type="button" class="vmap-basemap-btn" data-basemap="topo" aria-pressed="false">Địa hình</button>
+            <button type="button" class="vmap-basemap-btn" data-basemap="osm" aria-pressed="false">Đường phố</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="vmap-search">Tìm tỉnh/thành hoặc địa danh (không dấu)</label>
+          <input id="vmap-search" type="search" class="form-control" autocomplete="off" placeholder="Nhập Đà Nẵng, Dong Thap, Ha Noi..." aria-autocomplete="list" aria-controls="vmap-search-suggestions">
+          <ul id="vmap-search-suggestions" class="stu-search-suggest hidden" role="listbox" aria-label="Gợi ý 34 tỉnh/thành"></ul>
+        </div>
+
+        <div class="form-group">
+          <label class="sr-only" for="vmap-world-toggle">Lớp Quốc gia thế giới</label>
+          <label class="vmap-toggle-check">
+            <input type="checkbox" id="vmap-world-toggle">
+            <span>Quốc gia thế giới</span>
+          </label>
+        </div>
+
+        <div class="vmap-actions">
+          <button type="button" id="vmap-btn-reset" class="btn btn-outline">Toàn quốc</button>
+          <button type="button" id="vmap-btn-error" class="btn btn-outline">Giả lập lỗi tải</button>
+        </div>
+      </div>
+
+      <div id="vmap-workspace" class="vmap-workspace">
+        <article class="vmap-stage" aria-label="Bản đồ vệ tinh / địa hình / đường phố 34 tỉnh thành Việt Nam">
+          <div id="vmap-canvas" class="vmap-canvas"></div>
+          <div id="vmap-loading" class="vmap-overlay hidden" role="status">
+            <div class="vn-map-skeleton"></div>
+            <p style="margin:0; color:var(--color-muted);">Đang tải lớp 34 tỉnh/thành Việt Nam...</p>
+          </div>
+          <div id="vmap-empty" class="vmap-overlay hidden" role="status" aria-live="polite"></div>
+          <div id="vmap-error" class="vmap-overlay hidden" role="alert"></div>
+          <p class="vn-map-source" style="margin-top:10px;">
+            Ranh giới 34 tỉnh/thành (2025) &amp; Quần đảo Hoàng Sa, Trường Sa: Nguyễn Duy Liêm (Free-GIS-Data, 2025 — TTXVN &amp; Cục ĐĐBĐ) · Quốc gia thế giới: Natural Earth (geo-countries, ODC-PDDL-1.0).
+          </p>
+        </article>
+
+        <aside id="vmap-detail-panel" class="vmap-detail hidden" aria-live="polite" aria-label="Chi tiết tỉnh/thành">
+          <div class="vmap-detail__head">
+            <div>
+              <p id="vmap-detail-eyebrow" class="ui-eyebrow" style="margin-bottom:4px;">Tỉnh / Thành phố (2025)</p>
+              <h2 id="vmap-detail-title" style="margin:0; font-size:1.375rem;">Chọn một tỉnh/thành</h2>
+            </div>
+            <button type="button" id="vmap-detail-close" class="vmap-detail__close" aria-label="Đóng bảng chi tiết">×</button>
+          </div>
+          <div id="vmap-detail-body"></div>
+          <div id="vmap-ext-links" class="vmap-ext-links"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="ui-shell site-footer__inner">
+      <p class="site-footer__course">GeoAtlas · Học phần Phát triển ứng dụng Web cơ bản (CSE122) · Vũ Đức Lợi (2551271177)</p>
+      <p class="site-footer__course">Dữ liệu hành chính: Nguyễn Duy Liêm (2025) · Mock API sẵn sàng tại localhost:3000</p>
+    </div>
+  </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="../js/main.js"></script>
-  <script src="../js/modules/geo-store.js"></script>
-  <script src="../js/modules/student-map.js"></script>
+  <script src="../js/main.js?v=2"></script>
+  <script src="../js/modules/geo-store.js?v=2"></script>
+  <script src="../js/modules/student-nav.js?v=2"></script>
+  <script src="../js/modules/vn-map.js?v=2"></script>
+  <script src="../js/modules/student-map.js?v=2"></script>
+  <script src="../js/modules/student-visual-map.js?v=1"></script>
 </body>
 </html>

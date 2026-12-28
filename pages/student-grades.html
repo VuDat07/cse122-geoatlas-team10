@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Điểm quá trình — GeoAtlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&amp;family=Lora:ital,wght@0,600;0,700;1,600;1,700&amp;display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="ui-v2 page-student page-student-grades">
+  <header class="stu-topbar" id="stu-topbar">
+    <div class="stu-topbar__inner">
+      <div class="stu-topbar__left">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/>
+              <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/>
+              <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>
+            </svg>
+          </span>
+          <span>GeoAtlas</span>
+        </a>
+
+        <nav aria-label="Điều hướng học sinh">
+          <ul class="stu-nav">
+            <li><a class="stu-nav__link" href="student-dashboard.html">Giáo trình</a></li>
+            <li><a class="stu-nav__link" href="student-map.html">Bản đồ</a></li>
+            <li><a class="stu-nav__link" href="student-submission.html">Bài tập</a></li>
+            <li><a class="stu-nav__link active" aria-current="page" href="student-grades.html">Điểm</a></li>
+            <li class="stu-dropdown">
+              <button type="button" class="stu-nav__btn" data-dropdown-toggle="stu-more-menu" aria-expanded="false" aria-haspopup="true">
+                <span>Khác</span>
+                <span class="stu-badge-dot hidden" data-stu-unread aria-label="Thông báo chưa đọc"></span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div id="stu-more-menu" class="stu-dropdown__menu" role="menu">
+                <a class="stu-dropdown__item" role="menuitem" href="student-layers.html">
+                  <span class="stu-dropdown__item-left">Lớp chồng thông tin</span>
+                </a>
+                <a class="stu-dropdown__item" role="menuitem" href="student-quiz.html">
+                  <span class="stu-dropdown__item-left">Quiz ôn tập</span>
+                </a>
+                <a class="stu-dropdown__item" role="menuitem" href="student-quiz.html?mode=exam">
+                  <span class="stu-dropdown__item-left">Thi trắc nghiệm</span>
+                </a>
+                <div class="stu-dropdown__divider"></div>
+                <button type="button" class="stu-dropdown__item" role="menuitem" data-stu-modal="notifications">
+                  <span class="stu-dropdown__item-left">Thông báo</span>
+                  <span class="stu-badge-dot hidden" data-stu-unread></span>
+                </button>
+                <a class="stu-dropdown__item" role="menuitem" href="student-dashboard.html">
+                  <span class="stu-dropdown__item-left">Lớp của tôi</span>
+                </a>
+                <button type="button" class="stu-dropdown__item" role="menuitem" data-stu-modal="guide">
+                  <span class="stu-dropdown__item-left">Hướng dẫn sử dụng</span>
+                </button>
+              </div>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="stu-topbar__right">
+        <span class="stu-role-pill">Học sinh</span>
+        <div class="stu-dropdown">
+          <button type="button" class="stu-avatar-btn" data-dropdown-toggle="stu-account-menu" aria-expanded="false" aria-haspopup="true" aria-label="Tài khoản học sinh">
+            <span class="stu-avatar-circle" data-stu-initial aria-hidden="true">V</span>
+            <span class="stu-avatar-name" data-stu-name>Vũ Đức Lợi</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="stu-account-menu" class="stu-dropdown__menu stu-dropdown__menu--right" role="menu">
+            <div class="stu-account-head">
+              <p class="stu-account-head__name" data-stu-name>Vũ Đức Lợi</p>
+              <p class="stu-account-head__meta" data-stu-email>vuducloi@geoatlas.edu.vn</p>
+              <p class="stu-account-head__meta" data-stu-class>Lớp 12A3 · MSSV 2551271177</p>
+            </div>
+            <button type="button" class="stu-dropdown__item" role="menuitem" data-stu-modal="profile">Hồ sơ cá nhân</button>
+            <div class="stu-dropdown__divider"></div>
+            <div class="stu-role-switch-wrap">
+              <label for="role-switcher-select">Chuyển vai trò</label>
+              <select id="role-switcher-select" class="form-control">
+                <option value="student-grades.html" selected>Học sinh (12A3)</option>
+                <option value="index.html">Khách (Visitor)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="stu-mobile-drawer" aria-label="Mở menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="stu-drawer-backdrop" class="stu-drawer-backdrop" aria-hidden="true"></div>
+  <aside id="stu-mobile-drawer" class="stu-mobile-drawer" aria-label="Menu Học sinh di động">
+    <div class="stu-mobile-drawer__head">
+      <strong style="font-family:var(--ui-display); font-style:italic;">Không gian Học sinh</strong>
+      <button type="button" id="stu-drawer-close" class="stu-mobile-drawer__close" aria-label="Đóng menu">×</button>
+    </div>
+    <a class="stu-dropdown__item" href="student-dashboard.html">Giáo trình &amp; Học tập</a>
+    <a class="stu-dropdown__item" href="student-map.html">Bản đồ tương tác</a>
+    <a class="stu-dropdown__item" href="student-layers.html">Lớp chồng thông tin</a>
+    <a class="stu-dropdown__item" href="student-quiz.html">Quiz ôn tập</a>
+    <a class="stu-dropdown__item" href="student-submission.html">Bài tập</a>
+    <a class="stu-dropdown__item active" href="student-grades.html">Điểm quá trình</a>
+    <div class="stu-dropdown__divider"></div>
+    <button type="button" class="stu-dropdown__item" data-stu-modal="notifications">Thông báo</button>
+    <button type="button" class="stu-dropdown__item" data-stu-modal="profile">Hồ sơ cá nhân</button>
+    <button type="button" class="stu-dropdown__item" data-stu-modal="guide">Hướng dẫn sử dụng</button>
+  </aside>
+
+  <main class="stu-main">
+    <p class="stu-breadcrumb"><a href="student-dashboard.html">Giáo trình</a> &rsaquo; Điểm quá trình</p>
+    <div class="stu-page-head">
+      <div>
+        <h1>Điểm quá trình</h1>
+        <p class="stu-page-head__sub">Điểm được cập nhật tự động sau mỗi lượt đọc giáo trình và làm Quiz ôn tập Địa lí.</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a href="student-quiz.html" class="btn btn-primary">Làm Quiz nâng điểm</a>
+        <a href="student-submission.html" class="btn btn-outline">Xem bài tập</a>
+      </div>
+    </div>
+
+    <section class="stu-gradebook" aria-label="Bảng điểm quá trình">
+      <div class="stu-gradebook__head">
+        <div>
+          <h2 class="stu-gradebook__course">Lớp 12A3 — Địa lí 12 (GeoAtlas)</h2>
+          <p style="margin:0 0 8px; font-size:0.875rem; color:var(--color-muted);">Học sinh: Vũ Đức Lợi · MSSV 2551271177</p>
+          <a class="ui-link" href="#grade-progress-chart">Xem biểu đồ tiến bộ của tôi →</a>
+        </div>
+        <div class="stu-gradebook__total">
+          <div class="stu-gradebook__total-label">Điểm quá trình hiện tại</div>
+          <div id="grade-overall-value" class="stu-gradebook__total-val">-- <span style="font-size:1rem; color:var(--color-muted);">/ 10</span></div>
+          <p class="stu-gradebook__formula">Công thức: 0,3 × Chuyên cần + 0,7 × Quiz</p>
+        </div>
+      </div>
+
+      <div id="gradebook-status-note" class="stu-gradebook__note">
+        Đang tải dữ liệu bảng điểm...
+      </div>
+
+      <div class="stu-grade-table-wrap">
+        <table class="stu-grade-table">
+          <thead>
+            <tr>
+              <th>Thành phần</th>
+              <th class="is-center">Trọng số</th>
+              <th class="is-center">Số mục đã tính</th>
+              <th class="is-right">Điểm</th>
+            </tr>
+          </thead>
+          <tbody id="gradebook-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="grade-progress-chart" class="stu-panel" aria-labelledby="grade-chart-heading">
+      <p class="ui-eyebrow" style="margin-bottom:4px;">Theo dõi tiến bộ</p>
+      <h2 id="grade-chart-heading" class="stu-panel__title">Biểu đồ điểm Quiz theo thời gian</h2>
+      <div id="grade-chart-empty" class="state-box hidden" style="padding:24px 16px;">
+        <p style="margin:0 0 12px; color:var(--color-muted);">Chưa có lượt làm Quiz nào. Hoàn thành ít nhất 1 lượt Quiz để xem biểu đồ tiến bộ.</p>
+        <a href="student-quiz.html" class="btn btn-primary">Bắt đầu làm Quiz</a>
+      </div>
+      <div id="grade-chart-wrap" class="stu-chart-wrap">
+        <canvas id="grade-quiz-chart" aria-label="Biểu đồ tiến bộ điểm Quiz"></canvas>
+      </div>
+      <p class="vn-map-source" style="margin-top:10px;">
+        Nguồn: Kết quả bài làm của học sinh lưu trên GeoAtlas (LocalStorage / Mock API · 2026). Thang điểm 10.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="ui-shell site-footer__inner">
+      <p class="site-footer__course">GeoAtlas · Học phần Phát triển ứng dụng Web cơ bản (CSE122) · Vũ Đức Lợi (2551271177)</p>
+      <p class="site-footer__course">Điểm quá trình · Mock API sẵn sàng tại localhost:3000</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="../js/main.js?v=2"></script>
+  <script src="../js/modules/geo-store.js?v=2"></script>
+  <script src="../js/modules/student-nav.js?v=2"></script>
+  <script src="../js/modules/student-grades.js?v=1"></script>
+</body>
+</html>

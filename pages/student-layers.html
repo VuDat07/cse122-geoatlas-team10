@@ -4,89 +4,215 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lớp chồng thông tin — GeoAtlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&amp;family=Lora:ital,wght@0,600;0,700;1,600;1,700&amp;display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
 </head>
-<body>
-  <div class="app-shell">
-    <aside id="sidebar-menu" class="sidebar" aria-label="Menu Học sinh">
-      <a class="brand" href="index.html">
-        <span class="brand-mark" aria-hidden="true">G</span>
-        <span>GeoAtlas</span>
-      </a>
-      <p class="sidebar-role">Không gian Học sinh</p>
-      <nav aria-label="Điều hướng học sinh">
-        <ul class="sidebar-nav">
-          <li><a href="student-dashboard.html">Dashboard</a></li>
-          <li><a href="student-map.html">Bản đồ tương tác</a></li>
-          <li><a href="student-layers.html" class="active">Lớp chồng thông tin</a></li>
-          <li><a href="student-quiz.html">Quiz ôn tập</a></li>
-          <li><a href="student-submission.html">Nộp bài tập</a></li>
-        </ul>
-      </nav>
-    </aside>
-
-    <div class="app-main">
-      <header class="app-header">
-        <div style="display:flex; align-items:center; gap:0.75rem;">
-          <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="sidebar-menu">Menu</button>
-          <div class="breadcrumb">GeoAtlas / Học sinh / <strong>Lớp chồng thông tin</strong></div>
-        </div>
-        <div class="role-switcher">
-          <label for="role-switcher-select">Chuyển vai trò:</label>
-          <select id="role-switcher-select" class="form-control" style="width:auto;">
-            <option value="student-layers.html" selected>Học sinh (12A3)</option>
-            <option value="index.html">Khách (Visitor)</option>
-          </select>
-        </div>
-      </header>
-
-      <main class="container">
-        <h1>Lớp chồng Khí hậu – Địa hình – Dân cư – Kinh tế</h1>
-        <p style="color:var(--color-muted); margin-bottom:1.25rem;">Bật hoặc tắt nhiều lớp cùng lúc trên bản đồ để quan sát mối liên hệ giữa tự nhiên và kinh tế.</p>
-
-        <section class="grid grid-map">
-          <aside class="card">
-            <h2>Bảng điều khiển lớp bản đồ</h2>
-            <div id="layer-controls" style="margin-top:0.75rem;"></div>
-
-            <div class="ai-box" aria-labelledby="ai1-title">
-              <h3 id="ai1-title" style="color:var(--color-secondary); margin-bottom:0.5rem;">AI-1 · Gợi ý lớp bản đồ nên bật</h3>
-              <div class="form-group">
-                <label for="ai1-goal-select">Mục tiêu phân tích của bạn</label>
-                <select id="ai1-goal-select" class="form-control">
-                  <option value="coffee">Phân tích cây công nghiệp Tây Nguyên</option>
-                  <option value="rice">Phân tích lúa gạo &amp; dân cư ĐBSCL</option>
-                  <option value="">(Chưa chọn — thử lỗi AI)</option>
-                </select>
-              </div>
-              <button type="button" id="btn-ai1-suggest" class="btn btn-primary" style="width:100%;">Gợi ý lớp phù hợp</button>
-              <div id="ai1-output" style="margin-top:0.75rem;"></div>
-            </div>
-          </aside>
-
-          <article class="map-stage">
-            <h2 style="font-size:1rem; margin-bottom:0.5rem;">Bản đồ chồng ghép đa lớp</h2>
-            <svg id="layers-svg" class="map-svg" viewBox="0 0 400 340" role="img" aria-label="Bản đồ lớp chồng Việt Nam">
-              <path d="M165,25 L255,40 L240,105 L285,180 L265,245 L185,315 L125,290 L165,225 L190,145 L155,75 Z" fill="#dcfce7" stroke="#15803d" stroke-width="2"></path>
-              <g id="svg-layer-climate"></g>
-              <g id="svg-layer-terrain"></g>
-              <g id="svg-layer-population"></g>
-              <g id="svg-layer-economy"></g>
+<body class="ui-v2 page-student page-student-layers">
+  <header class="stu-topbar" id="stu-topbar">
+    <div class="stu-topbar__inner">
+      <div class="stu-topbar__left">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/>
+              <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/>
+              <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>
             </svg>
-            <div id="layers-summary" style="margin-top:0.75rem; font-size:0.875rem; color:var(--color-text);"></div>
-          </article>
-        </section>
-      </main>
+          </span>
+          <span>GeoAtlas</span>
+        </a>
 
-      <footer class="site-footer">
-        GeoAtlas · BTL-10 CSE122 · Lớp chồng thông tin (Lợi - SV1)
-      </footer>
+        <nav aria-label="Điều hướng học sinh">
+          <ul class="stu-nav">
+            <li><a class="stu-nav__link" href="student-dashboard.html">Giáo trình</a></li>
+            <li><a class="stu-nav__link" href="student-map.html">Bản đồ</a></li>
+            <li><a class="stu-nav__link" href="student-submission.html">Bài tập</a></li>
+            <li><a class="stu-nav__link" href="student-grades.html">Điểm</a></li>
+            <li class="stu-dropdown">
+              <button type="button" class="stu-nav__btn active" data-dropdown-toggle="stu-more-menu" aria-expanded="false" aria-haspopup="true">
+                <span>Khác</span>
+                <span class="stu-badge-dot hidden" data-stu-unread aria-label="Thông báo chưa đọc"></span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div id="stu-more-menu" class="stu-dropdown__menu" role="menu">
+                <a class="stu-dropdown__item active" aria-current="page" role="menuitem" href="student-layers.html">
+                  <span class="stu-dropdown__item-left">Lớp chồng thông tin</span>
+                </a>
+                <a class="stu-dropdown__item" role="menuitem" href="student-quiz.html">
+                  <span class="stu-dropdown__item-left">Quiz ôn tập</span>
+                </a>
+                <a class="stu-dropdown__item" role="menuitem" href="student-quiz.html?mode=exam">
+                  <span class="stu-dropdown__item-left">Thi trắc nghiệm</span>
+                </a>
+                <div class="stu-dropdown__divider"></div>
+                <button type="button" class="stu-dropdown__item" role="menuitem" data-stu-modal="notifications">
+                  <span class="stu-dropdown__item-left">Thông báo</span>
+                  <span class="stu-badge-dot hidden" data-stu-unread></span>
+                </button>
+                <a class="stu-dropdown__item" role="menuitem" href="student-dashboard.html">
+                  <span class="stu-dropdown__item-left">Lớp của tôi</span>
+                </a>
+                <button type="button" class="stu-dropdown__item" role="menuitem" data-stu-modal="guide">
+                  <span class="stu-dropdown__item-left">Hướng dẫn sử dụng</span>
+                </button>
+              </div>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="stu-topbar__right">
+        <span class="stu-role-pill">Học sinh</span>
+        <div class="stu-dropdown">
+          <button type="button" class="stu-avatar-btn" data-dropdown-toggle="stu-account-menu" aria-expanded="false" aria-haspopup="true" aria-label="Tài khoản học sinh">
+            <span class="stu-avatar-circle" data-stu-initial aria-hidden="true">V</span>
+            <span class="stu-avatar-name" data-stu-name>Vũ Đức Lợi</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="stu-account-menu" class="stu-dropdown__menu stu-dropdown__menu--right" role="menu">
+            <div class="stu-account-head">
+              <p class="stu-account-head__name" data-stu-name>Vũ Đức Lợi</p>
+              <p class="stu-account-head__meta" data-stu-email>vuducloi@geoatlas.edu.vn</p>
+              <p class="stu-account-head__meta" data-stu-class>Lớp 12A3 · MSSV 2551271177</p>
+            </div>
+            <button type="button" class="stu-dropdown__item" role="menuitem" data-stu-modal="profile">Hồ sơ cá nhân</button>
+            <div class="stu-dropdown__divider"></div>
+            <div class="stu-role-switch-wrap">
+              <label for="role-switcher-select">Chuyển vai trò</label>
+              <select id="role-switcher-select" class="form-control">
+                <option value="student-layers.html" selected>Học sinh (12A3)</option>
+                <option value="index.html">Khách (Visitor)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="stu-mobile-drawer" aria-label="Mở menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
     </div>
-  </div>
+  </header>
 
-  <script src="../js/main.js"></script>
-  <script src="../js/modules/geo-store.js"></script>
-  <script src="../js/modules/student-layers.js"></script>
+  <div id="stu-drawer-backdrop" class="stu-drawer-backdrop" aria-hidden="true"></div>
+  <aside id="stu-mobile-drawer" class="stu-mobile-drawer" aria-label="Menu Học sinh di động">
+    <div class="stu-mobile-drawer__head">
+      <strong style="font-family:var(--ui-display); font-style:italic;">Không gian Học sinh</strong>
+      <button type="button" id="stu-drawer-close" class="stu-mobile-drawer__close" aria-label="Đóng menu">×</button>
+    </div>
+    <a class="stu-dropdown__item" href="student-dashboard.html">Giáo trình &amp; Học tập</a>
+    <a class="stu-dropdown__item" href="student-map.html">Bản đồ tương tác</a>
+    <a class="stu-dropdown__item active" href="student-layers.html">Lớp chồng thông tin</a>
+    <a class="stu-dropdown__item" href="student-quiz.html">Quiz ôn tập</a>
+    <a class="stu-dropdown__item" href="student-submission.html">Nộp bài tập</a>
+    <div class="stu-dropdown__divider"></div>
+    <button type="button" class="stu-dropdown__item" data-stu-modal="notifications">Thông báo</button>
+    <button type="button" class="stu-dropdown__item" data-stu-modal="profile">Hồ sơ cá nhân</button>
+    <button type="button" class="stu-dropdown__item" data-stu-modal="guide">Hướng dẫn sử dụng</button>
+  </aside>
+
+  <main class="stu-main">
+    <div class="stu-page-head">
+      <div>
+        <p class="ui-eyebrow">Địa lí 10–12 · Bản đồ chuyên đề (Choropleth)</p>
+        <h1>Lớp chồng Khí hậu – Địa hình – Dân cư – Kinh tế</h1>
+        <p class="stu-page-head__sub">Chọn một lớp màu chuyên đề để quan sát phân hóa theo 7 vùng, kết hợp lớp phủ ranh giới tỉnh/địa danh, điều chỉnh độ mờ và so sánh 2 vùng bằng biểu đồ.</p>
+      </div>
+    </div>
+
+    <section class="stu-layers-workspace">
+      <div>
+        <aside class="stu-panel" aria-label="Bảng điều khiển lớp bản đồ">
+          <p class="ui-eyebrow" style="margin-bottom:4px;">Lớp màu chuyên đề (1 lớp/lần)</p>
+          <h2 class="stu-panel__title">Bảng điều khiển lớp</h2>
+          <div id="layer-controls" class="stu-layer-radio-list" role="radiogroup" aria-label="Chọn lớp màu bản đồ"></div>
+
+          <div class="stu-range-row">
+            <label for="layer-opacity-range">Độ mờ lớp màu</label>
+            <span id="layer-opacity-value" style="font-family:var(--ui-mono);">85%</span>
+          </div>
+          <input id="layer-opacity-range" class="stu-range" type="range" min="20" max="100" step="5" value="85">
+
+          <div class="stu-overlay-list" aria-label="Lớp phủ bổ sung">
+            <p class="ui-eyebrow" style="margin:0 0 4px;">Lớp phủ tùy chọn</p>
+            <label class="stu-check-row">
+              <span>Ranh giới 34 tỉnh/thành (2025)</span>
+              <input type="checkbox" id="overlay-provinces">
+            </label>
+            <label class="stu-check-row">
+              <span>Địa danh tiêu biểu</span>
+              <input type="checkbox" id="overlay-places" checked>
+            </label>
+          </div>
+
+          <div id="layers-summary" class="stu-layer-explain" aria-live="polite"></div>
+
+          <div class="ai-box" aria-labelledby="ai1-title">
+            <p class="ui-eyebrow" style="margin-bottom:4px;">Trợ lý học tập</p>
+            <h3 id="ai1-title" style="margin-bottom:10px; font-size:1.125rem;">AI-1 · Gợi ý lớp bản đồ nên bật</h3>
+            <div class="form-group">
+              <label for="ai1-goal-select">Mục tiêu phân tích của bạn</label>
+              <select id="ai1-goal-select" class="form-control">
+                <option value="density">So sánh mật độ dân số giữa các vùng</option>
+                <option value="coffee">Phân tích cây công nghiệp Tây Nguyên</option>
+                <option value="rice">Phân tích lúa gạo &amp; dân cư ĐBSCL</option>
+                <option value="">(Chưa chọn — thử lỗi AI)</option>
+              </select>
+            </div>
+            <button type="button" id="btn-ai1-suggest" class="btn btn-primary" style="width:100%;">Gợi ý lớp phù hợp</button>
+            <div id="ai1-output" style="margin-top:12px;"></div>
+          </div>
+        </aside>
+      </div>
+
+      <div>
+        <article class="vn-map-stage" aria-label="Bản đồ chuyên đề Việt Nam">
+          <div id="layers-map-canvas" class="vn-map-canvas"></div>
+        </article>
+
+        <section class="stu-compare-card" aria-labelledby="compare-heading">
+          <p class="ui-eyebrow" style="margin-bottom:4px;">Đối chiếu số liệu</p>
+          <h2 id="compare-heading" class="stu-panel__title">So sánh 2 vùng địa lí</h2>
+          <div class="stu-compare-controls">
+            <div class="form-group" style="margin:0;">
+              <label for="compare-region-a">Vùng A</label>
+              <select id="compare-region-a" class="form-control"></select>
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label for="compare-region-b">Vùng B</label>
+              <select id="compare-region-b" class="form-control"></select>
+            </div>
+          </div>
+          <div class="stu-chart-wrap">
+            <canvas id="layers-compare-chart" aria-label="Biểu đồ so sánh 2 vùng địa lí"></canvas>
+          </div>
+          <p id="compare-chart-note" class="vn-map-source" style="margin-top:10px;">
+            Nguồn: Nguyễn Duy Liêm (Free-GIS-Data, 2025) — tổng hợp từ TTXVN &amp; Cục ĐĐBĐ Việt Nam · Đơn vị: mật độ (người/km²), diện tích (km²), dân số (nghìn người).
+          </p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="ui-shell site-footer__inner">
+      <p class="site-footer__course">GeoAtlas · Học phần Phát triển ứng dụng Web cơ bản (CSE122) · Vũ Đức Lợi (2551271177)</p>
+      <p class="site-footer__course">Dữ liệu hành chính: Nguyễn Duy Liêm (2025) · Mock API sẵn sàng tại localhost:3000</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="../js/main.js?v=2"></script>
+  <script src="../js/modules/geo-store.js?v=2"></script>
+  <script src="../js/modules/student-nav.js?v=2"></script>
+  <script src="../js/modules/vn-map.js?v=2"></script>
+  <script src="../js/modules/student-layers.js?v=2"></script>
 </body>
 </html>
