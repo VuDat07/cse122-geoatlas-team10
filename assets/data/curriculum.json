@@ -122,12 +122,81 @@
       "number": 2,
       "title": "Địa lí dân cư",
       "lessonRange": "Bài 7 – 10",
-      "status": "pending",
+      "status": "ready",
       "lessons": [
-        { "number": 7, "title": "Dân số Việt Nam", "page": 34, "type": "theory", "status": "pending", "source": "Nguồn: SGK Địa lí 12, tr.34" },
-        { "number": 8, "title": "Lao động và việc làm", "page": 39, "type": "theory", "status": "pending", "source": "Nguồn: SGK Địa lí 12, tr.39" },
-        { "number": 9, "title": "Đô thị hoá", "page": 43, "type": "theory", "status": "pending", "source": "Nguồn: SGK Địa lí 12, tr.43" },
-        { "number": 10, "title": "Thực hành: Viết báo cáo về một chủ đề dân cư ở Việt Nam", "page": 46, "type": "practice", "status": "pending", "source": "Nguồn: SGK Địa lí 12, tr.46" }
+        {
+          "number": 7,
+          "title": "Dân số Việt Nam",
+          "page": 34,
+          "type": "theory",
+          "status": "ready",
+          "source": "Nguồn: SGK Địa lí 12, tr.34",
+          "objectives": [
+            "Trình bày được quy mô, tình hình tăng dân số, cơ cấu dân số (giới tính, tuổi, dân tộc) và phân bố dân cư Việt Nam.",
+            "Phân tích được thế mạnh và hạn chế về dân số đối với phát triển kinh tế – xã hội, nêu các giải pháp dân số."
+          ],
+          "mainPoints": [
+            "Năm 2024, dân số Việt Nam đạt 101,3 triệu người (tr.34), đứng thứ 3 Đông Nam Á và thứ 16 thế giới; tỉ lệ tăng dân số giảm dần từ 1,8% (1990) xuống còn 1,03% (2024), nhưng quy mô dân số tăng thêm hằng năm vẫn lớn.",
+            "Nước ta có 54 dân tộc cùng sinh sống (dân tộc Kinh chiếm 85,3%, 53 dân tộc thiểu số chiếm 14,7%), tạo nên bản sắc văn hoá đa dạng và khối đại đoàn kết toàn dân.",
+            "Việt Nam đang ở thời kì cơ cấu dân số vàng nhưng tốc độ già hoá diễn ra nhanh (nhóm từ 65 tuổi trở lên tăng từ 6,4% năm 2009 lên 9,2% năm 2024, tr.36) kèm tình trạng mất cân bằng giới tính khi sinh.",
+            "Phân bố dân cư chưa đều: mật độ trung bình cả nước năm 2024 là 306 người/km² (tr.37); tập trung rất đông ở Đồng bằng sông Hồng (1.034 người/km²), Đông Nam Bộ (749 người/km²) và thưa ở Trung du và miền núi phía Bắc (136 người/km²).",
+            "Dân số đông tạo thị trường tiêu thụ rộng và nguồn lao động dồi dào, song gây áp lực lên việc làm, hạ tầng và môi trường; cần duy trì mức sinh thay thế, nâng cao chất lượng dân số và thích ứng già hoá."
+          ],
+          "keywords": ["101,3 triệu dân (2024)", "Cơ cấu dân số vàng", "Già hoá dân số", "54 dân tộc", "Mật độ 306 người/km²"]
+        },
+        {
+          "number": 8,
+          "title": "Lao động và việc làm",
+          "page": 39,
+          "type": "theory",
+          "status": "ready",
+          "source": "Nguồn: SGK Địa lí 12, tr.39",
+          "objectives": [
+            "Trình bày được đặc điểm nguồn lao động và tình hình sử dụng lao động theo ngành, theo thành phần kinh tế.",
+            "Phân tích được vấn đề việc làm (thất nghiệp, thiếu việc làm) và đề xuất hướng giải quyết ở nước ta."
+          ],
+          "mainPoints": [
+            "Nguồn lao động nước ta dồi dào: năm 2024 lực lượng lao động từ 15 tuổi trở lên đạt 52,9 triệu người (chiếm 52,2% tổng dân số, tr.39), tập trung nhiều ở nông thôn (hơn 32,5 triệu) so với thành thị (20,4 triệu, tr.40).",
+            "Chất lượng lao động được cải thiện nhưng còn hạn chế: tỉ lệ lao động đã qua đào tạo từ sơ cấp trở lên tăng từ 14,6% (2010) lên 28,4% (2024, tr.40); Đồng bằng sông Hồng cao nhất cả nước (39,2%).",
+            "Cơ cấu lao động theo ngành chuyển dịch tích cực (năm 2024, tr.41): Dịch vụ tăng lên 40,2%, Công nghiệp và xây dựng đạt 33,4%, Nông – lâm – thuỷ sản giảm xuống còn 26,4%.",
+            "Theo thành phần kinh tế năm 2024 (tr.41), kinh tế ngoài Nhà nước chiếm tỉ trọng lớn nhất (81,9%), khu vực có vốn đầu tư nước ngoài tăng lên 10,4%, khu vực Nhà nước giảm còn 7,7%.",
+            "Năm 2024 (tr.42), tỉ lệ thất nghiệp thành thị là 2,53% (cao hơn nông thôn 2,04%), còn thiếu việc làm ở nông thôn là 2,22% (cao hơn thành thị 1,29%); giải pháp trọng tâm là phát triển kinh tế số, đào tạo nghề và kết nối thị trường lao động."
+          ],
+          "keywords": ["52,9 triệu lao động (2024)", "Qua đào tạo 28,4%", "Chuyển dịch lao động", "Thất nghiệp – thiếu việc làm", "Đào tạo nghề"]
+        },
+        {
+          "number": 9,
+          "title": "Đô thị hoá",
+          "page": 43,
+          "type": "theory",
+          "status": "ready",
+          "source": "Nguồn: SGK Địa lí 12, tr.43",
+          "objectives": [
+            "Trình bày được lịch sử và đặc điểm quá trình đô thị hoá ở Việt Nam.",
+            "Phân tích được ảnh hưởng hai mặt (tích cực và tiêu cực) của đô thị hoá đến kinh tế – xã hội và môi trường."
+          ],
+          "mainPoints": [
+            "Đô thị đầu tiên ở nước ta là Thành Cổ Loa (thế kỉ III trước Công nguyên, tr.43); từ sau Đổi mới (1986), quá trình đô thị hoá diễn ra nhanh hơn gắn với công nghiệp hoá, hiện đại hoá.",
+            "Số dân thành thị tăng mạnh từ 10,1 triệu người (19,2% năm 1980) lên 39,0 triệu người (38,5% năm 2024, tr.43), với không gian đô thị mở rộng theo chiều rộng, chiều cao và không gian ngầm.",
+            "Mức độ đô thị hoá chênh lệch rõ giữa các vùng năm 2024 (tr.44): cao nhất là Đông Nam Bộ (62,8%, riêng TP. Hồ Chí Minh đạt 78,1%) và thấp nhất là Trung du và miền núi phía Bắc (23,9%).",
+            "Ảnh hưởng tích cực: năm 2024 các đô thị chỉ chiếm 38,4% lao động nhưng đóng góp tới 70% GDP cả nước (tr.44), nâng cao chất lượng lao động (42,4% qua đào tạo ở thành thị so với 19,7% ở nông thôn) và hiện đại hoá hạ tầng.",
+            "Ảnh hưởng tiêu cực: đô thị hoá tự phát hoặc thiếu quy hoạch gây quá tải hạ tầng, ùn tắc giao thông, ô nhiễm môi trường và áp lực về việc làm, nhà ở, an ninh xã hội."
+          ],
+          "keywords": ["Tỉ lệ đô thị 38,5% (2024)", "Đóng góp 70% GDP", "Đô thị thông minh – xanh", "Chênh lệch theo vùng", "Áp lực hạ tầng"]
+        },
+        {
+          "number": 10,
+          "title": "Thực hành: Viết báo cáo về một chủ đề dân cư ở Việt Nam",
+          "page": 46,
+          "type": "practice",
+          "status": "ready",
+          "source": "Nguồn: SGK Địa lí 12, tr.46",
+          "objectives": [
+            "Sưu tầm, chọn lọc và xử lí số liệu, tư liệu từ nguồn chính thống về dân cư Việt Nam.",
+            "Viết và trình bày được báo cáo ngắn về một trong các chủ đề: dân số, lao động – việc làm hoặc đô thị hoá."
+          ],
+          "task": "Chọn 1 trong 3 chủ đề (Chiến lược dân số Việt Nam; Ngành nghề mới tạo cơ hội việc làm; Xu hướng phát triển đô thị xanh/thông minh), lập đề cương và viết báo cáo ngắn có dẫn số liệu từ Cục Thống kê / SGK."
+        }
       ]
     },
     {
