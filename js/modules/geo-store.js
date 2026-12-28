@@ -8,7 +8,44 @@
   'use strict';
 
   const STORAGE_KEY = 'geoatlas_sv1_store_v1';
+  const CURRENT_USER_KEY = 'geoatlas_current_user';
   const API_BASE = 'http://localhost:3000';
+
+  const SEED_USERS = [
+    {
+      id: 1,
+      name: 'Học sinh 12A3',
+      mssv: 'HS001',
+      email: 'hocsinh@geoatlas.edu.vn',
+      password: '123456',
+      role: 'student',
+      className: '12A3',
+      status: 'Active',
+      createdAt: '2026-12-20T08:00:00.000Z'
+    },
+    {
+      id: 2,
+      name: 'Giáo viên Địa lí',
+      mssv: 'GV001',
+      email: 'giaovien@geoatlas.edu.vn',
+      password: '123456',
+      role: 'teacher',
+      className: '12A3',
+      status: 'Active',
+      createdAt: '2026-12-20T08:00:00.000Z'
+    },
+    {
+      id: 3,
+      name: 'Quản trị viên',
+      mssv: 'AD001',
+      email: 'admin@geoatlas.edu.vn',
+      password: '123456',
+      role: 'admin',
+      className: 'Quản trị',
+      status: 'Active',
+      createdAt: '2026-12-20T08:00:00.000Z'
+    }
+  ];
 
   const ALL_REGIONS_META = [
     { code: 'tdmnpb', name: 'Trung du và miền núi phía Bắc', tone: 'var(--r-tdmnpb)', desc: null },
@@ -95,6 +132,7 @@
     quizResults: [],
     favorites: [],
     notes: [],
+    users: SEED_USERS.slice(),
     registeredUsers: []
   };
 
@@ -111,6 +149,17 @@
     if (!Array.isArray(merged.lessons) || merged.lessons.length === 0) merged.lessons = base.lessons;
     if (!Array.isArray(merged.quizResults)) merged.quizResults = [];
     if (!Array.isArray(merged.registeredUsers)) merged.registeredUsers = [];
+    if (!Array.isArray(merged.users) || merged.users.length === 0) {
+      merged.users = JSON.parse(JSON.stringify(SEED_USERS));
+    } else {
+      // Ensure seed accounts exist if upgrading from older localStorage
+      SEED_USERS.forEach(function (su) {
+        const exists = merged.users.some(function (u) {
+          return u.email && u.email.toLowerCase() === su.email.toLowerCase();
+        });
+        if (!exists) merged.users.push(Object.assign({}, su));
+      });
+    }
 
     // Ensure places always have regionCode & photo fields from seed when upgraded from v1
     if (Array.isArray(merged.places)) {
@@ -240,6 +289,153 @@
     return current;
   }
 
+  function getDefaultRedirect(role) {
+    if (role === 'teacher') return 'teacher-dashboard.html';
+    if (role === 'admin') return 'admin-dashboard.html';
+    return 'student-dashboard.html';
+  }
+
+  function getCurrentUser() {
+    try {
+      const raw = localStorage.getItem(CURRENT_USER_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.email) return parsed;
+      }
+    } catch (e) {}
+    const store = getStore();
+    return store.profile || SEED_USERS[0];
+  }
+
+  function setCurrentUser(user) {
+    if (!user) return;
+    const safeUser = {
+      id: user.id,
+      name: user.name,
+      mssv: user.mssv || '',
+      email: user.email,
+      role: user.role || 'student',
+      className: user.className || '12A3',
+      status: user.status || 'Active'
+    };
+    try {
+      localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(safeUser));
+    } catch (e) {}
+    const store = getStore();
+    store.profile = safeUser;
+    saveStore(store);
+  }
+
+  async function loadUsers() {
+    const store = getStore();
+    try {
+      const res = await fetchWithTimeout(API_BASE + '/users', {}, 700);
+      if (res.ok) {
+        const remote = await res.json();
+        if (Array.isArray(remote) && remote.length > 0) {
+          mockApiOnline = true;
+          store.users = remote;
+          saveStore(store);
+          return remote;
+        }
+      }
+    } catch (e) {}
+    return store.users || SEED_USERS.slice();
+  }
+
+  async function login(email, password) {
+    const normEmail = String(email || '').trim().toLowerCase();
+    const pass = String(password || '');
+    const users = await loadUsers();
+    const found = users.find(function (u) {
+      return u.email && u.email.toLowerCase() === normEmail;
+    });
+
+    if (!found) {
+      return { ok: false, message: 'Không tìm thấy tài khoản với email này.' };
+    }
+    if ((found.password || '123456') !== pass) {
+      return { ok: false, message: 'Mật khẩu không chính xác.' };
+    }
+    if (found.status === 'Locked') {
+      return { ok: false, message: 'Tài khoản này đã bị quản trị viên khóa. Liên hệ Admin để mở khóa.' };
+    }
+    if (found.status === 'Pending') {
+      return { ok: false, message: 'Tài khoản đang chờ quản trị viên phê duyệt.' };
+    }
+
+    setCurrentUser(found);
+    return {
+      ok: true,
+      user: getCurrentUser(),
+      redirectUrl: getDefaultRedirect(found.role)
+    };
+  }
+
+  async function register(payload) {
+    const normEmail = String(payload.email || '').trim().toLowerCase();
+    const users = await loadUsers();
+    const dup = users.some(function (u) {
+      return u.email && u.email.toLowerCase() === normEmail;
+    });
+    if (dup) {
+      return { ok: false, message: 'Email này đã được đăng ký. Vui lòng chuyển sang tab Đăng nhập.' };
+    }
+
+    const newUser = {
+      id: Date.now(),
+      name: String(payload.name || '').trim(),
+      mssv: String(payload.mssv || '').trim() || ('HS' + String(Date.now()).slice(-6)),
+      email: normEmail,
+      password: String(payload.password || ''),
+      role: payload.role || 'student',
+      className: String(payload.className || '').trim() || '12A3',
+      status: 'Active',
+      createdAt: new Date().toISOString()
+    };
+
+    const store = getStore();
+    store.users = store.users || [];
+    store.users.push(newUser);
+    store.registeredUsers = store.registeredUsers || [];
+    store.registeredUsers.push({
+      id: newUser.id,
+      name: newUser.name,
+      email: newUser.email,
+      role: newUser.role,
+      className: newUser.className
+    });
+    saveStore(store);
+    setCurrentUser(newUser);
+    syncToApi('users', 'POST', newUser);
+
+    return {
+      ok: true,
+      user: getCurrentUser(),
+      redirectUrl: getDefaultRedirect(newUser.role)
+    };
+  }
+
+  function logout(redirectUrl) {
+    try {
+      localStorage.removeItem(CURRENT_USER_KEY);
+    } catch (e) {}
+    if (redirectUrl !== false) {
+      window.location.href = redirectUrl || 'register.html?tab=login';
+    }
+  }
+
+  async function setUserStatus(userId, newStatus) {
+    const store = getStore();
+    const idx = (store.users || []).findIndex(function (u) { return String(u.id) === String(userId); });
+    if (idx !== -1) {
+      store.users[idx].status = newStatus;
+      saveStore(store);
+    }
+    await syncToApi('users', 'PATCH', { status: newStatus }, userId);
+    return true;
+  }
+
   window.GeoStore = {
     getStore: getStore,
     saveStore: saveStore,
@@ -251,5 +447,16 @@
     isMockApiOnline: function () {
       return mockApiOnline === true;
     }
+  };
+
+  window.GeoAuth = {
+    getCurrentUser: getCurrentUser,
+    setCurrentUser: setCurrentUser,
+    loadUsers: loadUsers,
+    login: login,
+    register: register,
+    logout: logout,
+    setUserStatus: setUserStatus,
+    getDefaultRedirect: getDefaultRedirect
   };
 })();

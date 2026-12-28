@@ -12,7 +12,7 @@
     if (!header) return;
 
     const store = window.GeoStore ? window.GeoStore.getStore() : null;
-    const profile = (store && store.profile) || {
+    const profile = (window.GeoAuth && window.GeoAuth.getCurrentUser()) || (store && store.profile) || {
       name: 'Vũ Đức Lợi',
       mssv: '2551271177',
       email: 'vuducloi@geoatlas.edu.vn',
@@ -34,6 +34,41 @@
     const avatarEls = header.querySelectorAll('[data-stu-initial]');
     const initial = profile.name ? profile.name.trim().charAt(0).toUpperCase() : 'L';
     avatarEls.forEach(function (el) { el.textContent = initial; });
+
+    // Inject "Đăng xuất" button in account dropdown & mobile drawer
+    const accountMenu = document.getElementById('stu-account-menu');
+    if (accountMenu && !accountMenu.querySelector('[data-stu-logout]')) {
+      const div = document.createElement('div');
+      div.className = 'stu-dropdown__divider';
+      const logoutBtn = document.createElement('button');
+      logoutBtn.type = 'button';
+      logoutBtn.className = 'stu-dropdown__item';
+      logoutBtn.setAttribute('role', 'menuitem');
+      logoutBtn.setAttribute('data-stu-logout', 'true');
+      logoutBtn.style.color = 'var(--color-danger)';
+      logoutBtn.textContent = 'Đăng xuất';
+      logoutBtn.addEventListener('click', function () {
+        if (window.GeoAuth) window.GeoAuth.logout('register.html?tab=login');
+        else window.location.href = 'register.html?tab=login';
+      });
+      accountMenu.appendChild(div);
+      accountMenu.appendChild(logoutBtn);
+    }
+
+    const mobileDrawerEl = document.getElementById('stu-mobile-drawer');
+    if (mobileDrawerEl && !mobileDrawerEl.querySelector('[data-stu-logout]')) {
+      const mLogout = document.createElement('button');
+      mLogout.type = 'button';
+      mLogout.className = 'stu-dropdown__item';
+      mLogout.setAttribute('data-stu-logout', 'true');
+      mLogout.style.color = 'var(--color-danger)';
+      mLogout.textContent = 'Đăng xuất';
+      mLogout.addEventListener('click', function () {
+        if (window.GeoAuth) window.GeoAuth.logout('register.html?tab=login');
+        else window.location.href = 'register.html?tab=login';
+      });
+      mobileDrawerEl.appendChild(mLogout);
+    }
 
     function updateUnreadBadges(count) {
       document.querySelectorAll('[data-stu-unread]').forEach(function (badge) {

@@ -832,23 +832,139 @@
       submitBtn.disabled = true;
       submitBtn.textContent = 'Đang xử lý...';
 
-      setTimeout(function () {
-        const store = window.GeoStore.getStore();
-        store.registeredUsers.push({
-          id: Date.now(),
-          name: nameVal,
-          email: emailVal,
-          role: roleVal,
-          className: classEl.value.trim() || '12A3'
-        });
-        window.GeoStore.saveStore(store);
+      const regErrBanner = document.getElementById('reg-error-banner');
+      if (regErrBanner) regErrBanner.classList.add('hidden');
+
+      setTimeout(async function () {
+        if (window.GeoAuth) {
+          const result = await window.GeoAuth.register({
+            name: nameVal,
+            email: emailVal,
+            role: roleVal,
+            className: classEl.value.trim() || '12A3',
+            password: passVal
+          });
+          if (!result.ok) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Đăng ký tài khoản';
+            if (regErrBanner) {
+              regErrBanner.textContent = result.message;
+              regErrBanner.classList.remove('hidden');
+            }
+            return;
+          }
+          const redLink = document.getElementById('reg-redirect-link');
+          if (redLink) {
+            redLink.href = result.redirectUrl;
+            redLink.textContent = roleVal === 'teacher' ? 'Vào không gian Giáo viên →' : 'Vào Giáo trình Học sinh →';
+          }
+        } else {
+          const store = window.GeoStore.getStore();
+          store.registeredUsers.push({
+            id: Date.now(),
+            name: nameVal,
+            email: emailVal,
+            role: roleVal,
+            className: classEl.value.trim() || '12A3'
+          });
+          window.GeoStore.saveStore(store);
+        }
 
         form.classList.add('hidden');
         successBox.classList.remove('hidden');
         successMsg.textContent = 'Chào mừng ' + nameVal + ' (' + emailVal + ') đã gia nhập GeoAtlas!';
         window.GeoUI.showToast('Đăng ký tài khoản thành công!', 'success');
-      }, 450);
+      }, 300);
     });
+
+    // Tab switching & Login handler on register.html
+    const tabBtns = Array.prototype.slice.call(document.querySelectorAll('[data-auth-tab]'));
+    const panelLogin = document.getElementById('auth-panel-login');
+    const panelReg = document.getElementById('auth-panel-register');
+    const loginForm = document.getElementById('login-form');
+    const loginEmail = document.getElementById('login-email');
+    const loginPass = document.getElementById('login-password');
+    const loginErrBanner = document.getElementById('login-error-banner');
+    const loginSuccessBox = document.getElementById('login-success-box');
+    const loginSuccessMsg = document.getElementById('login-success-msg');
+    const loginRedirectLink = document.getElementById('login-redirect-link');
+
+    function setAuthTab(tabName) {
+      const isLogin = tabName === 'login';
+      tabBtns.forEach(function (b) {
+        const active = b.dataset.authTab === (isLogin ? 'login' : 'register');
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      if (panelLogin) panelLogin.classList.toggle('hidden', !isLogin);
+      if (panelReg) panelReg.classList.toggle('hidden', isLogin);
+    }
+
+    tabBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setAuthTab(btn.dataset.authTab);
+      });
+    });
+
+    if (window.location.search.indexOf('tab=login') !== -1) {
+      setAuthTab('login');
+    }
+
+    document.querySelectorAll('[data-demo-email]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (loginEmail) loginEmail.value = btn.getAttribute('data-demo-email');
+        if (loginPass) loginPass.value = '123456';
+        if (loginErrBanner) loginErrBanner.classList.add('hidden');
+      });
+    });
+
+    if (loginForm && window.GeoAuth) {
+      loginForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        if (loginErrBanner) loginErrBanner.classList.add('hidden');
+
+        const em = loginEmail.value.trim();
+        const pw = loginPass.value;
+        let ok = true;
+        if (!em) {
+          setError(loginEmail, 'err-login-email', 'Vui lòng nhập email.');
+          ok = false;
+        } else {
+          setError(loginEmail, 'err-login-email', '');
+        }
+        if (!pw) {
+          setError(loginPass, 'err-login-password', 'Vui lòng nhập mật khẩu.');
+          ok = false;
+        } else {
+          setError(loginPass, 'err-login-password', '');
+        }
+        if (!ok) return;
+
+        const res = await window.GeoAuth.login(em, pw);
+        if (!res.ok) {
+          if (loginErrBanner) {
+            loginErrBanner.textContent = res.message;
+            loginErrBanner.classList.remove('hidden');
+          }
+          return;
+        }
+
+        loginForm.classList.add('hidden');
+        if (loginSuccessBox) loginSuccessBox.classList.remove('hidden');
+        const roleLabel = res.user.role === 'admin' ? 'Quản trị viên' : (res.user.role === 'teacher' ? 'Giáo viên' : 'Học sinh');
+        if (loginSuccessMsg) {
+          loginSuccessMsg.textContent = 'Xin chào ' + res.user.name + ' (' + roleLabel + ' · ' + res.user.className + ').';
+        }
+        if (loginRedirectLink) {
+          loginRedirectLink.href = res.redirectUrl;
+          loginRedirectLink.textContent = 'Vào không gian ' + roleLabel + ' →';
+        }
+        window.GeoUI.showToast('Đăng nhập thành công!', 'success');
+        if (res.user.role === 'student') {
+          setTimeout(function () { window.location.href = res.redirectUrl; }, 500);
+        }
+      });
+    }
   }
 
   document.addEventListener('DOMContentLoaded', function () {

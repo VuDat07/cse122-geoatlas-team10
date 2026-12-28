@@ -2,11 +2,36 @@
   "users": [
     {
       "id": 1,
-      "name": "Vũ Đức Lợi",
-      "mssv": "2551271177",
-      "email": "vuducloi@geoatlas.edu.vn",
+      "name": "Học sinh 12A3",
+      "mssv": "HS001",
+      "email": "hocsinh@geoatlas.edu.vn",
+      "password": "123456",
       "role": "student",
-      "className": "12A3"
+      "className": "12A3",
+      "status": "Active",
+      "createdAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "name": "Giáo viên Địa lí",
+      "mssv": "GV001",
+      "email": "giaovien@geoatlas.edu.vn",
+      "password": "123456",
+      "role": "teacher",
+      "className": "12A3",
+      "status": "Active",
+      "createdAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "name": "Quản trị viên",
+      "mssv": "AD001",
+      "email": "admin@geoatlas.edu.vn",
+      "password": "123456",
+      "role": "admin",
+      "className": "Quản trị",
+      "status": "Active",
+      "createdAt": "2026-12-20T08:00:00.000Z"
     }
   ],
   "regions": [

@@ -185,7 +185,12 @@
     function renderHistory() {
       if (!historyList) return;
       const store = window.GeoStore.getStore();
-      const results = (store.quizResults || []).slice().reverse().slice(0, 8);
+      const curUser = window.GeoAuth ? window.GeoAuth.getCurrentUser() : { id: 1 };
+      const results = (store.quizResults || [])
+        .filter(function (r) {
+          return r.userId ? String(r.userId) === String(curUser.id) : String(curUser.id) === '1';
+        })
+        .slice().reverse().slice(0, 8);
       historyList.innerHTML = '';
 
       if (results.length === 0) {
@@ -356,8 +361,10 @@
         currentIdx += 1;
         renderQuestion();
       } else {
+        const curUser = window.GeoAuth ? window.GeoAuth.getCurrentUser() : { id: 1 };
         const record = {
           id: Date.now(),
+          userId: curUser.id,
           topic: topicFilter ? topicFilter.value : 'all',
           score: score,
           total: activeQuestions.length,

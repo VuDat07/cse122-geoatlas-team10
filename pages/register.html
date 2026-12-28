@@ -3,86 +3,161 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Đăng ký tài khoản — GeoAtlas</title>
+  <title>Đăng nhập &amp; Đăng ký — GeoAtlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&amp;family=Lora:ital,wght@0,600;0,700;1,600;1,700&amp;display=swap">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
 </head>
-<body>
+<body class="ui-v2 page-auth">
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="index.html">
-        <span class="brand-mark" aria-hidden="true">G</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/>
+            <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/>
+            <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>
+          </svg>
+        </span>
         <span>GeoAtlas</span>
       </a>
-      <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="nav-menu">Menu</button>
       <nav aria-label="Điều hướng chính">
         <ul id="nav-menu" class="nav-links">
           <li><a href="index.html">Trang chủ</a></li>
           <li><a href="visitor-preview.html">Bản đồ mẫu</a></li>
           <li><a href="student-dashboard.html">Học sinh</a></li>
-          <li><a href="register.html" class="active btn btn-primary">Đăng ký</a></li>
+          <li><a href="register.html" class="active" aria-current="page">Tài khoản</a></li>
         </ul>
       </nav>
+      <div class="topbar-actions">
+        <a class="btn btn-outline" href="visitor-preview.html">Xem bản đồ mẫu</a>
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Mở menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="container" style="max-width:560px;">
-    <section class="card" aria-labelledby="reg-title">
-      <h1 id="reg-title">Tạo tài khoản GeoAtlas</h1>
-      <p style="color:var(--color-muted); margin-bottom:1.25rem;">Đăng ký tài khoản Học sinh hoặc Giáo viên để sử dụng bản đồ tương tác và quiz ôn tập.</p>
+  <main class="ui-shell auth-main">
+    <section class="card auth-card" aria-labelledby="auth-heading">
+      <p class="ui-eyebrow" style="margin-bottom:6px;">Hệ thống tài khoản dùng chung · Học sinh / Giáo viên / Admin</p>
+      <h1 id="auth-heading" style="margin-bottom:16px;">Tài khoản GeoAtlas</h1>
 
-      <form id="register-form" novalidate>
-        <div class="form-group">
-          <label for="reg-name">Họ và tên <span aria-hidden="true">*</span></label>
-          <input id="reg-name" name="name" type="text" class="form-control" required minlength="2" placeholder="Ví dụ: Nguyễn Văn Lợi">
-          <span id="err-name" class="field-error" role="alert"></span>
+      <div class="auth-tabs" role="tablist" aria-label="Chuyển giữa Đăng nhập và Đăng ký">
+        <button type="button" id="tab-btn-login" class="auth-tab" role="tab" aria-selected="false" data-auth-tab="login">Đăng nhập</button>
+        <button type="button" id="tab-btn-register" class="auth-tab is-active" role="tab" aria-selected="true" data-auth-tab="register">Đăng ký tài khoản</button>
+      </div>
+
+      <!-- TAB 1: ĐĂNG NHẬP -->
+      <div id="auth-panel-login" class="hidden" role="tabpanel" aria-labelledby="tab-btn-login">
+        <p style="color:var(--color-muted); font-size:0.9375rem; margin-bottom:16px;">Đăng nhập bằng tài khoản Học sinh, Giáo viên hoặc Quản trị viên (đồng bộ qua Mock API <code>/users</code> và <code>localStorage</code>).</p>
+
+        <div id="login-error-banner" class="auth-banner auth-banner--error hidden" role="alert"></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label for="login-email">Email <span aria-hidden="true">*</span></label>
+            <input id="login-email" name="email" type="email" class="form-control" required placeholder="hocsinh@geoatlas.edu.vn">
+            <span id="err-login-email" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="login-password">Mật khẩu <span aria-hidden="true">*</span></label>
+            <input id="login-password" name="password" type="password" class="form-control" required placeholder="Nhập mật khẩu (mặc định demo: 123456)">
+            <span id="err-login-password" class="field-error" role="alert"></span>
+          </div>
+
+          <button type="submit" id="login-submit-btn" class="btn btn-primary" style="width:100%;">Đăng nhập</button>
+        </form>
+
+        <div id="login-success-box" class="state-box hidden" style="margin-top:16px; border-color:var(--color-success); background:var(--color-bg); text-align:left;">
+          <p style="font-weight:700; color:var(--color-primary); margin-bottom:6px;">Đăng nhập thành công!</p>
+          <p id="login-success-msg" style="margin-bottom:12px; font-size:0.9375rem;"></p>
+          <a id="login-redirect-link" href="student-dashboard.html" class="btn btn-primary">Vào không gian làm việc →</a>
         </div>
 
-        <div class="form-group">
-          <label for="reg-email">Email <span aria-hidden="true">*</span></label>
-          <input id="reg-email" name="email" type="email" class="form-control" required placeholder="loi@truong.edu.vn">
-          <span id="err-email" class="field-error" role="alert"></span>
+        <div class="auth-demo-box">
+          <p class="ui-eyebrow" style="margin-bottom:6px;">Tài khoản mẫu (mật khẩu: 123456)</p>
+          <div class="auth-demo-btns">
+            <button type="button" class="auth-demo-btn" data-demo-email="hocsinh@geoatlas.edu.vn">Học sinh</button>
+            <button type="button" class="auth-demo-btn" data-demo-email="giaovien@geoatlas.edu.vn">Giáo viên</button>
+            <button type="button" class="auth-demo-btn" data-demo-email="admin@geoatlas.edu.vn">Quản trị viên</button>
+          </div>
         </div>
+      </div>
 
-        <div class="form-group">
-          <label for="reg-role">Vai trò <span aria-hidden="true">*</span></label>
-          <select id="reg-role" name="role" class="form-control" required>
-            <option value="">-- Chọn vai trò --</option>
-            <option value="student">Học sinh (THPT)</option>
-            <option value="teacher">Giáo viên Địa lý</option>
-          </select>
-          <span id="err-role" class="field-error" role="alert"></span>
+      <!-- TAB 2: ĐĂNG KÝ -->
+      <div id="auth-panel-register" role="tabpanel" aria-labelledby="tab-btn-register">
+        <p style="color:var(--color-muted); font-size:0.9375rem; margin-bottom:16px;">Tạo tài khoản mới để lưu tiến độ Giáo trình, điểm Quiz và kết nối với hệ thống quản lí của Giáo viên &amp; Admin.</p>
+
+        <div id="reg-error-banner" class="auth-banner auth-banner--error hidden" role="alert"></div>
+
+        <form id="register-form" novalidate>
+          <div class="form-group">
+            <label for="reg-name">Họ và tên <span aria-hidden="true">*</span></label>
+            <input id="reg-name" name="name" type="text" class="form-control" required minlength="2" placeholder="Ví dụ: Vũ Đức Lợi">
+            <span id="err-name" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-email">Email <span aria-hidden="true">*</span></label>
+            <input id="reg-email" name="email" type="email" class="form-control" required placeholder="ten@geoatlas.edu.vn">
+            <span id="err-email" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-role">Vai trò <span aria-hidden="true">*</span></label>
+            <select id="reg-role" name="role" class="form-control" required>
+              <option value="">-- Chọn vai trò --</option>
+              <option value="student">Học sinh (THPT)</option>
+              <option value="teacher">Giáo viên Địa lí</option>
+            </select>
+            <span id="err-role" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-class">Lớp học</label>
+            <input id="reg-class" name="className" type="text" class="form-control" placeholder="Ví dụ: 12A3">
+            <span id="err-class" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-password">Mật khẩu (tối thiểu 6 ký tự) <span aria-hidden="true">*</span></label>
+            <input id="reg-password" name="password" type="password" class="form-control" required minlength="6" placeholder="Nhập mật khẩu">
+            <span id="err-password" class="field-error" role="alert"></span>
+          </div>
+
+          <button type="submit" id="reg-submit-btn" class="btn btn-primary" style="width:100%;">Đăng ký tài khoản</button>
+        </form>
+
+        <div id="register-success-box" class="state-box hidden" style="margin-top:16px; border-color:var(--color-success); background:var(--color-bg); text-align:left;">
+          <p style="font-weight:700; color:var(--color-primary); margin-bottom:6px;">Đăng ký thành công!</p>
+          <p id="register-success-msg" style="margin-bottom:12px; font-size:0.9375rem;"></p>
+          <a id="reg-redirect-link" href="student-dashboard.html" class="btn btn-primary">Vào không gian học tập →</a>
         </div>
-
-        <div class="form-group">
-          <label for="reg-class">Lớp học</label>
-          <input id="reg-class" name="className" type="text" class="form-control" placeholder="Ví dụ: 12A3">
-          <span id="err-class" class="field-error" role="alert"></span>
-        </div>
-
-        <div class="form-group">
-          <label for="reg-password">Mật khẩu (tối thiểu 6 ký tự) <span aria-hidden="true">*</span></label>
-          <input id="reg-password" name="password" type="password" class="form-control" required minlength="6" placeholder="Nhập mật khẩu">
-          <span id="err-password" class="field-error" role="alert"></span>
-        </div>
-
-        <button type="submit" id="reg-submit-btn" class="btn btn-primary" style="width:100%;">Đăng ký tài khoản</button>
-      </form>
-
-      <div id="register-success-box" class="state-box hidden" style="margin-top:1rem; border-color:var(--color-success); background:#f0fdf4;">
-        <p style="font-weight:700; color:var(--color-primary);">Đăng ký thành công!</p>
-        <p id="register-success-msg" style="margin-bottom:1rem;"></p>
-        <a href="student-dashboard.html" class="btn btn-primary">Vào Dashboard Học sinh</a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    GeoAtlas · BTL-10 CSE122 · Trang Đăng ký tài khoản (Khách)
+    <div class="ui-shell site-footer__inner">
+      <p class="site-footer__course">GeoAtlas · Học phần Phát triển ứng dụng Web cơ bản (CSE122) · Vũ Đức Lợi (2551271177)</p>
+      <div class="role-switcher">
+        <label for="role-switcher-select">Chuyển vai trò:</label>
+        <select id="role-switcher-select" class="form-control">
+          <option value="register.html" selected>Khách (Tài khoản)</option>
+          <option value="student-dashboard.html">Học sinh (Student)</option>
+        </select>
+      </div>
+    </div>
   </footer>
 
-  <script src="../js/main.js"></script>
-  <script src="../js/modules/geo-store.js"></script>
-  <script src="../js/modules/visitor.js"></script>
+  <script src="../js/main.js?v=2"></script>
+  <script src="../js/modules/geo-store.js?v=3"></script>
+  <script src="../js/modules/visitor.js?v=3"></script>
 </body>
 </html>
