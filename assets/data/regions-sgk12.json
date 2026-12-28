@@ -1,0 +1,85 @@
+{
+  "source": "SGK Địa lí 12 (Kết nối tri thức, tái bản 2026), Phần 4 bài 24-31, số liệu năm 2024, đã cộng dồn theo 34 tỉnh/thành sau sáp nhập",
+  "regions": [
+    {
+      "id": "tdmnpb",
+      "name": "Trung du và miền núi phía Bắc",
+      "page": 103,
+      "area_km2": 92500,
+      "population_million": 12.6,
+      "population_share_pct": 12.4,
+      "growth_pct": 1.21,
+      "density": 136,
+      "urban_pct": 23.9,
+      "provinces": ["Lai Châu", "Điện Biên", "Sơn La", "Lào Cai", "Phú Thọ", "Tuyên Quang", "Cao Bằng", "Lạng Sơn", "Thái Nguyên"],
+      "note": "Duy nhất không giáp biển; giáp Trung Quốc, Lào; mật độ và tỉ lệ đô thị thấp nhất cả nước"
+    },
+    {
+      "id": "dbsh",
+      "name": "Đồng bằng sông Hồng",
+      "page": 110,
+      "area_km2": 23940,
+      "population_million": 24.75,
+      "population_share_pct": 24.4,
+      "growth_pct": 1.77,
+      "density": 1034,
+      "urban_pct": 38.1,
+      "provinces": ["Hà Nội", "Hải Phòng", "Hưng Yên", "Ninh Bình", "Bắc Ninh", "Quảng Ninh"],
+      "note": "Đông dân nhất, mật độ và tỉ lệ tăng dân số cao nhất cả nước; giáp Trung Quốc"
+    },
+    {
+      "id": "btb",
+      "name": "Bắc Trung Bộ",
+      "page": 119,
+      "area_km2": 51200,
+      "population_million": 11.3,
+      "population_share_pct": 11.2,
+      "growth_pct": 0.75,
+      "density": 221,
+      "urban_pct": 26.1,
+      "provinces": ["Huế", "Thanh Hóa", "Nghệ An", "Hà Tĩnh", "Quảng Trị"],
+      "note": "Giáp Lào; đảo Hòn Mê, Hòn Ngư, Cồn Cỏ"
+    },
+    {
+      "id": "nuntb_tn",
+      "name": "Duyên hải Nam Trung Bộ và Tây Nguyên (Nam Trung Bộ)",
+      "page": 129,
+      "area_km2": 99200,
+      "population_million": 15.9,
+      "population_share_pct": 15.7,
+      "growth_pct": 1.18,
+      "density": 160,
+      "urban_pct": 37.1,
+      "provinces": ["Đà Nẵng", "Quảng Ngãi", "Gia Lai", "Đắk Lắk", "Khánh Hòa", "Lâm Đồng"],
+      "note": "Diện tích lớn nhất nước; đặc khu Lý Sơn (Quảng Ngãi), Hoàng Sa (Đà Nẵng), Trường Sa (Khánh Hòa), Phú Quý (Lâm Đồng)"
+    },
+    {
+      "id": "dnb",
+      "name": "Đông Nam Bộ",
+      "page": 142,
+      "area_km2": 28000,
+      "area_note": "hơn 28 nghìn km2",
+      "population_million": 21.0,
+      "population_note": "gần 21 triệu",
+      "population_share_pct": 20.7,
+      "growth_pct": 1.12,
+      "density": 749,
+      "urban_pct": 62.8,
+      "provinces": ["TP. Hồ Chí Minh", "Đồng Nai", "Tây Ninh"],
+      "note": "Tỉ lệ đô thị cao nhất cả nước; giáp Cam-pu-chia; quần đảo Côn Sơn"
+    },
+    {
+      "id": "dbscl",
+      "name": "Đồng bằng sông Cửu Long",
+      "page": 153,
+      "area_km2": 36400,
+      "population_million": 15.8,
+      "population_share_pct": 15.6,
+      "growth_pct": 0.46,
+      "density": 434,
+      "urban_pct": 28.6,
+      "provinces": ["Cần Thơ", "Vĩnh Long", "Đồng Tháp", "An Giang", "Cà Mau"],
+      "note": "Tỉ lệ tăng dân số thấp nhất cả nước; giáp Cam-pu-chia, biển ba phía"
+    }
+  ]
+}

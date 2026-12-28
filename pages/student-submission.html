@@ -4,93 +4,201 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nộp bài tập — GeoAtlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&amp;family=Lora:ital,wght@0,600;0,700;1,600;1,700&amp;display=swap">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
 </head>
-<body>
-  <div class="app-shell">
-    <aside id="sidebar-menu" class="sidebar" aria-label="Menu Học sinh">
-      <a class="brand" href="index.html">
-        <span class="brand-mark" aria-hidden="true">G</span>
-        <span>GeoAtlas</span>
-      </a>
-      <p class="sidebar-role">Không gian Học sinh</p>
-      <nav aria-label="Điều hướng học sinh">
-        <ul class="sidebar-nav">
-          <li><a href="student-dashboard.html">Dashboard</a></li>
-          <li><a href="student-map.html">Bản đồ tương tác</a></li>
-          <li><a href="student-layers.html">Lớp chồng thông tin</a></li>
-          <li><a href="student-quiz.html">Quiz ôn tập</a></li>
-          <li><a href="student-submission.html" class="active">Nộp bài tập</a></li>
-        </ul>
-      </nav>
-    </aside>
+<body class="ui-v2 page-student page-student-submission">
+  <header class="stu-topbar" id="stu-topbar">
+    <div class="stu-topbar__inner">
+      <div class="stu-topbar__left">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/>
+              <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/>
+              <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>
+            </svg>
+          </span>
+          <span>GeoAtlas</span>
+        </a>
 
-    <div class="app-main">
-      <header class="app-header">
-        <div style="display:flex; align-items:center; gap:0.75rem;">
-          <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="sidebar-menu">Menu</button>
-          <div class="breadcrumb">GeoAtlas / Học sinh / <strong>Nộp bài tập</strong></div>
-        </div>
-        <div class="role-switcher">
-          <label for="role-switcher-select">Chuyển vai trò:</label>
-          <select id="role-switcher-select" class="form-control" style="width:auto;">
-            <option value="student-submission.html" selected>Học sinh (12A3)</option>
-            <option value="index.html">Khách (Visitor)</option>
-          </select>
-        </div>
-      </header>
-
-      <main class="container">
-        <h1>Nộp bài tập &amp; Xem phản hồi</h1>
-
-        <section class="filter-bar" aria-label="Lọc bài tập">
-          <div class="form-group">
-            <label for="sub-filter-status">Trạng thái bài tập</label>
-            <select id="sub-filter-status" class="form-control">
-              <option value="all">Tất cả trạng thái</option>
-              <option value="Pending">Chờ nộp (Pending)</option>
-              <option value="Completed">Đã nộp / Đã chấm (Completed)</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="sub-search">Tìm tên bài tập</label>
-            <input id="sub-search" type="search" class="form-control" placeholder="Nhập từ khóa...">
-          </div>
-        </section>
-
-        <section class="grid grid-map">
-          <div id="assignments-container"></div>
-
-          <aside class="card" aria-labelledby="submit-form-title">
-            <h2 id="submit-form-title">Biểu mẫu nộp bài</h2>
-            <p id="selected-assign-label" style="color:var(--color-muted); font-size:0.875rem;">Chọn một bài tập bên trái để nộp bài.</p>
-
-            <form id="submission-form" novalidate>
-              <input type="hidden" id="sub-assign-id">
-              <div class="form-group">
-                <label for="sub-content">Nội dung phân tích Địa lý <span aria-hidden="true">*</span></label>
-                <textarea id="sub-content" class="form-control" rows="5" required minlength="20" placeholder="Nhập tối thiểu 20 ký tự phân tích đặc điểm vùng, khí hậu, kinh tế..."></textarea>
-                <span id="err-sub-content" class="field-error" role="alert"></span>
+        <nav aria-label="Điều hướng học sinh">
+          <ul class="stu-nav">
+            <li><a class="stu-nav__link" href="student-dashboard.html">Giáo trình</a></li>
+            <li><a class="stu-nav__link" href="student-map.html">Bản đồ</a></li>
+            <li><a class="stu-nav__link active" aria-current="page" href="student-submission.html">Bài tập</a></li>
+            <li><a class="stu-nav__link" href="student-grades.html">Điểm</a></li>
+            <li class="stu-dropdown">
+              <button type="button" class="stu-nav__btn" data-dropdown-toggle="stu-more-menu" aria-expanded="false" aria-haspopup="true">
+                <span>Khác</span>
+                <span class="stu-badge-dot hidden" data-stu-unread aria-label="Thông báo chưa đọc"></span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div id="stu-more-menu" class="stu-dropdown__menu" role="menu">
+                <a class="stu-dropdown__item" role="menuitem" href="student-layers.html">
+                  <span class="stu-dropdown__item-left">Lớp chồng thông tin</span>
+                </a>
+                <a class="stu-dropdown__item" role="menuitem" href="student-quiz.html">
+                  <span class="stu-dropdown__item-left">Quiz ôn tập</span>
+                </a>
+                <a class="stu-dropdown__item" role="menuitem" href="student-quiz.html?mode=exam">
+                  <span class="stu-dropdown__item-left">Thi trắc nghiệm</span>
+                </a>
+                <div class="stu-dropdown__divider"></div>
+                <button type="button" class="stu-dropdown__item" role="menuitem" data-stu-modal="notifications">
+                  <span class="stu-dropdown__item-left">Thông báo</span>
+                  <span class="stu-badge-dot hidden" data-stu-unread></span>
+                </button>
+                <a class="stu-dropdown__item" role="menuitem" href="student-dashboard.html">
+                  <span class="stu-dropdown__item-left">Lớp của tôi</span>
+                </a>
+                <button type="button" class="stu-dropdown__item" role="menuitem" data-stu-modal="guide">
+                  <span class="stu-dropdown__item-left">Hướng dẫn sử dụng</span>
+                </button>
               </div>
-              <div class="form-group">
-                <label for="sub-link">Liên kết bản đồ / tài liệu đính kèm (tùy chọn)</label>
-                <input id="sub-link" type="url" class="form-control" placeholder="https://...">
-              </div>
-              <button type="submit" id="sub-submit-btn" class="btn btn-primary" style="width:100%;" disabled>Nộp bài tập</button>
-            </form>
-          </aside>
-        </section>
-      </main>
+            </li>
+          </ul>
+        </nav>
+      </div>
 
-      <footer class="site-footer">
-        GeoAtlas · BTL-10 CSE122 · Trang Nộp bài tập Học sinh (Lợi - SV1)
-      </footer>
+      <div class="stu-topbar__right">
+        <span class="stu-role-pill">Học sinh</span>
+        <div class="stu-dropdown">
+          <button type="button" class="stu-avatar-btn" data-dropdown-toggle="stu-account-menu" aria-expanded="false" aria-haspopup="true" aria-label="Tài khoản học sinh">
+            <span class="stu-avatar-circle" data-stu-initial aria-hidden="true">V</span>
+            <span class="stu-avatar-name" data-stu-name>Vũ Đức Lợi</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="stu-account-menu" class="stu-dropdown__menu stu-dropdown__menu--right" role="menu">
+            <div class="stu-account-head">
+              <p class="stu-account-head__name" data-stu-name>Vũ Đức Lợi</p>
+              <p class="stu-account-head__meta" data-stu-email>vuducloi@geoatlas.edu.vn</p>
+              <p class="stu-account-head__meta" data-stu-class>Lớp 12A3 · MSSV 2551271177</p>
+            </div>
+            <button type="button" class="stu-dropdown__item" role="menuitem" data-stu-modal="profile">Hồ sơ cá nhân</button>
+            <div class="stu-dropdown__divider"></div>
+            <div class="stu-role-switch-wrap">
+              <label for="role-switcher-select">Chuyển vai trò</label>
+              <select id="role-switcher-select" class="form-control">
+                <option value="student-submission.html" selected>Học sinh (12A3)</option>
+                <option value="index.html">Khách (Visitor)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="stu-mobile-drawer" aria-label="Mở menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="stu-drawer-backdrop" class="stu-drawer-backdrop" aria-hidden="true"></div>
+  <aside id="stu-mobile-drawer" class="stu-mobile-drawer" aria-label="Menu Học sinh di động">
+    <div class="stu-mobile-drawer__head">
+      <strong style="font-family:var(--ui-display); font-style:italic;">Không gian Học sinh</strong>
+      <button type="button" id="stu-drawer-close" class="stu-mobile-drawer__close" aria-label="Đóng menu">×</button>
+    </div>
+    <a class="stu-dropdown__item" href="student-dashboard.html">Giáo trình &amp; Học tập</a>
+    <a class="stu-dropdown__item" href="student-map.html">Bản đồ tương tác</a>
+    <a class="stu-dropdown__item" href="student-layers.html">Lớp chồng thông tin</a>
+    <a class="stu-dropdown__item" href="student-quiz.html">Quiz ôn tập</a>
+    <a class="stu-dropdown__item active" href="student-submission.html">Nộp bài tập</a>
+    <div class="stu-dropdown__divider"></div>
+    <button type="button" class="stu-dropdown__item" data-stu-modal="notifications">Thông báo</button>
+    <button type="button" class="stu-dropdown__item" data-stu-modal="profile">Hồ sơ cá nhân</button>
+    <button type="button" class="stu-dropdown__item" data-stu-modal="guide">Hướng dẫn sử dụng</button>
+  </aside>
+
+  <main class="stu-main">
+    <div class="stu-page-head">
+      <div>
+        <p class="ui-eyebrow">Địa lí 12 · Bài tập theo chương</p>
+        <h1>Bài tập của tôi</h1>
+        <p class="stu-page-head__sub">Danh sách bài tập trắc nghiệm (Quiz) và tự luận xếp theo 4 chương SGK Địa lí 12. Chọn bài tự luận để nộp trực tuyến hoặc mở ngay bài Quiz tương ứng.</p>
+      </div>
+    </div>
+
+    <section class="stu-filter-bar" aria-label="Lọc bài tập">
+      <div class="form-group">
+        <label for="sub-filter-status">Trạng thái bài tập</label>
+        <select id="sub-filter-status" class="form-control">
+          <option value="all">Tất cả trạng thái</option>
+          <option value="Pending">Chờ nộp</option>
+          <option value="Completed">Đã nộp / Đã chấm</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="sub-search">Tìm tên bài tập (không phân biệt dấu)</label>
+        <input id="sub-search" type="search" class="form-control" placeholder="Nhập từ khóa bài tập...">
+      </div>
+      <button type="button" id="btn-sub-reset" class="btn btn-outline">Đặt lại bộ lọc</button>
+    </section>
+
+    <section class="stu-sub-workspace">
+      <div id="assignments-container"></div>
+
+      <aside class="stu-panel" aria-labelledby="submit-form-title">
+        <p class="ui-eyebrow" style="margin-bottom:4px;">Gửi bài trực tuyến</p>
+        <h2 id="submit-form-title" class="stu-panel__title">Biểu mẫu nộp bài</h2>
+        <p id="selected-assign-label" style="color:var(--color-muted); font-size:0.875rem; margin-bottom:12px;">Chọn một bài tập bên trái để nộp bài.</p>
+
+        <div id="sub-form-banner" class="stu-form-banner hidden" role="status" aria-live="polite"></div>
+
+        <form id="submission-form" novalidate>
+          <input type="hidden" id="sub-assign-id">
+          <div class="form-group">
+            <label for="sub-content">Nội dung phân tích Địa lí <span aria-hidden="true">*</span></label>
+            <textarea id="sub-content" class="form-control" rows="6" required minlength="20" placeholder="Nhập tối thiểu 20 ký tự phân tích đặc điểm vùng, khí hậu, địa hình, kinh tế..."></textarea>
+            <div style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
+              <span id="err-sub-content" class="field-error" role="alert"></span>
+              <span id="sub-char-count" style="font-family:var(--ui-mono); font-size:0.75rem; color:var(--color-muted);">0 ký tự</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="sub-link">Liên kết bản đồ / tài liệu đính kèm (tùy chọn)</label>
+            <input id="sub-link" type="url" class="form-control" placeholder="https://...">
+            <span id="err-sub-link" class="field-error" role="alert"></span>
+          </div>
+
+          <button type="submit" id="sub-submit-btn" class="btn btn-primary" style="width:100%;" disabled>Kiểm tra &amp; Nộp bài tập</button>
+        </form>
+      </aside>
+    </section>
+  </main>
+
+  <div id="sub-confirm-modal" class="stu-modal hidden" role="dialog" aria-modal="true" aria-labelledby="sub-confirm-title">
+    <div class="stu-modal__backdrop" data-confirm-cancel></div>
+    <div class="stu-modal__panel">
+      <div class="stu-modal__head">
+        <h2 id="sub-confirm-title" class="stu-modal__title">Xác nhận nộp bài tập</h2>
+        <button type="button" class="stu-modal__close" data-confirm-cancel aria-label="Đóng hộp thoại">×</button>
+      </div>
+      <div id="sub-confirm-summary" style="font-size:0.875rem; color:var(--color-text); margin-bottom:16px;"></div>
+      <div style="display:flex; gap:12px; justify-content:flex-end; flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline" data-confirm-cancel>Quay lại chỉnh sửa</button>
+        <button type="button" id="btn-sub-confirm-ok" class="btn btn-primary">Xác nhận nộp bài</button>
+      </div>
     </div>
   </div>
 
-  <script src="../js/main.js"></script>
-  <script src="../js/modules/geo-store.js"></script>
-  <script src="../js/modules/student-submission.js"></script>
+  <footer class="site-footer">
+    <div class="ui-shell site-footer__inner">
+      <p class="site-footer__course">GeoAtlas · Học phần Phát triển ứng dụng Web cơ bản (CSE122) · Vũ Đức Lợi (2551271177)</p>
+      <p class="site-footer__course">Nộp bài tập trực tuyến · Mock API sẵn sàng tại localhost:3000</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js?v=2"></script>
+  <script src="../js/modules/geo-store.js?v=2"></script>
+  <script src="../js/modules/student-nav.js?v=2"></script>
+  <script src="../js/modules/student-submission.js?v=2"></script>
 </body>
 </html>
