@@ -7,14 +7,114 @@
       "number": 1,
       "title": "Địa lí tự nhiên",
       "lessonRange": "Bài 1 – 6",
-      "status": "pending",
+      "status": "ready",
       "lessons": [
-        { "number": 1, "title": "Vị trí địa lí và phạm vi lãnh thổ", "page": 5, "type": "theory", "status": "pending", "source": "Nguồn: SGK Địa lí 12, tr.5" },
-        { "number": 2, "title": "Thiên nhiên nhiệt đới ẩm gió mùa", "page": 10, "type": "theory", "status": "pending", "source": "Nguồn: SGK Địa lí 12, tr.10" },
-        { "number": 3, "title": "Sự phân hoá đa dạng của thiên nhiên", "page": 17, "type": "theory", "status": "pending", "source": "Nguồn: SGK Địa lí 12, tr.17" },
-        { "number": 4, "title": "Thực hành: Viết báo cáo về sự phân hoá tự nhiên Việt Nam", "page": 27, "type": "practice", "status": "pending", "source": "Nguồn: SGK Địa lí 12, tr.27" },
-        { "number": 5, "title": "Vấn đề sử dụng hợp lí tài nguyên thiên nhiên và bảo vệ môi trường", "page": 28, "type": "theory", "status": "pending", "source": "Nguồn: SGK Địa lí 12, tr.28" },
-        { "number": 6, "title": "Thực hành: Tuyên truyền sử dụng hợp lí tài nguyên thiên nhiên hoặc bảo vệ môi trường ở địa phương", "page": 33, "type": "practice", "status": "pending", "source": "Nguồn: SGK Địa lí 12, tr.33" }
+        {
+          "number": 1,
+          "title": "Vị trí địa lí và phạm vi lãnh thổ",
+          "page": 5,
+          "type": "theory",
+          "status": "ready",
+          "source": "Nguồn: SGK Địa lí 12, tr.5",
+          "objectives": [
+            "Trình bày được đặc điểm vị trí địa lí, tọa độ các điểm cực và phạm vi lãnh thổ Việt Nam (vùng đất, vùng biển, vùng trời).",
+            "Phân tích được ảnh hưởng của vị trí địa lí và phạm vi lãnh thổ đến thiên nhiên, kinh tế – xã hội và quốc phòng, an ninh."
+          ],
+          "mainPoints": [
+            "Việt Nam nằm ở rìa phía đông bán đảo Đông Dương, trung tâm khu vực Đông Nam Á; phần đất liền trải từ 23°23'B (Lũng Cú, Tuyên Quang) đến 8°34'B (Đất Mũi, Cà Mau) và từ 102°09'Đ (Sín Thầu, Điện Biên) đến 109°28'Đ (Đại Lãnh, Khánh Hòa).",
+            "Nước ta tiếp giáp Trung Quốc, Lào, Cam-pu-chia trên đất liền và giáp Biển Đông rộng lớn, nằm trên tuyến hàng hải – hàng không quốc tế quan trọng giữa Ấn Độ Dương và Thái Bình Dương.",
+            "Theo Nghị quyết 202/2025/QH15 (12/6/2025), cả nước gồm 34 đơn vị hành chính cấp tỉnh (28 tỉnh, 6 thành phố); vùng đất rộng hơn 331 nghìn km² (năm 2024, tr.6), vùng biển rộng khoảng 1 triệu km² cùng hai quần đảo Hoàng Sa và Trường Sa.",
+            "Vị trí nằm trong vùng nội chí tuyến gió mùa châu Á quy định thiên nhiên mang tính chất nhiệt đới ẩm gió mùa, giàu sinh vật – khoáng sản nhưng cũng chịu nhiều thiên tai (bão, lũ, hạn hán).",
+            "Về kinh tế – xã hội và quốc phòng, vị trí địa lí tạo lợi thế giao lưu hội nhập, phát triển kinh tế biển và đồng thời đòi hỏi gắn phát triển kinh tế với bảo vệ chủ quyền lãnh thổ."
+          ],
+          "keywords": ["Vị trí địa lí", "4 điểm cực", "34 tỉnh/thành (2025)", "Vùng biển 1 triệu km²", "Nội chí tuyến gió mùa"]
+        },
+        {
+          "number": 2,
+          "title": "Thiên nhiên nhiệt đới ẩm gió mùa",
+          "page": 10,
+          "type": "theory",
+          "status": "ready",
+          "source": "Nguồn: SGK Địa lí 12, tr.10",
+          "objectives": [
+            "Trình bày được các biểu hiện của khí hậu nhiệt đới ẩm gió mùa và tác động tới địa hình, sông ngòi, đất, sinh vật.",
+            "Giải thích được ảnh hưởng hai mặt của thiên nhiên nhiệt đới ẩm gió mùa đến sản xuất và đời sống."
+          ],
+          "mainPoints": [
+            "Khí hậu có nền nhiệt cao (nhiệt độ trung bình năm trên 20°C ở hầu hết các vùng, tổng giờ nắng 1.400–3.000 giờ/năm, tr.10), lượng mưa lớn (1.500–2.000 mm/năm, vùng núi cao và sườn đón gió đạt 3.500–4.000 mm/năm) và độ ẩm không khí trên 80%.",
+            "Hoạt động gió mùa gồm gió mùa mùa đông (gió mùa Đông Bắc từ tháng 11 đến tháng 4 gây mùa đông lạnh ở miền Bắc) và gió mùa mùa hạ (gió Tây Nam gây mưa lớn trên cả nước và hiệu ứng phơn khô nóng ở ven biển miền Trung).",
+            "Địa hình chịu quá trình xâm thực mạnh ở miền đồi núi (địa hình các-xtơ, sạt lở) và bồi tụ nhanh ở các đồng bằng hạ lưu sông.",
+            "Mạng lưới sông ngòi dày đặc (2.360 con sông dài trên 10 km, tr.12), nhiều nước, giàu phù sa và có chế độ nước phân mùa rõ rệt theo mùa mưa – mùa khô.",
+            "Đất fe-ra-lit là loại đất chính ở vùng đồi núi; hệ sinh thái rừng nhiệt đới ẩm lá rộng thường xanh chiếm ưu thế; thiên nhiên thuận lợi cho nông nghiệp quanh năm nhưng gây nhiều rủi ro thiên tai và sâu bệnh."
+          ],
+          "keywords": ["Nhiệt đới ẩm gió mùa", "Gió mùa Đông Bắc", "Gió mùa Tây Nam", "Đất fe-ra-lit", "Xâm thực – bồi tụ"]
+        },
+        {
+          "number": 3,
+          "title": "Sự phân hoá đa dạng của thiên nhiên",
+          "page": 17,
+          "type": "theory",
+          "status": "ready",
+          "source": "Nguồn: SGK Địa lí 12, tr.17",
+          "objectives": [
+            "Chứng minh được sự phân hoá đa dạng của thiên nhiên Việt Nam theo chiều Bắc – Nam, Đông – Tây và theo độ cao.",
+            "Trình bày được đặc điểm nổi bật của ba miền địa lí tự nhiên và ảnh hưởng của sự phân hoá đến phát triển kinh tế – xã hội."
+          ],
+          "mainPoints": [
+            "Phân hoá Bắc – Nam với ranh giới dãy Bạch Mã: phần lãnh thổ phía Bắc (từ 16°B trở ra) có khí hậu nhiệt đới ẩm gió mùa có mùa đông lạnh, biên độ nhiệt năm lớn; phần phía Nam có khí hậu cận xích đạo gió mùa nóng quanh năm với hai mùa mưa – khô rõ rệt.",
+            "Phân hoá Đông – Tây thể hiện qua 3 dải địa hình: vùng biển và thềm lục địa nông rộng ở Bắc – Nam, đồng bằng ven biển, và vùng đồi núi phía tây có sự đối lập khí hậu giữa hai sườn dãy Trường Sơn.",
+            "Phân hoá theo độ cao tạo nên 3 đai thiên nhiên: đai nhiệt đới gió mùa (dưới 600–700 m ở miền Bắc, dưới 900–1.000 m ở miền Nam), đai cận nhiệt đới gió mùa trên núi và đai ôn đới gió mùa trên núi (trên 2.600 m, chỉ có ở Hoàng Liên Sơn).",
+            "Cả nước chia thành 3 miền tự nhiên: Miền Bắc và Đông Bắc Bắc Bộ, Miền Tây Bắc và Bắc Trung Bộ, Miền Nam Trung Bộ và Nam Bộ, mỗi miền có thế mạnh tài nguyên và hạn chế riêng.",
+            "Sự phân hoá đa dạng giúp đa dạng hoá cơ cấu cây trồng, vật nuôi và sản phẩm du lịch theo vùng, đồng thời đòi hỏi quy hoạch sản xuất phù hợp với điều kiện tự nhiên từng khu vực."
+          ],
+          "keywords": ["Phân hoá Bắc – Nam", "Phân hoá Đông – Tây", "3 đai cao", "Dãy Bạch Mã", "3 miền tự nhiên"]
+        },
+        {
+          "number": 4,
+          "title": "Thực hành: Viết báo cáo về sự phân hoá tự nhiên Việt Nam",
+          "page": 27,
+          "type": "practice",
+          "status": "ready",
+          "source": "Nguồn: SGK Địa lí 12, tr.27",
+          "objectives": [
+            "Thu thập và xử lí tài liệu về sự phân hoá tự nhiên Việt Nam.",
+            "Viết và trình bày được báo cáo ngắn về sự phân hoá của một thành phần tự nhiên."
+          ],
+          "task": "Chọn một thành phần tự nhiên (địa hình, khí hậu hoặc sinh vật), viết báo cáo theo cấu trúc 2 phần: (1) Giới thiệu chung; (2) Biểu hiện, nguyên nhân và ý nghĩa của sự phân hoá theo chiều Bắc – Nam hoặc theo độ cao địa hình."
+        },
+        {
+          "number": 5,
+          "title": "Vấn đề sử dụng hợp lí tài nguyên thiên nhiên và bảo vệ môi trường",
+          "page": 28,
+          "type": "theory",
+          "status": "ready",
+          "source": "Nguồn: SGK Địa lí 12, tr.28",
+          "objectives": [
+            "Trình bày và giải thích được thực trạng suy giảm tài nguyên đất, sinh vật, nước ở nước ta.",
+            "Chứng minh được hiện trạng ô nhiễm môi trường không khí, nước và đề xuất giải pháp bảo vệ bền vững."
+          ],
+          "mainPoints": [
+            "Tài nguyên đất: năm 2024 tổng diện tích đất tự nhiên hơn 33,1 triệu ha (84,5% đất nông nghiệp, 12,0% đất phi nông nghiệp, 3,5% đất chưa sử dụng, tr.28); đất bị thoái hoá do xói mòn, mặn hoá, phèn hoá và lạm dụng hoá chất.",
+            "Tài nguyên sinh vật: tổng diện tích rừng tăng từ 14,3 triệu ha (1943) lên 14,9 triệu ha (2024, tr.29), nhưng rừng tự nhiên giảm từ 14,3 xuống 10,1 triệu ha (rừng trồng đạt 4,8 triệu ha), đa dạng sinh học vẫn suy giảm.",
+            "Tài nguyên nước đối mặt với suy giảm và ô nhiễm nước mặt, hạ thấp mực nước ngầm và thiếu nước ngọt mùa khô (rõ nhất ở Đồng bằng sông Cửu Long).",
+            "Ô nhiễm môi trường nổi bật nhất là ô nhiễm không khí (bụi mịn ở đô thị, khí thải giao thông – công nghiệp, đốt rơm rạ) và ô nhiễm nguồn nước do nước thải sinh hoạt, khu công nghiệp, làng nghề chưa qua xử lí triệt để.",
+            "Giải pháp trọng tâm là thực thi nghiêm Luật Đất đai, Luật Đa dạng sinh học, Luật Bảo vệ môi trường; trồng bảo vệ rừng, quản lí nước theo lưu vực sông, phát triển kinh tế tuần hoàn – kinh tế xanh và nâng cao ý thức cộng đồng."
+          ],
+          "keywords": ["Thoái hoá đất", "Diện tích rừng 2024", "Tài nguyên nước", "Ô nhiễm không khí", "Kinh tế tuần hoàn"]
+        },
+        {
+          "number": 6,
+          "title": "Thực hành: Tuyên truyền sử dụng hợp lí tài nguyên thiên nhiên hoặc bảo vệ môi trường ở địa phương",
+          "page": 33,
+          "type": "practice",
+          "status": "ready",
+          "source": "Nguồn: SGK Địa lí 12, tr.33",
+          "objectives": [
+            "Vận dụng kiến thức bài học để nhận diện vấn đề tài nguyên hoặc môi trường tại địa phương.",
+            "Viết được đoạn văn ngắn tuyên truyền cộng đồng tham gia sử dụng hợp lí tài nguyên hoặc bảo vệ môi trường."
+          ],
+          "task": "Chọn 1 trong 2 chủ đề (sử dụng hợp lí một loại tài nguyên tiêu biểu hoặc bảo vệ môi trường ở địa phương), nêu rõ hiện trạng, nguyên nhân và đề xuất giải pháp thiết thực phù hợp với cộng đồng."
+        }
       ]
     },
     {
