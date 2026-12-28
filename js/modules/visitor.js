@@ -598,6 +598,7 @@
           onEachFeature: function (feature, layer) {
             if (feature.properties.kind === 'archipelago') {
               layer.bindTooltip(feature.properties.name, {
+                permanent: true,
                 direction: 'top',
                 className: 'map-pin-label'
               });
