@@ -77,4 +77,19 @@
   h1 {
     font-size: 1.4rem;
   }
+
+  body.admin-ui .tab-bar {
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  body.admin-ui .tab-btn {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .donut-layout {
+    justify-content: center;
+  }
 }

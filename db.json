@@ -2,6 +2,85 @@
   "users": [
     {
       "id": 1,
+      "name": "Vũ Thành Đạt",
+      "mssv": "AD001",
+      "email": "admin@geoatlas.edu.vn",
+      "password": "123456",
+      "role": "admin",
+      "className": "Ban quản trị",
+      "status": "Active",
+      "createdAt": "2026-09-01"
+    },
+    {
+      "id": 2,
+      "name": "Trần Minh Quyền",
+      "email": "quyen.gv@geoatlas.edu.vn",
+      "role": "teacher",
+      "className": "Tổ Địa lý",
+      "status": "Active",
+      "createdAt": "2026-09-03"
+    },
+    {
+      "id": 3,
+      "name": "Lê Hoàng Lan",
+      "email": "lan.gv@geoatlas.edu.vn",
+      "role": "teacher",
+      "className": "Tổ Địa lý",
+      "status": "Pending",
+      "createdAt": "2026-12-18"
+    },
+    {
+      "id": 4,
+      "name": "Vũ Đức Lợi",
+      "email": "loi.12a3@geoatlas.edu.vn",
+      "role": "student",
+      "className": "12A3",
+      "status": "Active",
+      "avgScore": 8.8,
+      "createdAt": "2026-09-05"
+    },
+    {
+      "id": 5,
+      "name": "Ngô Thị Minh Anh",
+      "email": "anh.12a3@geoatlas.edu.vn",
+      "role": "student",
+      "className": "12A3",
+      "status": "Active",
+      "avgScore": 9.1,
+      "createdAt": "2026-09-06"
+    },
+    {
+      "id": 6,
+      "name": "Đỗ Quốc Bảo",
+      "email": "bao.12a1@geoatlas.edu.vn",
+      "role": "student",
+      "className": "12A1",
+      "status": "Active",
+      "avgScore": 7.9,
+      "createdAt": "2026-09-10"
+    },
+    {
+      "id": 7,
+      "name": "Vũ Ngọc Hân",
+      "email": "han.11b2@geoatlas.edu.vn",
+      "role": "student",
+      "className": "11B2",
+      "status": "Pending",
+      "avgScore": null,
+      "createdAt": "2026-12-20"
+    },
+    {
+      "id": 8,
+      "name": "Bùi Đức Thắng",
+      "email": "thang.12a1@geoatlas.edu.vn",
+      "role": "student",
+      "className": "12A1",
+      "status": "Locked",
+      "avgScore": 6.5,
+      "createdAt": "2026-09-12"
+    },
+    {
+      "id": 9,
       "name": "Học sinh 12A3",
       "mssv": "HS001",
       "email": "hocsinh@geoatlas.edu.vn",
@@ -12,7 +91,7 @@
       "createdAt": "2026-12-20T08:00:00.000Z"
     },
     {
-      "id": 2,
+      "id": 10,
       "name": "Giáo viên Địa lí",
       "mssv": "GV001",
       "email": "giaovien@geoatlas.edu.vn",
@@ -21,109 +100,154 @@
       "className": "12A3",
       "status": "Active",
       "createdAt": "2026-12-20T08:00:00.000Z"
-    },
-    {
-      "id": 3,
-      "name": "Quản trị viên",
-      "mssv": "AD001",
-      "email": "admin@geoatlas.edu.vn",
-      "password": "123456",
-      "role": "admin",
-      "className": "Quản trị",
-      "status": "Active",
-      "createdAt": "2026-12-20T08:00:00.000Z"
     }
   ],
   "regions": [
     {
       "id": 1,
-      "name": "Tây Nguyên",
-      "code": "tay-nguyen",
-      "desc": "Cao nguyên xếp tầng đất đỏ bazan, khí hậu cận xích đạo mát mẻ, chuyên canh cà phê, hồ tiêu."
+      "name": "Trung du và miền núi phía Bắc",
+      "code": "tdmnpb",
+      "desc": "Địa hình đồi núi cao, giàu khoáng sản và tiềm năng thủy điện lớn nhất cả nước.",
+      "status": "Active",
+      "createdAt": "2026-09-01"
     },
     {
       "id": 2,
       "name": "Đồng bằng sông Hồng",
       "code": "dbsh",
-      "desc": "Đồng bằng châu thổ màu mỡ, thâm canh lúa nước, mật độ dân số cao nhất cả nước."
+      "desc": "Đồng bằng châu thổ màu mỡ, thâm canh lúa nước, mật độ dân số cao nhất cả nước.",
+      "status": "Active",
+      "createdAt": "2026-09-01"
     },
     {
       "id": 3,
+      "name": "Bắc Trung Bộ",
+      "code": "btb",
+      "desc": "Dải đất hẹp ngang, chịu ảnh hưởng gió phơn Tây Nam, phát triển kinh tế biển và rừng.",
+      "status": "Active",
+      "createdAt": "2026-09-02"
+    },
+    {
+      "id": 4,
+      "name": "Duyên hải Nam Trung Bộ",
+      "code": "dhntb",
+      "desc": "Nhiều vịnh nước sâu, thuận lợi cảng biển, thủy sản và du lịch biển đảo.",
+      "status": "Active",
+      "createdAt": "2026-09-02"
+    },
+    {
+      "id": 5,
+      "name": "Tây Nguyên",
+      "code": "tay-nguyen",
+      "desc": "Cao nguyên xếp tầng đất đỏ bazan, khí hậu cận xích đạo mát mẻ, chuyên canh cà phê, hồ tiêu.",
+      "status": "Active",
+      "createdAt": "2026-09-03"
+    },
+    {
+      "id": 6,
+      "name": "Đông Nam Bộ",
+      "code": "dnb",
+      "desc": "Vùng kinh tế phát triển năng động nhất cả nước, dẫn đầu công nghiệp và dịch vụ.",
+      "status": "Active",
+      "createdAt": "2026-09-03"
+    },
+    {
+      "id": 7,
       "name": "Đồng bằng sông Cửu Long",
       "code": "dbscl",
-      "desc": "Vùng trọng điểm lương thực, cây ăn quả và thủy sản với mạng lưới sông ngòi chằng chịt."
+      "desc": "Vùng trọng điểm lương thực, cây ăn quả và thủy sản với mạng lưới sông ngòi chằng chịt.",
+      "status": "Active",
+      "createdAt": "2026-09-04"
     }
   ],
   "places": [
     {
       "id": 1,
-      "regionId": 1,
+      "regionId": 5,
       "regionCode": "tay-nguyen",
       "name": "Đà Lạt",
-      "lat": "11.94°N",
-      "lng": "108.44°E",
+      "lat": 11.94,
+      "lng": 108.44,
       "climate": "Ôn hòa quanh năm (~18°C)",
       "terrain": "Cao nguyên Lâm Viên (~1500m)",
       "economy": "Hoa, rau ôn đới, du lịch sinh thái",
       "photo": "../assets/images/regions/nui-lua-co-dai-o-tay-nguyen.jpg",
       "photoAlt": "Địa hình cao nguyên Tây Nguyên",
-      "lessonTitle": "Bài 1: Tự nhiên & Thế mạnh cây công nghiệp Tây Nguyên"
+      "lessonTitle": "Bài 1: Tự nhiên & Thế mạnh cây công nghiệp Tây Nguyên",
+      "createdAt": "2026-09-05"
     },
     {
       "id": 2,
-      "regionId": 1,
+      "regionId": 5,
       "regionCode": "tay-nguyen",
       "name": "Buôn Ma Thuột",
-      "lat": "12.66°N",
-      "lng": "108.03°E",
+      "lat": 12.66,
+      "lng": 108.03,
       "climate": "Hai mùa mưa khô rõ rệt",
       "terrain": "Cao nguyên Đắk Lắk đất bazan",
       "economy": "Thủ phủ cà phê Việt Nam",
       "photo": "../assets/images/regions/cay-ca-phe-trong-tren-dat-do-bazan.jpg",
       "photoAlt": "Cây cà phê trồng trên đất đỏ bazan ở Tây Nguyên",
-      "lessonTitle": "Bài 1: Tự nhiên & Thế mạnh cây công nghiệp Tây Nguyên"
+      "lessonTitle": "Bài 1: Tự nhiên & Thế mạnh cây công nghiệp Tây Nguyên",
+      "createdAt": "2026-09-05"
     },
     {
       "id": 3,
       "regionId": 2,
       "regionCode": "dbsh",
       "name": "Hà Nội",
-      "lat": "21.02°N",
-      "lng": "105.85°E",
+      "lat": 21.02,
+      "lng": 105.85,
       "climate": "Nhiệt đới ẩm gió mùa có mùa đông lạnh",
       "terrain": "Đồng bằng phù sa sông Hồng",
       "economy": "Trung tâm kinh tế, dịch vụ, công nghiệp",
       "photo": "../assets/images/regions/dong-bang-bac-bo-1536x102420250313101227.jpg",
       "photoAlt": "Quang cảnh đồng bằng sông Hồng",
-      "lessonTitle": "Bài 2: Chuyển dịch cơ cấu kinh tế Đồng bằng sông Hồng"
+      "lessonTitle": "Bài 2: Chuyển dịch cơ cấu kinh tế Đồng bằng sông Hồng",
+      "createdAt": "2026-09-06"
     },
     {
       "id": 4,
       "regionId": 2,
       "regionCode": "dbsh",
       "name": "Hải Phòng",
-      "lat": "20.84°N",
-      "lng": "106.68°E",
+      "lat": 20.84,
+      "lng": 106.68,
       "climate": "Ven biển nhiệt đới ẩm",
       "terrain": "Đồng bằng duyên hải",
       "economy": "Cảng biển quốc tế, công nghiệp chế biến",
       "photo": "../assets/images/regions/xahadongthanhphohaiphong.jpg",
       "photoAlt": "Cảnh quan vùng đồng bằng duyên hải Hải Phòng",
-      "lessonTitle": "Bài 2: Chuyển dịch cơ cấu kinh tế Đồng bằng sông Hồng"
+      "lessonTitle": "Bài 2: Chuyển dịch cơ cấu kinh tế Đồng bằng sông Hồng",
+      "createdAt": "2026-09-06"
     },
     {
       "id": 5,
-      "regionId": 3,
+      "regionId": 7,
       "regionCode": "dbscl",
       "name": "Cần Thơ",
-      "lat": "10.04°N",
-      "lng": "105.74°E",
+      "lat": 10.04,
+      "lng": 105.74,
       "climate": "Cận xích đạo nóng ẩm",
       "terrain": "Đồng bằng sông Hậu phù sa",
       "economy": "Lúa gạo, thủy sản, trung tâm ĐBSCL",
       "photo": "../assets/images/regions/canh-dong-lua-tom-1780029866771703231720.webp",
       "photoAlt": "Mô hình cánh đồng lúa tôm ở đồng bằng sông Cửu Long",
-      "lessonTitle": "Bài 3: Sử dụng hợp lý tự nhiên Đồng bằng sông Cửu Long"
+      "lessonTitle": "Bài 3: Sử dụng hợp lý tự nhiên Đồng bằng sông Cửu Long",
+      "createdAt": "2026-09-07"
+    },
+    {
+      "id": 6,
+      "regionId": 6,
+      "regionCode": "dnb",
+      "name": "TP. Hồ Chí Minh",
+      "lat": 10.77,
+      "lng": 106.7,
+      "climate": "Cận xích đạo hai mùa mưa nắng",
+      "terrain": "Đồng bằng phù sa cổ",
+      "economy": "Đầu tàu công nghiệp, tài chính, dịch vụ",
+      "lessonTitle": "Bài 4: Phát triển kinh tế Đông Nam Bộ",
+      "createdAt": "2026-09-08"
     }
   ],
   "mapLayers": [
@@ -132,28 +256,45 @@
       "code": "climate",
       "name": "Khí hậu",
       "color": "#f59e0b",
-      "summary": "Phân hóa theo độ cao (Tây Nguyên) và mùa đông lạnh (ĐBSH)."
+      "summary": "Phân hóa theo độ cao (Tây Nguyên) và mùa đông lạnh (ĐBSH).",
+      "enabled": true,
+      "createdAt": "2026-09-01"
     },
     {
       "id": 2,
       "code": "terrain",
       "name": "Địa hình",
       "color": "#65a30d",
-      "summary": "Cao nguyên bazan xếp tầng vs đồng bằng châu thổ phù sa."
+      "summary": "Cao nguyên bazan xếp tầng vs đồng bằng châu thổ phù sa.",
+      "enabled": true,
+      "createdAt": "2026-09-01"
     },
     {
       "id": 3,
       "code": "population",
       "name": "Dân cư",
       "color": "#e11d48",
-      "summary": "Mật độ dân số cao ở ĐBSH, thưa hơn ở vùng núi và Tây Nguyên."
+      "summary": "Mật độ dân số cao ở ĐBSH, thưa hơn ở vùng núi và Tây Nguyên.",
+      "enabled": true,
+      "createdAt": "2026-09-01"
     },
     {
       "id": 4,
       "code": "economy",
       "name": "Kinh tế",
       "color": "#2563eb",
-      "summary": "Cây công nghiệp lâu năm, lúa gạo và công nghiệp cảng biển."
+      "summary": "Cây công nghiệp lâu năm, lúa gạo và công nghiệp cảng biển.",
+      "enabled": true,
+      "createdAt": "2026-09-01"
+    },
+    {
+      "id": 5,
+      "code": "transport",
+      "name": "Giao thông",
+      "color": "#0d9488",
+      "summary": "Trục Bắc - Nam, cảng biển nước sâu và cảng hàng không quốc tế.",
+      "enabled": false,
+      "createdAt": "2026-09-10"
     }
   ],
   "layerData": [],
@@ -162,57 +303,136 @@
       "id": 1,
       "regionCode": "tay-nguyen",
       "title": "Bài 1: Tự nhiên & Thế mạnh cây công nghiệp Tây Nguyên",
-      "summary": "Cao nguyên xếp tầng đất đỏ bazan, khí hậu cận xích đạo mát mẻ, chuyên canh cà phê, hồ tiêu.",
-      "places": ["Đà Lạt", "Buôn Ma Thuột"],
-      "completed": true
+      "summary": "Địa hình cao nguyên xếp tầng và đất đỏ bazan.",
+      "places": [
+        "Đà Lạt",
+        "Buôn Ma Thuột"
+      ],
+      "completed": true,
+      "createdAt": "2026-09-10"
     },
     {
       "id": 2,
       "regionCode": "dbsh",
       "title": "Bài 2: Chuyển dịch cơ cấu kinh tế Đồng bằng sông Hồng",
-      "summary": "Đồng bằng châu thổ màu mỡ, thâm canh lúa nước, mật độ dân số cao nhất cả nước, trung tâm kinh tế và cảng biển.",
-      "places": ["Hà Nội", "Hải Phòng"],
-      "completed": true
+      "summary": "Thâm canh nông nghiệp, công nghiệp và dịch vụ.",
+      "places": [
+        "Hà Nội",
+        "Hải Phòng"
+      ],
+      "completed": true,
+      "createdAt": "2026-09-12"
     },
     {
       "id": 3,
       "regionCode": "dbscl",
       "title": "Bài 3: Sử dụng hợp lý tự nhiên Đồng bằng sông Cửu Long",
-      "summary": "Vùng trọng điểm lương thực, cây ăn quả và thủy sản với mạng lưới sông ngòi chằng chịt.",
-      "places": ["Cần Thơ"],
-      "completed": false
+      "summary": "Thích ứng biến đổi khí hậu và xâm nhập mặn.",
+      "places": [
+        "Cần Thơ"
+      ],
+      "completed": false,
+      "createdAt": "2026-09-15"
+    },
+    {
+      "id": 4,
+      "regionCode": "dhntb",
+      "title": "Bài 4: Thế mạnh kinh tế biển Duyên hải Nam Trung Bộ",
+      "summary": "Cảng nước sâu, nghề cá và du lịch biển.",
+      "places": [],
+      "completed": false,
+      "createdAt": "2026-09-18"
+    },
+    {
+      "id": 5,
+      "regionCode": "dnb",
+      "title": "Bài 5: Khai thác lãnh thổ theo chiều sâu ở Đông Nam Bộ",
+      "summary": "Công nghiệp công nghệ cao và dịch vụ tài chính.",
+      "places": [
+        "TP. Hồ Chí Minh"
+      ],
+      "completed": false,
+      "createdAt": "2026-09-20"
     }
   ],
   "quizQuestions": [
     {
       "id": 1,
-      "regionId": 1,
+      "regionId": 5,
       "regionCode": "tay-nguyen",
-      "question": "Loại đất nào chiếm diện tích lớn nhất ở Tây Nguyên, rất thuận lợi trồng cà phê và hồ tiêu?",
+      "question": "Loại đất nào chiếm diện tích lớn nhất ở Tây Nguyên?",
       "diagramLabel": "Lược đồ Tây Nguyên — Vùng cao nguyên miền Trung",
-      "options": ["Đất phù sa ngọt", "Đất đỏ bazan", "Đất mặn ven biển", "Đất cát pha"],
+      "options": [
+        "Đất phù sa ngọt",
+        "Đất đỏ bazan",
+        "Đất mặn ven biển",
+        "Đất cát pha"
+      ],
       "correctIndex": 1,
-      "explanation": "Tây Nguyên có các cao nguyên xếp tầng phủ đất đỏ bazan màu mỡ, tầng phong hóa sâu, giàu dinh dưỡng."
+      "explanation": "Tây Nguyên có các cao nguyên xếp tầng phủ đất đỏ bazan màu mỡ.",
+      "createdAt": "2026-09-12"
     },
     {
       "id": 2,
       "regionId": 2,
       "regionCode": "dbsh",
-      "question": "Điểm khác biệt nổi bật nhất về khí hậu của Đồng bằng sông Hồng so với ĐBSCL là gì?",
+      "question": "Điểm khác biệt nổi bật về khí hậu của ĐBSH so với ĐBSCL là gì?",
       "diagramLabel": "Lược đồ Đồng bằng sông Hồng — Châu thổ Bắc Bộ",
-      "options": ["Có mùa đông lạnh", "Nóng ẩm quanh năm", "Không có mùa mưa", "Khí hậu hoang mạc"],
+      "options": [
+        "Có mùa đông lạnh",
+        "Nóng quanh năm",
+        "Không có mùa mưa",
+        "Khí hậu hoang mạc"
+      ],
       "correctIndex": 0,
-      "explanation": "Đồng bằng sông Hồng chịu ảnh hưởng trực tiếp của gió mùa Đông Bắc nên có một mùa đông lạnh rõ rệt."
+      "explanation": "ĐBSH chịu ảnh hưởng trực tiếp của gió mùa Đông Bắc.",
+      "createdAt": "2026-09-13"
     },
     {
       "id": 3,
-      "regionId": 3,
+      "regionId": 7,
       "regionCode": "dbscl",
-      "question": "Thế mạnh nông nghiệp hàng đầu của Đồng bằng sông Cửu Long là gì?",
+      "question": "Thế mạnh nông nghiệp hàng đầu của ĐBSCL là gì?",
       "diagramLabel": "Lược đồ Đồng bằng sông Cửu Long — Tây Nam Bộ",
-      "options": ["Cây công nghiệp ôn đới", "Trồng lúa gạo và nuôi trồng thủy sản", "Khai thác than đá", "Chăn nuôi gia súc lớn"],
+      "options": [
+        "Cây ôn đới",
+        "Lúa gạo và thủy sản",
+        "Khai thác than",
+        "Chăn nuôi tuần lộc"
+      ],
       "correctIndex": 1,
-      "explanation": "ĐBSCL là vùng trọng điểm sản xuất lương thực lớn nhất cả nước và dẫn đầu về thủy sản."
+      "explanation": "ĐBSCL là vùng trọng điểm lương thực và thủy sản lớn nhất cả nước.",
+      "createdAt": "2026-09-14"
+    },
+    {
+      "id": 4,
+      "regionId": 6,
+      "regionCode": "dnb",
+      "question": "Vùng nào dẫn đầu cả nước về giá trị sản xuất công nghiệp?",
+      "options": [
+        "Tây Nguyên",
+        "Bắc Trung Bộ",
+        "Đông Nam Bộ",
+        "Trung du miền núi Bắc Bộ"
+      ],
+      "correctIndex": 2,
+      "explanation": "Đông Nam Bộ là vùng kinh tế phát triển năng động nhất cả nước.",
+      "createdAt": "2026-09-15"
+    },
+    {
+      "id": 5,
+      "regionId": 1,
+      "regionCode": "tdmnpb",
+      "question": "Thế mạnh năng lượng nổi bật nhất của Trung du và miền núi phía Bắc là?",
+      "options": [
+        "Thủy điện",
+        "Điện gió ngoài khơi",
+        "Địa nhiệt",
+        "Thủy triều"
+      ],
+      "correctIndex": 0,
+      "explanation": "Địa hình dốc và hệ thống sông Hồng, sông Đà tạo trữ năng thủy điện lớn.",
+      "createdAt": "2026-09-16"
     }
   ],
   "quizResults": [],
@@ -223,21 +443,80 @@
       "dueDate": "2026-12-28",
       "status": "Pending",
       "score": null,
-      "feedback": ""
+      "feedback": "",
+      "createdAt": "2026-12-01"
     },
     {
       "id": 2,
       "title": "So sánh đặc điểm tự nhiên ĐBSH và ĐBSCL",
       "dueDate": "2026-12-20",
       "status": "Completed",
-      "score": 9.0,
-      "feedback": "Trình bày rõ ràng, liên hệ tốt giữa địa hình và khí hậu."
+      "score": 9,
+      "feedback": "Trình bày rõ ràng, liên hệ tốt giữa địa hình và khí hậu.",
+      "createdAt": "2026-12-02"
+    },
+    {
+      "id": 3,
+      "title": "Đánh giá tiềm năng kinh tế biển Duyên hải Nam Trung Bộ",
+      "dueDate": "2027-01-05",
+      "status": "Pending",
+      "score": null,
+      "feedback": "",
+      "createdAt": "2026-12-10"
+    },
+    {
+      "id": 4,
+      "title": "Phân tích chuyển dịch cơ cấu công nghiệp Đông Nam Bộ",
+      "dueDate": "2027-01-10",
+      "status": "Pending",
+      "score": null,
+      "feedback": "",
+      "createdAt": "2026-12-12"
+    },
+    {
+      "id": 5,
+      "title": "Giải pháp thích ứng xâm nhập mặn ở ĐBSCL",
+      "dueDate": "2026-12-15",
+      "status": "Completed",
+      "score": 8.5,
+      "feedback": "Nêu đủ giải pháp thủy lợi và chuyển đổi giống cây trồng.",
+      "createdAt": "2026-11-28"
     }
   ],
   "submissions": [],
   "notifications": [
     {
       "id": 1,
+      "title": "Có 2 tài khoản mới đang chờ Quản trị viên phê duyệt",
+      "date": "2026-12-28",
+      "read": false
+    },
+    {
+      "id": 2,
+      "title": "Giáo viên gửi 2 học liệu mới vào hàng đợi kiểm duyệt",
+      "date": "2026-12-27",
+      "read": false
+    },
+    {
+      "id": 3,
+      "title": "Đã đồng bộ danh mục 7 vùng địa lí Việt Nam",
+      "date": "2026-12-22",
+      "read": true
+    },
+    {
+      "id": 4,
+      "title": "Cập nhật bộ câu hỏi ôn tập học kỳ I",
+      "date": "2026-12-18",
+      "read": true
+    },
+    {
+      "id": 5,
+      "title": "Hệ thống bảo trì định kỳ hoàn tất",
+      "date": "2026-12-10",
+      "read": true
+    },
+    {
+      "id": 6,
       "title": "Thông báo từ giáo viên: Hạn nộp bài phân tích Tây Nguyên là 28/12/2026",
       "date": "2026-12-28",
       "read": false

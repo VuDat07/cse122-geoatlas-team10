@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tổng quan Giáo viên — GeoAtlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&amp;family=Lora:ital,wght@0,600;0,700;1,600;1,700&amp;display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/teacher.css">
+</head>
+<body class="ui-v2 page-student page-teacher page-teacher-dashboard">
+  <header class="stu-topbar" id="stu-topbar">
+    <div class="stu-topbar__inner">
+      <div class="stu-topbar__left">
+        <a class="brand" href="teacher-dashboard.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/>
+              <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/>
+              <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>
+            </svg>
+          </span>
+          <span>GeoAtlas</span>
+        </a>
+
+        <nav aria-label="Điều hướng giáo viên">
+          <ul class="stu-nav">
+            <li><a class="stu-nav__link active" aria-current="page" href="teacher-dashboard.html">Tổng quan</a></li>
+            <li><a class="stu-nav__link" href="teacher-region-manage.html">Vùng &amp; Địa danh</a></li>
+            <li><a class="stu-nav__link" href="teacher-map-build.html">Lớp bản đồ</a></li>
+            <li><a class="stu-nav__link" href="teacher-lesson-build.html">Bài giảng</a></li>
+            <li><a class="stu-nav__link" href="teacher-assignment.html">Bài tập &amp; Chấm</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="stu-topbar__right">
+        <span class="stu-role-pill">Giáo viên</span>
+        <div class="stu-dropdown">
+          <button type="button" class="stu-avatar-btn" data-dropdown-toggle="tea-account-menu" aria-expanded="false" aria-haspopup="true" aria-label="Tài khoản giáo viên">
+            <span class="stu-avatar-circle" data-tea-initial aria-hidden="true">G</span>
+            <span class="stu-avatar-name" data-tea-name>Giáo viên Địa lí</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="tea-account-menu" class="stu-dropdown__menu stu-dropdown__menu--right" role="menu">
+            <div class="stu-account-head">
+              <p class="stu-account-head__name" data-tea-name>Giáo viên Địa lí</p>
+              <p class="stu-account-head__meta" data-tea-email>giaovien@geoatlas.edu.vn</p>
+              <p class="stu-account-head__meta" data-tea-class>Phụ trách lớp 12A3 · Mã GV GV001</p>
+            </div>
+            <button type="button" class="stu-dropdown__item" role="menuitem" data-tea-modal="profile">Hồ sơ giáo viên</button>
+            <button type="button" class="stu-dropdown__item" role="menuitem" data-tea-modal="notifications">
+              <span class="stu-dropdown__item-left">Thông báo</span>
+              <span class="stu-badge-dot hidden" data-tea-unread></span>
+            </button>
+            <button type="button" class="stu-dropdown__item" role="menuitem" data-tea-modal="guide">Hướng dẫn sử dụng</button>
+            <div class="stu-dropdown__divider"></div>
+            <button type="button" class="stu-dropdown__item" role="menuitem" data-tea-logout style="color:var(--color-danger);">Đăng xuất</button>
+          </div>
+        </div>
+
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="stu-mobile-drawer" aria-label="Mở menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="stu-drawer-backdrop" class="stu-drawer-backdrop" aria-hidden="true"></div>
+  <aside id="stu-mobile-drawer" class="stu-mobile-drawer" aria-label="Menu Giáo viên di động">
+    <div class="stu-mobile-drawer__head">
+      <strong style="font-family:var(--ui-display); font-style:italic;">Không gian Giáo viên</strong>
+      <button type="button" id="stu-drawer-close" class="stu-mobile-drawer__close" aria-label="Đóng menu">×</button>
+    </div>
+    <a class="stu-dropdown__item active" href="teacher-dashboard.html">Tổng quan lớp học</a>
+    <a class="stu-dropdown__item" href="teacher-region-manage.html">Vùng &amp; Địa danh</a>
+    <a class="stu-dropdown__item" href="teacher-map-build.html">Lớp bản đồ chuyên đề</a>
+    <a class="stu-dropdown__item" href="teacher-lesson-build.html">Soạn bài giảng</a>
+    <a class="stu-dropdown__item" href="teacher-assignment.html">Giao bài tập &amp; Chấm điểm</a>
+    <div class="stu-dropdown__divider"></div>
+    <button type="button" class="stu-dropdown__item" data-tea-modal="notifications">Thông báo</button>
+    <button type="button" class="stu-dropdown__item" data-tea-modal="profile">Hồ sơ giáo viên</button>
+    <button type="button" class="stu-dropdown__item" data-tea-modal="guide">Hướng dẫn sử dụng</button>
+    <button type="button" class="stu-dropdown__item" data-tea-logout style="color:var(--color-danger);">Đăng xuất</button>
+  </aside>
+
+  <main class="stu-main">
+    <div class="stu-page-head">
+      <div>
+        <p class="ui-eyebrow" id="tea-dash-eyebrow">Không gian Giáo viên · Lớp 12A3 · Tổng quan</p>
+        <h1>Tổng quan lớp học &amp; Học liệu Địa lí</h1>
+        <p class="stu-page-head__sub">Theo dõi danh sách học sinh, kết quả làm Quiz, tiến độ bài giảng gắn bản đồ và chấm bài tập theo thời gian thực qua GeoStore.</p>
+      </div>
+      <div class="tea-actions-row">
+        <span id="tea-api-status" class="tea-api-pill">Đang kiểm tra kết nối...</span>
+        <a href="teacher-assignment.html" class="btn btn-primary">Giao &amp; Chấm bài</a>
+        <a href="teacher-region-manage.html" class="btn btn-outline">Quản lý vùng</a>
+      </div>
+    </div>
+
+    <section class="stu-stat-strip" aria-label="Chỉ số giảng dạy">
+      <div class="stu-stat-cell">
+        <div class="stu-stat-cell__label">Học sinh lớp quản lý</div>
+        <div id="kpi-students" class="stu-stat-cell__val">--</div>
+      </div>
+      <div class="stu-stat-cell">
+        <div class="stu-stat-cell__label">Vùng &amp; Địa danh</div>
+        <div id="kpi-regions-places" class="stu-stat-cell__val">--</div>
+      </div>
+      <div class="stu-stat-cell">
+        <div class="stu-stat-cell__label">Bài giảng &amp; Lớp bản đồ</div>
+        <div id="kpi-lessons-layers" class="stu-stat-cell__val">--</div>
+      </div>
+      <div class="stu-stat-cell">
+        <div class="stu-stat-cell__label">Bài tập chờ chấm</div>
+        <div id="kpi-pending-grade" class="stu-stat-cell__val">--</div>
+      </div>
+    </section>
+
+    <section class="stu-dash-grid">
+      <div>
+        <article class="stu-panel" aria-labelledby="tea-chart-title">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap;">
+            <div>
+              <p class="ui-eyebrow" style="margin-bottom:4px;">Phân tích kết quả học tập</p>
+              <h2 id="tea-chart-title" class="stu-panel__title">Phân bố điểm Quiz &amp; Bài tập lớp</h2>
+            </div>
+            <span id="tea-chart-summary" class="tea-mono"></span>
+          </div>
+          <div id="tea-chart-empty" class="state-box hidden" style="padding:24px 16px;">
+            <p style="margin:0 0 8px; color:var(--color-muted);">Chưa có dữ liệu điểm Quiz hoặc bài tập đã chấm để vẽ biểu đồ.</p>
+            <a href="teacher-assignment.html" class="btn btn-outline btn-sm">Đi tới mục Chấm bài</a>
+          </div>
+          <div id="tea-chart-wrap" class="stu-chart-wrap">
+            <canvas id="tea-scores-chart" aria-label="Biểu đồ điểm số lớp học"></canvas>
+          </div>
+          <p class="vn-map-source" style="margin-top:10px;">
+            Nguồn: Dữ liệu Quiz &amp; Bài tập lớp học từ GeoStore (Mock API / LocalStorage). Thang điểm 10.
+          </p>
+        </article>
+
+        <article class="stu-panel" aria-labelledby="tea-students-title">
+          <div class="tea-filter-bar-inline">
+            <div>
+              <p class="ui-eyebrow" style="margin-bottom:4px;">Danh sách lớp</p>
+              <h2 id="tea-students-title" class="stu-panel__title" style="margin:0;">Học sinh đang theo học</h2>
+            </div>
+            <input id="tea-student-search" type="search" class="form-control" placeholder="Tìm theo tên, MSSV, email..." aria-label="Tìm học sinh">
+          </div>
+          <div id="tea-students-box">
+            <div class="skeleton"></div>
+            <div class="skeleton"></div>
+          </div>
+        </article>
+      </div>
+
+      <div>
+        <article class="stu-panel" aria-labelledby="tea-quick-title">
+          <p class="ui-eyebrow" style="margin-bottom:4px;">Công cụ biên soạn</p>
+          <h2 id="tea-quick-title" class="stu-panel__title">Quản lý học liệu Địa lí</h2>
+          <div class="stu-quick-links">
+            <a class="stu-quick-link" href="teacher-region-manage.html">
+              <strong>Vùng &amp; Địa danh</strong>
+              <span>CRUD vùng, tọa độ trên Leaflet</span>
+            </a>
+            <a class="stu-quick-link" href="teacher-map-build.html">
+              <strong>Lớp bản đồ chuyên đề</strong>
+              <span>Khí hậu, Địa hình, Dân cư, Kinh tế</span>
+            </a>
+            <a class="stu-quick-link" href="teacher-lesson-build.html">
+              <strong>Soạn bài giảng</strong>
+              <span>Gắn vùng, địa danh &amp; lớp phủ</span>
+            </a>
+            <a class="stu-quick-link" href="teacher-assignment.html">
+              <strong>Giao &amp; Chấm bài tập</strong>
+              <span>Đặt hạn nộp, chấm điểm &amp; phản hồi</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="stu-panel" aria-labelledby="tea-assign-title">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap;">
+            <div>
+              <p class="ui-eyebrow" style="margin-bottom:4px;">Theo dõi bài nộp</p>
+              <h2 id="tea-assign-title" class="stu-panel__title">Bài tập &amp; Trạng thái chấm</h2>
+            </div>
+            <a class="ui-link" href="teacher-assignment.html">Quản lý bài tập →</a>
+          </div>
+          <div id="tea-assignments-list"></div>
+        </article>
+
+        <article class="stu-panel" aria-labelledby="tea-lessons-title">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap;">
+            <div>
+              <p class="ui-eyebrow" style="margin-bottom:4px;">Học liệu mới cập nhật</p>
+              <h2 id="tea-lessons-title" class="stu-panel__title">Bài giảng gắn bản đồ</h2>
+            </div>
+            <a class="ui-link" href="teacher-lesson-build.html">Soạn bài giảng →</a>
+          </div>
+          <div id="tea-lessons-list"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="ui-shell site-footer__inner">
+      <p class="site-footer__course">GeoAtlas · Học phần Phát triển ứng dụng Web cơ bản (CSE122)</p>
+      <p class="site-footer__course">Không gian Giáo viên · Đồng bộ dữ liệu qua GeoAuth &amp; GeoStore</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="../js/main.js?v=2"></script>
+  <script src="../js/modules/geo-store.js?v=3"></script>
+  <script src="../js/modules/teacher-nav.js?v=1"></script>
+  <script src="../js/modules/teacher-dashboard.js?v=1"></script>
+</body>
+</html>

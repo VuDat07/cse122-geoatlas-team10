@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giao bài tập &amp; Chấm điểm — GeoAtlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&amp;family=Lora:ital,wght@0,600;0,700;1,600;1,700&amp;display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/teacher.css">
+</head>
+<body class="ui-v2 page-student page-teacher page-teacher-assignment">
+  <header class="stu-topbar" id="stu-topbar">
+    <div class="stu-topbar__inner">
+      <div class="stu-topbar__left">
+        <a class="brand" href="teacher-dashboard.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/>
+              <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/>
+              <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>
+            </svg>
+          </span>
+          <span>GeoAtlas</span>
+        </a>
+
+        <nav aria-label="Điều hướng giáo viên">
+          <ul class="stu-nav">
+            <li><a class="stu-nav__link" href="teacher-dashboard.html">Tổng quan</a></li>
+            <li><a class="stu-nav__link" href="teacher-region-manage.html">Vùng &amp; Địa danh</a></li>
+            <li><a class="stu-nav__link" href="teacher-map-build.html">Lớp bản đồ</a></li>
+            <li><a class="stu-nav__link" href="teacher-lesson-build.html">Bài giảng</a></li>
+            <li><a class="stu-nav__link active" aria-current="page" href="teacher-assignment.html">Bài tập &amp; Chấm</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="stu-topbar__right">
+        <span class="stu-role-pill">Giáo viên</span>
+        <div class="stu-dropdown">
+          <button type="button" class="stu-avatar-btn" data-dropdown-toggle="tea-account-menu" aria-expanded="false" aria-haspopup="true" aria-label="Tài khoản giáo viên">
+            <span class="stu-avatar-circle" data-tea-initial aria-hidden="true">G</span>
+            <span class="stu-avatar-name" data-tea-name>Giáo viên Địa lí</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="tea-account-menu" class="stu-dropdown__menu stu-dropdown__menu--right" role="menu">
+            <div class="stu-account-head">
+              <p class="stu-account-head__name" data-tea-name>Giáo viên Địa lí</p>
+              <p class="stu-account-head__meta" data-tea-email>giaovien@geoatlas.edu.vn</p>
+              <p class="stu-account-head__meta" data-tea-class>Phụ trách lớp 12A3 · Mã GV GV001</p>
+            </div>
+            <button type="button" class="stu-dropdown__item" role="menuitem" data-tea-modal="profile">Hồ sơ giáo viên</button>
+            <button type="button" class="stu-dropdown__item" role="menuitem" data-tea-modal="notifications">
+              <span class="stu-dropdown__item-left">Thông báo</span>
+              <span class="stu-badge-dot hidden" data-tea-unread></span>
+            </button>
+            <button type="button" class="stu-dropdown__item" role="menuitem" data-tea-modal="guide">Hướng dẫn sử dụng</button>
+            <div class="stu-dropdown__divider"></div>
+            <button type="button" class="stu-dropdown__item" role="menuitem" data-tea-logout style="color:var(--color-danger);">Đăng xuất</button>
+          </div>
+        </div>
+
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="stu-mobile-drawer" aria-label="Mở menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="stu-drawer-backdrop" class="stu-drawer-backdrop" aria-hidden="true"></div>
+  <aside id="stu-mobile-drawer" class="stu-mobile-drawer" aria-label="Menu Giáo viên di động">
+    <div class="stu-mobile-drawer__head">
+      <strong style="font-family:var(--ui-display); font-style:italic;">Không gian Giáo viên</strong>
+      <button type="button" id="stu-drawer-close" class="stu-mobile-drawer__close" aria-label="Đóng menu">×</button>
+    </div>
+    <a class="stu-dropdown__item" href="teacher-dashboard.html">Tổng quan lớp học</a>
+    <a class="stu-dropdown__item" href="teacher-region-manage.html">Vùng &amp; Địa danh</a>
+    <a class="stu-dropdown__item" href="teacher-map-build.html">Lớp bản đồ chuyên đề</a>
+    <a class="stu-dropdown__item" href="teacher-lesson-build.html">Soạn bài giảng</a>
+    <a class="stu-dropdown__item active" href="teacher-assignment.html">Giao bài tập &amp; Chấm điểm</a>
+    <div class="stu-dropdown__divider"></div>
+    <button type="button" class="stu-dropdown__item" data-tea-modal="notifications">Thông báo</button>
+    <button type="button" class="stu-dropdown__item" data-tea-modal="profile">Hồ sơ giáo viên</button>
+    <button type="button" class="stu-dropdown__item" data-tea-modal="guide">Hướng dẫn sử dụng</button>
+    <button type="button" class="stu-dropdown__item" data-tea-logout style="color:var(--color-danger);">Đăng xuất</button>
+  </aside>
+
+  <main class="stu-main">
+    <div class="stu-page-head">
+      <div>
+        <p class="ui-eyebrow">Không gian Giáo viên · Đánh giá &amp; Phản hồi</p>
+        <h1>Giao bài tập &amp; Chấm điểm Học sinh</h1>
+        <p class="stu-page-head__sub">Giao bài tập tự luận theo chương SGK Địa lí 12, xem bài nộp của học sinh, chấm điểm thang 10 kèm nhận xét và đồng bộ tức thì sang bảng điểm Học sinh.</p>
+      </div>
+      <div class="tea-actions-row">
+        <span id="tea-api-status" class="tea-api-pill">Đang kiểm tra kết nối...</span>
+        <button type="button" id="btn-new-assign" class="btn btn-primary">+ Giao bài tập mới</button>
+      </div>
+    </div>
+
+    <section class="stu-stat-strip" aria-label="Thống kê bài tập và chấm điểm">
+      <div class="stu-stat-cell">
+        <div class="stu-stat-cell__label">Tổng bài tập đã giao</div>
+        <div id="kpi-assign-total" class="stu-stat-cell__val">--</div>
+      </div>
+      <div class="stu-stat-cell">
+        <div class="stu-stat-cell__label">Chờ chấm / Đang mở</div>
+        <div id="kpi-assign-pending" class="stu-stat-cell__val">--</div>
+      </div>
+      <div class="stu-stat-cell">
+        <div class="stu-stat-cell__label">Đã chấm điểm</div>
+        <div id="kpi-assign-graded" class="stu-stat-cell__val">--</div>
+      </div>
+      <div class="stu-stat-cell">
+        <div class="stu-stat-cell__label">Điểm trung bình lớp</div>
+        <div id="kpi-assign-avg" class="stu-stat-cell__val">--</div>
+      </div>
+    </section>
+
+    <section class="stu-filter-bar" aria-label="Lọc danh sách bài tập">
+      <div class="form-group">
+        <label for="assign-filter-status">Lọc theo trạng thái</label>
+        <select id="assign-filter-status" class="form-control">
+          <option value="all">Tất cả trạng thái</option>
+          <option value="Pending">Chờ chấm / Chưa hoàn thành</option>
+          <option value="Completed">Đã chấm điểm</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="assign-search">Tìm theo tiêu đề bài tập</label>
+        <input id="assign-search" type="search" class="form-control" placeholder="Nhập Tây Nguyên, ĐBSH, so sánh...">
+      </div>
+      <button type="button" id="btn-assign-reset" class="btn btn-outline">Đặt lại</button>
+    </section>
+
+    <section class="stu-sub-workspace">
+      <div class="stu-panel" aria-labelledby="assign-list-heading">
+        <p class="ui-eyebrow" style="margin-bottom:4px;">Danh sách bài tập lớp học</p>
+        <h2 id="assign-list-heading" class="stu-panel__title">Bài tập &amp; Tiến độ nộp (<span id="assign-count-label">0</span>)</h2>
+        <div id="tea-assign-list" class="tea-item-list"></div>
+      </div>
+
+      <aside class="stu-panel" aria-live="polite">
+        <div class="stu-tabs" role="tablist" aria-label="Chuyển giữa Chấm điểm và Giao bài">
+          <button type="button" class="stu-tab is-active" role="tab" aria-selected="true" data-assign-tab="grade">Chấm điểm &amp; Phản hồi</button>
+          <button type="button" class="stu-tab" role="tab" aria-selected="false" data-assign-tab="create">Giao / Sửa bài tập</button>
+        </div>
+
+        <!-- TAB 1: GRADING -->
+        <div id="panel-grade">
+          <div id="grade-empty" class="state-box" style="padding:20px;">
+            <p style="margin:0; color:var(--color-muted);">Chọn một bài tập ở cột bên trái để xem bài nộp và chấm điểm.</p>
+          </div>
+
+          <div id="grade-workspace" class="hidden">
+            <div style="margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--color-border);">
+              <p class="ui-eyebrow" style="margin-bottom:4px;">Đang chấm bài</p>
+              <h3 id="grade-assign-title" style="margin:0; font-size:1.125rem;"></h3>
+              <p id="grade-assign-meta" class="tea-mono" style="margin:4px 0 0;"></p>
+            </div>
+
+            <div id="grade-submissions-box" style="margin-bottom:16px;"></div>
+
+            <form id="grade-form" novalidate>
+              <input type="hidden" id="grade-assign-id">
+              <div class="tea-form-grid">
+                <div class="form-group">
+                  <label for="grade-score">Điểm số (0 – 10) *</label>
+                  <input id="grade-score" type="number" min="0" max="10" step="0.5" class="form-control" required placeholder="8.5">
+                  <span id="err-grade-score" class="field-error" role="alert"></span>
+                </div>
+                <div class="form-group">
+                  <label for="grade-status">Trạng thái bài</label>
+                  <select id="grade-status" class="form-control">
+                    <option value="Completed">Đã chấm (Completed)</option>
+                    <option value="Pending">Yêu cầu bổ sung (Pending)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group" style="margin-top:10px;">
+                <label for="grade-feedback">Nhận xét &amp; Phản hồi cho học sinh *</label>
+                <textarea id="grade-feedback" rows="4" class="form-control" required placeholder="Nhập nhận xét chi tiết về kiến thức địa lí, số liệu và cách trình bày..."></textarea>
+                <span id="err-grade-feedback" class="field-error" role="alert"></span>
+              </div>
+              <div class="tea-actions-row">
+                <button type="submit" class="btn btn-primary">Lưu điểm &amp; Gửi phản hồi</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- TAB 2: CREATE / EDIT ASSIGNMENT -->
+        <div id="panel-create" class="hidden">
+          <h3 id="assign-form-heading" style="margin:0 0 12px; font-size:1.125rem;">Giao bài tập mới cho lớp</h3>
+          <form id="assign-form" novalidate>
+            <input type="hidden" id="assign-id">
+            <div class="form-group">
+              <label for="assign-title">Tiêu đề bài tập *</label>
+              <input id="assign-title" type="text" class="form-control" required placeholder="Ví dụ: Phân tích chuyển dịch cơ cấu ngành kinh tế ĐBSH">
+              <span id="err-assign-title" class="field-error" role="alert"></span>
+            </div>
+            <div class="tea-form-grid">
+              <div class="form-group">
+                <label for="assign-chapter">Thuộc chương SGK *</label>
+                <select id="assign-chapter" class="form-control" required>
+                  <option value="ch1">Chương 1: Địa lí tự nhiên</option>
+                  <option value="ch2">Chương 2: Địa lí dân cư</option>
+                  <option value="ch3">Chương 3: Các ngành kinh tế</option>
+                  <option value="ch4" selected>Chương 4: Các vùng KT–XH</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="assign-due">Hạn nộp bài *</label>
+                <input id="assign-due" type="date" class="form-control" required>
+                <span id="err-assign-due" class="field-error" role="alert"></span>
+              </div>
+            </div>
+            <div class="form-group" style="margin-top:10px;">
+              <label for="assign-desc">Yêu cầu đề bài (tùy chọn)</label>
+              <textarea id="assign-desc" rows="3" class="form-control" placeholder="Hướng dẫn học sinh khai thác bản đồ, số liệu 34 tỉnh/thành..."></textarea>
+            </div>
+            <div class="tea-actions-row">
+              <button type="submit" class="btn btn-primary">Lưu &amp; Giao bài tập</button>
+              <button type="button" id="btn-reset-assign-form" class="btn btn-outline">Nhập lại</button>
+            </div>
+          </form>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="ui-shell site-footer__inner">
+      <p class="site-footer__course">GeoAtlas · Học phần Phát triển ứng dụng Web cơ bản (CSE122)</p>
+      <p class="site-footer__course">Không gian Giáo viên · Đồng bộ Bài tập &amp; Điểm qua GeoStore</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js?v=2"></script>
+  <script src="../js/modules/geo-store.js?v=3"></script>
+  <script src="../js/modules/teacher-nav.js?v=1"></script>
+  <script src="../js/modules/teacher-assignment.js?v=1"></script>
+</body>
+</html>
