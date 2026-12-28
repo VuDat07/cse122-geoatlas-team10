@@ -1,11 +1,42 @@
 /* ==========================================================================
-   GeoAtlas — Dashboard Học sinh & Nộp bài tập (Vũ Đức Lợi - 2551271177)
-   Hỗ trợ biểu đồ điểm Quiz (Chart.js), trạng thái hạn nộp, kiểm tra hợp lệ URL,
-   hộp thoại xác nhận trước khi nộp và đồng bộ Mock API (fallback LocalStorage).
+   GeoAtlas — Dashboard Học sinh & Bài tập theo chương (Vũ Đức Lợi - 2551271177)
+   Hỗ trợ danh sách bài tập xếp theo 4 chương SGK Địa lí 12 (gồm Quiz & Tự luận),
+   kiểm tra hợp lệ URL, hộp thoại xác nhận trước khi nộp và đồng bộ Mock API.
    ========================================================================== */
 
 (function () {
   'use strict';
+
+  const CHAPTER_GROUPS = [
+    {
+      id: 'ch1',
+      title: 'Chương 1: Địa lí tự nhiên (Bài 1 – 6)',
+      quizItems: [
+        { id: 'quiz-ch1', kind: 'quiz', topic: 'bien-dao', title: 'Quiz Chương 1: Vị trí địa lí, phạm vi lãnh thổ & Biển Đông', dueDate: '2026-12-30', quizHref: 'student-quiz.html' }
+      ]
+    },
+    {
+      id: 'ch2',
+      title: 'Chương 2: Địa lí dân cư (Bài 7 – 10)',
+      quizItems: [
+        { id: 'quiz-ch2', kind: 'quiz', topic: 'dbsh', title: 'Quiz Chương 2: Dân số, mật độ & đô thị hoá Việt Nam', dueDate: '2026-12-30', quizHref: 'student-quiz.html' }
+      ]
+    },
+    {
+      id: 'ch3',
+      title: 'Chương 3: Địa lí các ngành kinh tế (Bài 11 – 23)',
+      quizItems: [
+        { id: 'quiz-ch3', kind: 'quiz', topic: 'dbscl', title: 'Quiz Chương 3: Nông nghiệp, công nghiệp & dịch vụ', dueDate: '2026-12-31', quizHref: 'student-quiz.html' }
+      ]
+    },
+    {
+      id: 'ch4',
+      title: 'Chương 4: Địa lí các vùng kinh tế – xã hội (Bài 24 – 34)',
+      quizItems: [
+        { id: 'quiz-ch4', kind: 'quiz', topic: 'all', title: 'Quiz tổng hợp Chương 4: Các vùng địa lí & Hoàng Sa – Trường Sa', dueDate: '2026-12-31', quizHref: 'student-quiz.html' }
+      ]
+    }
+  ];
 
   function normalizeText(value) {
     return String(value === null || value === undefined ? '' : value)
@@ -18,9 +49,12 @@
       .trim();
   }
 
-  function getDeadlineMeta(dueDateStr, status) {
+  function getDeadlineMeta(dueDateStr, status, score) {
     if (status === 'Completed') {
-      return { label: 'Đã nộp', cls: 'stu-badge--success' };
+      return {
+        label: score !== null && score !== undefined ? 'Đã chấm' : 'Đã nộp',
+        cls: 'stu-badge--success'
+      };
     }
     const today = new Date();
     today.setHours(0, 0, 0, 0);
@@ -29,13 +63,14 @@
       return { label: 'Chờ nộp', cls: 'stu-badge--pending' };
     }
     const diffDays = Math.round((due.getTime() - today.getTime()) / 86400000);
-    if (diffDays < 0) {
-      return { label: 'Quá hạn', cls: 'stu-badge--danger' };
-    }
-    if (diffDays <= 3) {
-      return { label: 'Sắp hết hạn', cls: 'stu-badge--pending' };
-    }
+    if (diffDays < 0) return { label: 'Quá hạn', cls: 'stu-badge--danger' };
+    if (diffDays <= 3) return { label: 'Sắp hết hạn', cls: 'stu-badge--pending' };
     return { label: 'Chờ nộp', cls: 'stu-badge--pending' };
+  }
+
+  function formatScore10(score) {
+    if (score === null || score === undefined || !isFinite(Number(score))) return '--';
+    return Number(score).toFixed(1).replace('.', ',') + ' / 10';
   }
 
   async function initDashboard() {
@@ -55,7 +90,6 @@
       document.getElementById('kpi-last-score').textContent = last.score + ' / ' + last.total;
     }
 
-    // Recent Quiz Scores Chart (Chart.js)
     const chartWrap = document.getElementById('dash-quiz-chart-wrap');
     const chartEmpty = document.getElementById('dash-quiz-chart-empty');
     const chartCanvas = document.getElementById('dash-quiz-chart');
@@ -68,12 +102,8 @@
       } else if (window.Chart) {
         chartWrap.classList.remove('hidden');
         chartEmpty.classList.add('hidden');
-        const labels = recentResults.map(function (r, idx) {
-          return 'Lượt ' + (idx + 1);
-        });
-        const pcts = recentResults.map(function (r) {
-          return Math.round((r.score / Math.max(1, r.total)) * 100);
-        });
+        const labels = recentResults.map(function (r, idx) { return 'Lượt ' + (idx + 1); });
+        const pcts = recentResults.map(function (r) { return Math.round((r.score / Math.max(1, r.total)) * 100); });
         new window.Chart(chartCanvas.getContext('2d'), {
           type: 'line',
           data: {
@@ -92,18 +122,13 @@
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            scales: {
-              y: { beginAtZero: true, max: 100 }
-            },
-            plugins: {
-              legend: { display: false }
-            }
+            scales: { y: { beginAtZero: true, max: 100 } },
+            plugins: { legend: { display: false } }
           }
         });
       }
     }
 
-    // Regions / Lessons list with quick links
     const regContainer = document.getElementById('dash-regions-list');
     if (regContainer) {
       regContainer.innerHTML = '';
@@ -138,7 +163,6 @@
       }
     }
 
-    // Assignments list with deadline status & link
     const assignContainer = document.getElementById('dash-assignments-list');
     if (assignContainer) {
       assignContainer.innerHTML = '';
@@ -146,7 +170,7 @@
         assignContainer.innerHTML = '<p style="color:var(--color-muted);">Chưa có bài tập được giao.</p>';
       } else {
         store.assignments.forEach(function (a) {
-          const meta = getDeadlineMeta(a.dueDate, a.status);
+          const meta = getDeadlineMeta(a.dueDate, a.status, a.score);
           const row = document.createElement('div');
           row.className = 'stu-list-row';
 
@@ -161,7 +185,7 @@
           d.style.fontSize = '0.8125rem';
           d.style.color = 'var(--color-muted)';
           d.style.marginTop = '4px';
-          d.textContent = 'Hạn nộp: ' + a.dueDate + (a.score !== null ? ' · Điểm: ' + a.score : '');
+          d.textContent = 'Hạn nộp: ' + a.dueDate + (a.score !== null ? ' · Điểm: ' + formatScore10(a.score) : '');
           left.appendChild(t);
           left.appendChild(d);
 
@@ -176,7 +200,6 @@
       }
     }
 
-    // Saved favorites & AI notes snapshot
     const savedBox = document.getElementById('dash-saved-summary');
     if (savedBox) {
       const favCount = (store.favorites || []).length;
@@ -213,6 +236,7 @@
 
     let selectedId = null;
     let pendingPayload = null;
+    const collapsedChapters = {};
 
     function showBanner(type, message) {
       if (!bannerEl) return;
@@ -240,20 +264,163 @@
       pendingPayload = null;
     }
 
+    function getBestQuizScore(results, topic) {
+      const matched = (results || []).filter(function (r) {
+        return topic === 'all' ? true : (r.topic === topic || r.topic === 'all');
+      });
+      if (matched.length === 0) return null;
+      let best = 0;
+      matched.forEach(function (r) {
+        const s10 = (r.score / Math.max(1, r.total)) * 10;
+        if (s10 > best) best = s10;
+      });
+      return { score10: best, attempts: matched.length };
+    }
+
     function renderList() {
       const store = window.GeoStore.getStore();
       const statusFilter = statusSelect.value;
       const keyword = normalizeText(searchInput.value);
+      const quizResults = store.quizResults || [];
 
-      const filtered = (store.assignments || []).filter(function (a) {
-        const matchStatus = statusFilter === 'all' || a.status === statusFilter;
-        const matchKey = !keyword || normalizeText(a.title).includes(keyword);
-        return matchStatus && matchKey;
+      // Map existing essay assignments into Chapter 4 (or matching chapter)
+      const essayItems = (store.assignments || []).map(function (a) {
+        return Object.assign({}, a, {
+          kind: 'essay',
+          chapterId: a.chapterId || 'ch4'
+        });
       });
+
+      const allCombined = [];
+      CHAPTER_GROUPS.forEach(function (ch) {
+        ch.quizItems.forEach(function (q) {
+          const best = getBestQuizScore(quizResults, q.topic);
+          allCombined.push(Object.assign({}, q, {
+            chapterId: ch.id,
+            status: best ? 'Completed' : 'Pending',
+            score: best ? best.score10 : null,
+            attempts: best ? best.attempts : 0
+          }));
+        });
+      });
+      essayItems.forEach(function (e) { allCombined.push(e); });
+
+      const doneTotal = allCombined.filter(function (x) { return x.status === 'Completed'; }).length;
 
       container.innerHTML = '';
 
-      if (filtered.length === 0) {
+      // Course header row matching KTZSmartLMS layout
+      const courseHead = document.createElement('div');
+      courseHead.className = 'stu-course-head';
+      courseHead.innerHTML =
+        '<h2 class="stu-course-head__title">Địa lí 12 — Lớp 12A3 (SGK Kết nối tri thức)</h2>' +
+        '<span class="stu-course-head__count">Đã hoàn thành ' + doneTotal + ' / ' + allCombined.length + ' bài</span>';
+      container.appendChild(courseHead);
+
+      let totalVisible = 0;
+
+      CHAPTER_GROUPS.forEach(function (ch) {
+        const itemsInChapter = allCombined.filter(function (item) {
+          if (item.chapterId !== ch.id) return false;
+          const matchStatus = statusFilter === 'all' || item.status === statusFilter;
+          const matchKey = !keyword || normalizeText(item.title).includes(keyword) || normalizeText(ch.title).includes(keyword);
+          return matchStatus && matchKey;
+        });
+
+        if (itemsInChapter.length === 0) return;
+        totalVisible += itemsInChapter.length;
+
+        const group = document.createElement('section');
+        group.className = 'stu-ch-group' + (collapsedChapters[ch.id] ? ' is-collapsed' : '');
+
+        const headBtn = document.createElement('button');
+        headBtn.type = 'button';
+        headBtn.className = 'stu-ch-group__head';
+        headBtn.setAttribute('aria-expanded', String(!collapsedChapters[ch.id]));
+        headBtn.innerHTML =
+          '<span class="stu-ch-group__head-left">' +
+            '<span aria-hidden="true">' + (collapsedChapters[ch.id] ? '▸' : '▾') + '</span>' +
+            '<span>' + window.GeoUI.escapeHtml(ch.title) + '</span>' +
+          '</span>' +
+          '<span class="stu-ch-group__meta">' + itemsInChapter.length + ' bài</span>';
+        headBtn.addEventListener('click', function () {
+          collapsedChapters[ch.id] = !collapsedChapters[ch.id];
+          renderList();
+        });
+        group.appendChild(headBtn);
+
+        const listEl = document.createElement('div');
+        listEl.className = 'stu-ch-group__list';
+
+        itemsInChapter.forEach(function (item) {
+          const meta = getDeadlineMeta(item.dueDate, item.status, item.score);
+          const row = document.createElement('div');
+          row.className = 'stu-assign-row' + (item.kind === 'essay' && String(item.id) === String(selectedId) ? ' is-selected' : '');
+
+          const left = document.createElement('div');
+          left.className = 'stu-assign-row__left';
+
+          const icon = document.createElement('span');
+          icon.className = 'stu-assign-row__icon';
+          icon.setAttribute('aria-hidden', 'true');
+          icon.textContent = item.kind === 'quiz' ? 'QZ' : 'TL';
+
+          const info = document.createElement('div');
+          const title = document.createElement('p');
+          title.className = 'stu-assign-row__title';
+          title.textContent = item.title;
+
+          const sub = document.createElement('p');
+          sub.className = 'stu-assign-row__sub';
+          const attemptText = item.kind === 'quiz'
+            ? (item.attempts > 0 ? item.attempts + ' lượt làm' : 'Chưa làm')
+            : (item.submittedContent ? 'Đã nộp trực tuyến' : 'Chưa nộp');
+          sub.textContent = 'Hạn: ' + item.dueDate + ' · ' + attemptText + (item.feedback ? ' · Phản hồi GV: ' + item.feedback : '');
+
+          info.appendChild(title);
+          info.appendChild(sub);
+          left.appendChild(icon);
+          left.appendChild(info);
+
+          const right = document.createElement('div');
+          right.className = 'stu-assign-row__right';
+
+          const scoreEl = document.createElement('span');
+          scoreEl.className = 'stu-assign-row__score';
+          scoreEl.textContent = formatScore10(item.score);
+
+          const badge = document.createElement('span');
+          badge.className = 'stu-badge ' + meta.cls;
+          badge.textContent = meta.label;
+
+          right.appendChild(scoreEl);
+          right.appendChild(badge);
+
+          if (item.kind === 'quiz') {
+            const link = document.createElement('a');
+            link.className = 'stu-assign-row__action';
+            link.href = item.quizHref;
+            link.textContent = item.status === 'Completed' ? 'Làm lại Quiz →' : 'Làm Quiz →';
+            right.appendChild(link);
+          } else {
+            const actBtn = document.createElement('button');
+            actBtn.type = 'button';
+            actBtn.className = 'stu-assign-row__action';
+            actBtn.dataset.selectId = String(item.id);
+            actBtn.textContent = item.status === 'Completed' ? 'Xem / Nộp lại →' : 'Nộp bài →';
+            right.appendChild(actBtn);
+          }
+
+          row.appendChild(left);
+          row.appendChild(right);
+          listEl.appendChild(row);
+        });
+
+        group.appendChild(listEl);
+        container.appendChild(group);
+      });
+
+      if (totalVisible === 0) {
         const empty = document.createElement('div');
         empty.className = 'state-box';
         const p = document.createElement('p');
@@ -270,64 +437,7 @@
         empty.appendChild(p);
         empty.appendChild(reset);
         container.appendChild(empty);
-        return;
       }
-
-      filtered.forEach(function (a) {
-        const meta = getDeadlineMeta(a.dueDate, a.status);
-        const card = document.createElement('article');
-        card.className = 'stu-assign-card' + (String(a.id) === String(selectedId) ? ' is-selected' : '');
-
-        const header = document.createElement('div');
-        header.className = 'stu-assign-card__head';
-
-        const title = document.createElement('h2');
-        title.className = 'stu-assign-card__title';
-        title.textContent = a.title;
-
-        const badge = document.createElement('span');
-        badge.className = 'stu-badge ' + meta.cls;
-        badge.textContent = meta.label;
-
-        header.appendChild(title);
-        header.appendChild(badge);
-        card.appendChild(header);
-
-        const metaP = document.createElement('p');
-        metaP.style.color = 'var(--color-muted)';
-        metaP.style.fontSize = '0.875rem';
-        metaP.style.margin = '0 0 10px';
-        metaP.textContent = 'Hạn nộp: ' + a.dueDate + (a.score !== null ? ' · Điểm: ' + a.score + '/10' : '');
-        card.appendChild(metaP);
-
-        if (a.feedback) {
-          const fb = document.createElement('p');
-          fb.style.fontSize = '0.875rem';
-          fb.style.color = 'var(--color-primary)';
-          fb.style.margin = '0 0 10px';
-          fb.textContent = 'Phản hồi giáo viên: ' + a.feedback;
-          card.appendChild(fb);
-        }
-
-        if (a.submittedContent) {
-          const prev = document.createElement('div');
-          prev.className = 'stu-submitted-preview';
-          prev.innerHTML =
-            '<strong>Bài đã nộp gần nhất:</strong> ' + window.GeoUI.escapeHtml(a.submittedContent) +
-            (a.submittedLink ? '<br><strong>Liên kết:</strong> <a href="' + window.GeoUI.escapeHtml(a.submittedLink) + '" target="_blank" rel="noopener noreferrer">' + window.GeoUI.escapeHtml(a.submittedLink) + '</a>' : '');
-          card.appendChild(prev);
-        }
-
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'btn ' + (a.status === 'Completed' ? 'btn-outline' : 'btn-secondary');
-        btn.style.marginTop = '12px';
-        btn.dataset.selectId = String(a.id);
-        btn.textContent = a.status === 'Completed' ? 'Nộp lại / Cập nhật bài' : 'Làm & nộp bài này';
-        card.appendChild(btn);
-
-        container.appendChild(card);
-      });
     }
 
     container.addEventListener('click', function (e) {
@@ -339,7 +449,7 @@
 
       selectedId = String(target.id);
       assignIdInput.value = selectedId;
-      selectedLabel.textContent = 'Đang chọn: ' + target.title;
+      selectedLabel.textContent = 'Đang chọn (Tự luận): ' + target.title;
       contentInput.value = target.submittedContent || '';
       linkInput.value = target.submittedLink || '';
       if (charCountEl) charCountEl.textContent = contentInput.value.trim().length + ' ký tự';
@@ -370,7 +480,7 @@
       hideBanner();
 
       if (!assignIdInput.value) {
-        showBanner('error', 'Vui lòng chọn một bài tập bên trái trước khi nộp.');
+        showBanner('error', 'Vui lòng chọn một bài tập tự luận bên trái trước khi nộp.');
         return;
       }
 
