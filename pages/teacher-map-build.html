@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dựng Bản đồ &amp; Lớp chuyên đề — GeoAtlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&amp;family=Lora:ital,wght@0,600;0,700;1,600;1,700&amp;display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/teacher.css">
+</head>
+<body class="ui-v2 page-student page-teacher page-teacher-map-build">
+  <header class="stu-topbar" id="stu-topbar">
+    <div class="stu-topbar__inner">
+      <div class="stu-topbar__left">
+        <a class="brand" href="teacher-dashboard.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/>
+              <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/>
+              <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>
+            </svg>
+          </span>
+          <span>GeoAtlas</span>
+        </a>
+
+        <nav aria-label="Điều hướng giáo viên">
+          <ul class="stu-nav">
+            <li><a class="stu-nav__link" href="teacher-dashboard.html">Tổng quan</a></li>
+            <li><a class="stu-nav__link" href="teacher-region-manage.html">Vùng &amp; Địa danh</a></li>
+            <li><a class="stu-nav__link active" aria-current="page" href="teacher-map-build.html">Lớp bản đồ</a></li>
+            <li><a class="stu-nav__link" href="teacher-lesson-build.html">Bài giảng</a></li>
+            <li><a class="stu-nav__link" href="teacher-assignment.html">Bài tập &amp; Chấm</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="stu-topbar__right">
+        <span class="stu-role-pill">Giáo viên</span>
+        <div class="stu-dropdown">
+          <button type="button" class="stu-avatar-btn" data-dropdown-toggle="tea-account-menu" aria-expanded="false" aria-haspopup="true" aria-label="Tài khoản giáo viên">
+            <span class="stu-avatar-circle" data-tea-initial aria-hidden="true">G</span>
+            <span class="stu-avatar-name" data-tea-name>Giáo viên Địa lí</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="tea-account-menu" class="stu-dropdown__menu stu-dropdown__menu--right" role="menu">
+            <div class="stu-account-head">
+              <p class="stu-account-head__name" data-tea-name>Giáo viên Địa lí</p>
+              <p class="stu-account-head__meta" data-tea-email>giaovien@geoatlas.edu.vn</p>
+              <p class="stu-account-head__meta" data-tea-class>Phụ trách lớp 12A3 · Mã GV GV001</p>
+            </div>
+            <button type="button" class="stu-dropdown__item" role="menuitem" data-tea-modal="profile">Hồ sơ giáo viên</button>
+            <button type="button" class="stu-dropdown__item" role="menuitem" data-tea-modal="notifications">
+              <span class="stu-dropdown__item-left">Thông báo</span>
+              <span class="stu-badge-dot hidden" data-tea-unread></span>
+            </button>
+            <button type="button" class="stu-dropdown__item" role="menuitem" data-tea-modal="guide">Hướng dẫn sử dụng</button>
+            <div class="stu-dropdown__divider"></div>
+            <button type="button" class="stu-dropdown__item" role="menuitem" data-tea-logout style="color:var(--color-danger);">Đăng xuất</button>
+          </div>
+        </div>
+
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="stu-mobile-drawer" aria-label="Mở menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="stu-drawer-backdrop" class="stu-drawer-backdrop" aria-hidden="true"></div>
+  <aside id="stu-mobile-drawer" class="stu-mobile-drawer" aria-label="Menu Giáo viên di động">
+    <div class="stu-mobile-drawer__head">
+      <strong style="font-family:var(--ui-display); font-style:italic;">Không gian Giáo viên</strong>
+      <button type="button" id="stu-drawer-close" class="stu-mobile-drawer__close" aria-label="Đóng menu">×</button>
+    </div>
+    <a class="stu-dropdown__item" href="teacher-dashboard.html">Tổng quan lớp học</a>
+    <a class="stu-dropdown__item" href="teacher-region-manage.html">Vùng &amp; Địa danh</a>
+    <a class="stu-dropdown__item active" href="teacher-map-build.html">Lớp bản đồ chuyên đề</a>
+    <a class="stu-dropdown__item" href="teacher-lesson-build.html">Soạn bài giảng</a>
+    <a class="stu-dropdown__item" href="teacher-assignment.html">Giao bài tập &amp; Chấm điểm</a>
+    <div class="stu-dropdown__divider"></div>
+    <button type="button" class="stu-dropdown__item" data-tea-modal="notifications">Thông báo</button>
+    <button type="button" class="stu-dropdown__item" data-tea-modal="profile">Hồ sơ giáo viên</button>
+    <button type="button" class="stu-dropdown__item" data-tea-modal="guide">Hướng dẫn sử dụng</button>
+    <button type="button" class="stu-dropdown__item" data-tea-logout style="color:var(--color-danger);">Đăng xuất</button>
+  </aside>
+
+  <main class="stu-main">
+    <div class="stu-page-head">
+      <div>
+        <p class="ui-eyebrow">Không gian Giáo viên · Bản đồ chuyên đề Choropleth</p>
+        <h1>Dựng Bản đồ &amp; Quản lý Lớp chồng thông tin</h1>
+        <p class="stu-page-head__sub">Định nghĩa lớp chuyên đề (Khí hậu, Địa hình, Dân cư, Kinh tế...), cấu hình màu sắc &amp; chỉ số 7 vùng rồi xem trước trực tiếp trên bản đồ Leaflet.</p>
+      </div>
+      <div class="tea-actions-row">
+        <span id="tea-api-status" class="tea-api-pill">Đang kiểm tra kết nối...</span>
+        <button type="button" id="btn-new-layer" class="btn btn-primary">+ Thêm lớp chuyên đề</button>
+      </div>
+    </div>
+
+    <section class="stu-stat-strip" aria-label="Chỉ số lớp bản đồ">
+      <div class="stu-stat-cell">
+        <div class="stu-stat-cell__label">Tổng lớp chuyên đề</div>
+        <div id="kpi-layer-total" class="stu-stat-cell__val">--</div>
+      </div>
+      <div class="stu-stat-cell">
+        <div class="stu-stat-cell__label">Lớp đang xem trước</div>
+        <div id="kpi-layer-active" class="stu-stat-cell__val" style="font-size:1.35rem;">--</div>
+      </div>
+      <div class="stu-stat-cell">
+        <div class="stu-stat-cell__label">Độ mờ hiển thị</div>
+        <div id="kpi-layer-opacity" class="stu-stat-cell__val">85%</div>
+      </div>
+      <div class="stu-stat-cell">
+        <div class="stu-stat-cell__label">Phạm vi phủ màu</div>
+        <div class="stu-stat-cell__val">7 vùng VN</div>
+      </div>
+    </section>
+
+    <section class="stu-layers-workspace">
+      <div>
+        <aside class="stu-panel" aria-label="Danh sách và cấu hình lớp bản đồ">
+          <p class="ui-eyebrow" style="margin-bottom:4px;">Danh mục lớp bản đồ (CRUD)</p>
+          <h2 class="stu-panel__title">Chọn lớp để xem trước</h2>
+
+          <div id="layer-form-wrap" class="hidden" style="margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid var(--color-border);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <h3 id="layer-form-heading" style="margin:0; font-size:1.0625rem;">Thêm lớp bản đồ mới</h3>
+              <button type="button" id="btn-cancel-layer" class="btn btn-outline btn-sm">Đóng</button>
+            </div>
+            <form id="layer-form" novalidate>
+              <input type="hidden" id="layer-id">
+              <div class="form-group">
+                <label for="layer-name">Tên lớp chuyên đề *</label>
+                <input id="layer-name" type="text" class="form-control" required placeholder="Ví dụ: Thủy văn & Sông ngòi">
+                <span id="err-layer-name" class="field-error" role="alert"></span>
+              </div>
+              <div class="tea-form-grid">
+                <div class="form-group">
+                  <label for="layer-code">Mã lớp (không dấu) *</label>
+                  <input id="layer-code" type="text" class="form-control" required placeholder="hydrology">
+                  <span id="err-layer-code" class="field-error" role="alert"></span>
+                </div>
+                <div class="form-group">
+                  <label for="layer-color">Màu chủ đạo *</label>
+                  <input id="layer-color" type="color" class="form-control" value="#059669" style="height:42px; padding:4px;">
+                </div>
+              </div>
+              <div class="form-group" style="margin-top:10px;">
+                <label for="layer-summary">Mô tả chuyên đề *</label>
+                <textarea id="layer-summary" rows="2" class="form-control" required placeholder="Tóm tắt ý nghĩa lớp chồng..."></textarea>
+                <span id="err-layer-summary" class="field-error" role="alert"></span>
+              </div>
+              <div class="tea-actions-row">
+                <button type="submit" class="btn btn-primary btn-sm">Lưu lớp bản đồ</button>
+                <button type="button" id="btn-reset-layer-form" class="btn btn-outline btn-sm">Nhập lại</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="tea-layers-list" class="tea-item-list" style="margin-bottom:16px;"></div>
+
+          <div class="stu-range-row">
+            <label for="tea-layer-opacity">Độ mờ lớp màu Choropleth</label>
+            <span id="tea-layer-opacity-val" class="tea-mono">85%</span>
+          </div>
+          <input id="tea-layer-opacity" class="stu-range" type="range" min="25" max="100" step="5" value="85">
+
+          <div class="stu-overlay-list" aria-label="Lớp phủ bổ sung">
+            <p class="ui-eyebrow" style="margin:0 0 4px;">Lớp phủ kiểm tra</p>
+            <label class="stu-check-row">
+              <span>Ranh giới 34 tỉnh/thành (2025)</span>
+              <input type="checkbox" id="tea-overlay-provinces">
+            </label>
+            <label class="stu-check-row">
+              <span>Hiển thị ghim địa danh</span>
+              <input type="checkbox" id="tea-overlay-places" checked>
+            </label>
+          </div>
+        </aside>
+      </div>
+
+      <div>
+        <article class="vn-map-stage" aria-label="Xem trước bản đồ chuyên đề Việt Nam">
+          <div id="teacher-layer-map" class="vn-map-canvas"></div>
+        </article>
+
+        <section class="stu-panel" style="margin-top:20px;" aria-labelledby="layer-data-heading">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
+            <div>
+              <p class="ui-eyebrow" style="margin-bottom:4px;">Dữ liệu gán theo 7 vùng</p>
+              <h2 id="layer-data-heading" class="stu-panel__title" style="margin:0;">Chỉ số lớp: <span id="active-layer-data-name">--</span></h2>
+            </div>
+            <button type="button" id="btn-save-layer-data" class="btn btn-primary btn-sm">Lưu dữ liệu lớp</button>
+          </div>
+          <p style="margin:0 0 12px; font-size:0.875rem; color:var(--color-muted);">Điều chỉnh chỉ số (1–100) và ghi chú đặc trưng cho từng vùng để cập nhật sắc độ bản đồ Choropleth ngay lập tức.</p>
+          <div id="layer-data-table-wrap" class="tea-table-wrap"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="ui-shell site-footer__inner">
+      <p class="site-footer__course">GeoAtlas · Học phần Phát triển ứng dụng Web cơ bản (CSE122)</p>
+      <p class="site-footer__course">Không gian Giáo viên · Bản đồ Leaflet Choropleth &amp; Đồng bộ GeoStore</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../js/main.js?v=2"></script>
+  <script src="../js/modules/geo-store.js?v=3"></script>
+  <script src="../js/modules/teacher-nav.js?v=1"></script>
+  <script src="../js/modules/vn-map.js?v=2"></script>
+  <script src="../js/modules/teacher-map-build.js?v=1"></script>
+</body>
+</html>

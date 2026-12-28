@@ -1,0 +1,280 @@
+/* ==========================================================================
+   GeoAtlas — Teacher Area Scoped Styles (body.ui-v2.page-teacher)
+   Extends body.ui-v2.page-student without modifying style.css or other roles.
+   ========================================================================== */
+
+body.ui-v2.page-teacher .stu-dash-grid > *,
+body.ui-v2.page-teacher .stu-map-workspace > *,
+body.ui-v2.page-teacher .stu-layers-workspace > *,
+body.ui-v2.page-teacher .stu-sub-workspace > *,
+body.ui-v2.page-teacher .tea-split-workspace > *,
+body.ui-v2.page-teacher .stu-panel {
+  min-width: 0;
+  max-width: 100%;
+}
+
+body.ui-v2.page-teacher .stu-chart-wrap {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+body.ui-v2.page-teacher .tea-api-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  font-family: var(--ui-mono);
+  font-size: 0.6875rem;
+  color: var(--color-muted);
+}
+
+body.ui-v2.page-teacher .tea-api-pill__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-muted);
+}
+
+body.ui-v2.page-teacher .tea-api-pill.is-online .tea-api-pill__dot {
+  background: var(--color-success);
+}
+
+body.ui-v2.page-teacher .tea-api-pill.is-local .tea-api-pill__dot {
+  background: var(--color-accent);
+}
+
+/* --- Compact Actions & Inline Buttons --- */
+body.ui-v2.page-teacher .tea-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+body.ui-v2.page-teacher .btn-sm {
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 0.8125rem;
+}
+
+body.ui-v2.page-teacher .btn-danger-outline {
+  background: var(--color-surface);
+  color: var(--color-danger);
+  border-color: #fecaca;
+}
+
+body.ui-v2.page-teacher .btn-danger-outline:hover:not(:disabled) {
+  background: #fef2f2;
+  border-color: var(--color-danger);
+  color: #991b1b;
+}
+
+/* --- Data Table --- */
+body.ui-v2.page-teacher .tea-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+body.ui-v2.page-teacher .tea-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+body.ui-v2.page-teacher .tea-table th {
+  padding: 10px 14px;
+  text-align: left;
+  font-family: var(--ui-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-muted);
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+body.ui-v2.page-teacher .tea-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+body.ui-v2.page-teacher .tea-table tr:last-child td {
+  border-bottom: 0;
+}
+
+body.ui-v2.page-teacher .tea-table tbody tr:hover {
+  background: var(--color-bg);
+}
+
+body.ui-v2.page-teacher .tea-table tbody tr.is-selected {
+  background: var(--color-primary-soft);
+}
+
+/* --- Entity Cards / CRUD List --- */
+body.ui-v2.page-teacher .tea-item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+body.ui-v2.page-teacher .tea-item-card {
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+body.ui-v2.page-teacher .tea-item-card:hover {
+  border-color: var(--color-primary);
+}
+
+body.ui-v2.page-teacher .tea-item-card.is-selected {
+  border-color: var(--color-primary);
+  border-left: 3px solid var(--color-primary);
+  background: var(--color-bg);
+}
+
+body.ui-v2.page-teacher .tea-item-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+body.ui-v2.page-teacher .tea-item-card__title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-style: normal;
+}
+
+body.ui-v2.page-teacher .tea-item-card__meta {
+  margin: 4px 0 0;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  line-height: 1.5;
+}
+
+body.ui-v2.page-teacher .tea-item-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border);
+}
+
+/* --- Two-Column Form Grid --- */
+body.ui-v2.page-teacher .tea-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+body.ui-v2.page-teacher .tea-form-grid .form-group {
+  margin-bottom: 0;
+}
+
+body.ui-v2.page-teacher .tea-form-full {
+  grid-column: 1 / -1;
+}
+
+body.ui-v2.page-teacher .tea-color-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 1px solid color-mix(in srgb, var(--color-text) 25%, transparent);
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+body.ui-v2.page-teacher .tea-check-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 6px;
+}
+
+body.ui-v2.page-teacher .tea-check-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+body.ui-v2.page-teacher .tea-check-pill:hover {
+  border-color: var(--color-primary);
+}
+
+body.ui-v2.page-teacher .tea-check-pill input {
+  accent-color: var(--color-primary);
+}
+
+body.ui-v2.page-teacher .tea-mono {
+  font-family: var(--ui-mono);
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+
+/* --- Split Lesson Builder Workspace --- */
+body.ui-v2.page-teacher .tea-split-workspace {
+  display: grid;
+  grid-template-columns: minmax(300px, 1fr) minmax(0, 1.35fr);
+  gap: 24px;
+  align-items: start;
+}
+
+body.ui-v2.page-teacher .tea-mini-map .vn-map-canvas {
+  height: 320px;
+}
+
+/* --- Filter Bar Variant for Teacher --- */
+body.ui-v2.page-teacher .tea-filter-bar-inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+body.ui-v2.page-teacher .tea-filter-bar-inline .form-control {
+  max-width: 280px;
+  min-height: 38px;
+}
+
+/* --- Responsive Breakpoints (1023px / 767px) --- */
+@media (max-width: 1023px) {
+  body.ui-v2.page-teacher .tea-split-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  body.ui-v2.page-teacher .tea-form-grid,
+  body.ui-v2.page-teacher .tea-check-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body.ui-v2.page-teacher .tea-filter-bar-inline .form-control {
+    max-width: 100%;
+    width: 100%;
+  }
+}
