@@ -7,9 +7,24 @@
   'use strict';
 
   const REGION_MEDIA = {
+    'tdmnpb': {
+      photo: '../assets/images/regions/hoang-su-phi-tdmnpb.jpg',
+      photoAlt: 'Ruộng bậc thang Hoàng Su Phì thuộc vùng Trung du và miền núi phía Bắc',
+      tone: 'var(--r-tdmnpb)'
+    },
+    'btb': {
+      photo: '../assets/images/regions/phong-nha-ke-bang-bac-trung-bo.jpg',
+      photoAlt: 'Cảnh quan Vườn quốc gia Phong Nha – Kẻ Bàng thuộc vùng Bắc Trung Bộ',
+      tone: 'var(--r-btb)'
+    },
+    'dhntb': {
+      photo: '../assets/images/regions/ganh-da-dia-duyen-hai-nam-trung-bo.jpg',
+      photoAlt: 'Gành Đá Đĩa thuộc vùng Duyên hải Nam Trung Bộ',
+      tone: 'var(--r-dhntb)'
+    },
     'tay-nguyen': {
-      photo: '../assets/images/regions/cay-ca-phe-trong-tren-dat-do-bazan.jpg',
-      photoAlt: 'Cây cà phê trồng trên đất đỏ bazan ở Tây Nguyên',
+      photo: '../assets/images/regions/ho-lak-tay-nguyen.jpg',
+      photoAlt: 'Hồ Lắk (Đắk Lắk) thuộc vùng Tây Nguyên',
       tone: 'var(--r-tn)'
     },
     'dbsh': {

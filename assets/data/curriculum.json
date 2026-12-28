@@ -459,6 +459,8 @@
           "status": "ready",
           "regionId": "tdmnpb",
           "mapRegionCode": "tdmnpb",
+          "photo": "../assets/images/regions/hoang-su-phi-tdmnpb.jpg",
+          "photoAlt": "Ruộng bậc thang Hoàng Su Phì thuộc Trung du và miền núi phía Bắc",
           "source": "Nguồn: SGK Địa lí 12, tr.103",
           "objectives": [
             "Trình bày được vị trí địa lí, phạm vi 9 tỉnh và đặc điểm dân cư – xã hội của vùng.",
@@ -520,6 +522,8 @@
           "status": "ready",
           "regionId": "btb",
           "mapRegionCode": "btb",
+          "photo": "../assets/images/regions/phong-nha-ke-bang-bac-trung-bo.jpg",
+          "photoAlt": "Cảnh quan Vườn quốc gia Phong Nha – Kẻ Bàng thuộc Bắc Trung Bộ",
           "source": "Nguồn: SGK Địa lí 12, tr.119",
           "objectives": [
             "Trình bày được vị trí cầu nối Bắc – Nam, phạm vi 5 tỉnh/thành và đặc điểm tự nhiên phân hoá tây – đông.",
