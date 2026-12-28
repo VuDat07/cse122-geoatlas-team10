@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tổng quan Quản trị — GeoAtlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&amp;family=Lora:ital,wght@0,600;0,700;1,600;1,700&amp;display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="ui-v2 page-student page-admin page-admin-dashboard">
+  <header class="stu-topbar" id="stu-topbar">
+    <div class="stu-topbar__inner">
+      <div class="stu-topbar__left">
+        <a class="stu-brand" href="index.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/>
+            <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/>
+            <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>
+          </svg>
+          <span>GeoAtlas</span>
+        </a>
+        <nav aria-label="Điều hướng Quản trị viên">
+          <ul class="stu-nav">
+            <li><a href="admin-dashboard.html" class="stu-nav__link is-active" aria-current="page" data-i18n="nav.overview">Tổng quan</a></li>
+            <li><a href="admin-user-management.html" class="stu-nav__link" data-i18n="nav.users">Người dùng</a></li>
+            <li><a href="admin-moderation.html" class="stu-nav__link" data-i18n="nav.moderation">Kiểm duyệt</a></li>
+            <li><a href="admin-config.html" class="stu-nav__link" data-i18n="nav.system">Hệ thống</a></li>
+            <li class="stu-dropdown">
+              <button type="button" class="stu-nav__btn" data-dropdown-toggle="admin-more-menu" aria-expanded="false">
+                <span data-i18n="nav.more">Khác</span>
+                <span class="stu-notif-count js-admin-notif-count hidden">0</span>
+                <span aria-hidden="true">▾</span>
+              </button>
+              <div id="admin-more-menu" class="stu-dropdown-menu hidden">
+                <button type="button" class="stu-dropdown-item" data-open-modal="notifications">
+                  <span data-i18n="nav.notifications">Thông báo</span>
+                  <span class="stu-notif-count js-admin-notif-count hidden">0</span>
+                </button>
+                <button type="button" class="stu-dropdown-item" data-open-modal="profile" data-i18n="nav.profile">Hồ sơ cá nhân</button>
+              </div>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="stu-topbar__right">
+        <span class="stu-role-pill" data-i18n="nav.rolePill">Quản trị viên</span>
+        <div class="stu-dropdown stu-account-wrap">
+          <button type="button" class="stu-account-btn" data-dropdown-toggle="admin-account-menu" aria-expanded="false">
+            <span class="stu-account-avatar" aria-hidden="true">Đ</span>
+            <span>Vũ Thành Đạt</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div id="admin-account-menu" class="stu-dropdown-menu stu-dropdown-menu--right hidden">
+            <button type="button" class="stu-dropdown-item" data-open-modal="profile" data-i18n="nav.profile">Hồ sơ cá nhân</button>
+            <button type="button" class="stu-dropdown-item js-admin-logout" style="color:var(--color-danger);">Đăng xuất</button>
+            <div style="padding:8px 14px 4px; border-top:1px solid var(--color-border); margin-top:6px; font-size:0.75rem; color:var(--color-muted);">
+              <span data-i18n="nav.roleLabel">Vai trò:</span> <strong data-i18n="nav.roleAdmin">Quản trị viên (Admin)</strong>
+            </div>
+          </div>
+        </div>
+        <button type="button" id="menu-toggle" class="stu-menu-toggle" aria-expanded="false" aria-controls="stu-mobile-drawer" data-i18n="nav.menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="stu-drawer-backdrop" class="stu-drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="stu-mobile-drawer" class="stu-mobile-drawer hidden" aria-label="Menu di động Quản trị viên">
+    <div class="stu-mobile-drawer__head">
+      <strong>GeoAtlas · Quản trị viên</strong>
+      <button type="button" id="stu-drawer-close" class="stu-mobile-drawer__close" aria-label="Đóng menu">×</button>
+    </div>
+    <a href="admin-dashboard.html" class="stu-nav__link is-active" data-i18n="nav.overview">Tổng quan</a>
+    <a href="admin-user-management.html" class="stu-nav__link" data-i18n="nav.users">Người dùng</a>
+    <a href="admin-moderation.html" class="stu-nav__link" data-i18n="nav.moderation">Kiểm duyệt</a>
+    <a href="admin-config.html" class="stu-nav__link" data-i18n="nav.system">Hệ thống</a>
+    <button type="button" class="stu-dropdown-item" data-open-modal="notifications">
+      <span data-i18n="nav.notifications">Thông báo</span>
+      <span class="stu-notif-count js-admin-notif-count hidden">0</span>
+    </button>
+    <button type="button" class="stu-dropdown-item" data-open-modal="profile" data-i18n="nav.profile">Hồ sơ cá nhân</button>
+    <button type="button" class="stu-dropdown-item js-admin-logout" style="color:var(--color-danger);">Đăng xuất</button>
+    <div style="margin-top:auto; padding-top:12px; border-top:1px solid var(--color-border); font-size:0.8125rem; color:var(--color-muted);">
+      <span data-i18n="nav.roleLabel">Vai trò:</span> <strong data-i18n="nav.roleAdmin">Quản trị viên (Admin)</strong>
+    </div>
+  </aside>
+
+  <main class="stu-main">
+    <div class="stu-page-head">
+      <div>
+        <p class="ui-eyebrow" data-i18n="dash.eyebrow">Quản trị hệ thống · GeoAtlas</p>
+        <h1 data-i18n="dash.title">Tổng quan quản trị hệ thống</h1>
+        <p class="stu-page-head__sub" data-i18n="dash.sub">Theo dõi tài khoản người dùng, hàng đợi kiểm duyệt học liệu và nhật ký vận hành toàn nền tảng.</p>
+      </div>
+      <div class="stu-page-head__actions">
+        <button type="button" id="btn-reload-dash" class="btn btn-secondary" data-i18n="dash.reload">Tải lại</button>
+        <button type="button" id="btn-sim-error" class="btn btn-outline" data-i18n="dash.simError">Giả lập lỗi tải</button>
+      </div>
+    </div>
+
+    <section id="dash-loading" class="hidden" aria-live="polite" aria-label="Đang tải dữ liệu">
+      <div class="stu-panel" style="margin-bottom:20px;"><div class="skeleton" style="height:72px;"></div></div>
+      <div class="grid grid-2">
+        <div class="stu-panel"><div class="skeleton" style="height:210px;"></div></div>
+        <div class="stu-panel"><div class="skeleton" style="height:210px;"></div></div>
+      </div>
+    </section>
+
+    <section id="dash-error" class="state-box is-error hidden" role="alert" style="margin-bottom:20px;">
+      <h2>Không thể tải dữ liệu thống kê</h2>
+      <p id="dash-error-msg" style="color:var(--color-muted); margin-bottom:16px;">Kết nối tới Mock API (localhost:3000) bị gián đoạn.</p>
+      <button type="button" id="btn-retry-dash" class="btn btn-primary">Thử lại</button>
+    </section>
+
+    <div id="dash-content">
+      <section class="stu-stat-strip" aria-label="Chỉ số hệ thống">
+        <div class="stu-stat-cell">
+          <div class="stu-stat-cell__label" data-i18n="dash.statUsers">Tổng người dùng</div>
+          <div id="kpi-total-users" class="stu-stat-cell__value">0</div>
+          <div id="kpi-pending-users" class="stu-stat-cell__meta">0 chờ duyệt</div>
+        </div>
+        <div class="stu-stat-cell">
+          <div class="stu-stat-cell__label" data-i18n="dash.statTS">Giáo viên / Học sinh</div>
+          <div id="kpi-teacher-student" class="stu-stat-cell__value">0 / 0</div>
+          <div id="kpi-active-sub" class="stu-stat-cell__meta">0 đang hoạt động</div>
+        </div>
+        <div class="stu-stat-cell">
+          <div class="stu-stat-cell__label" data-i18n="dash.statMod">Nội dung chờ duyệt</div>
+          <div id="kpi-pending-mod" class="stu-stat-cell__value">0 mục</div>
+          <div id="kpi-regions-sub" class="stu-stat-cell__meta">0 vùng · 0 lớp</div>
+        </div>
+        <div class="stu-stat-cell">
+          <div class="stu-stat-cell__label" data-i18n="dash.statMode">Trạng thái hệ thống</div>
+          <div id="kpi-system-mode" class="stu-stat-cell__value">Hoạt động</div>
+          <div id="kpi-academic-year" class="stu-stat-cell__meta">Năm học 2026–2027</div>
+        </div>
+      </section>
+
+      <section class="grid grid-2" style="margin-bottom:20px;">
+        <article class="stu-panel">
+          <p class="ui-eyebrow" data-i18n="dash.roleStatsEyebrow">Thống kê tài khoản</p>
+          <h2 data-i18n="dash.roleStatsTitle">Phân bố vai trò &amp; Trạng thái</h2>
+          <div id="dash-role-bars" style="margin-top:16px;"></div>
+        </article>
+
+        <article class="stu-panel">
+          <p class="ui-eyebrow" data-i18n="dash.quickEyebrow">Tác vụ quản trị</p>
+          <h2 data-i18n="dash.quickTitle">Điều hướng nhanh</h2>
+          <div style="display:flex; flex-direction:column; gap:10px; margin-top:16px;">
+            <a href="admin-user-management.html" class="btn btn-primary" style="justify-content:space-between;">
+              <span data-i18n="dash.quickUsers">Quản lý tài khoản người dùng</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="admin-moderation.html" class="btn btn-secondary" style="justify-content:space-between;">
+              <span data-i18n="dash.quickMod">Kiểm duyệt bài học, vùng &amp; câu hỏi</span>
+              <span id="quick-mod-badge" class="stu-badge stu-badge--pending">0 chờ duyệt</span>
+            </a>
+            <a href="admin-config.html" class="btn btn-outline" style="justify-content:space-between;">
+              <span data-i18n="dash.quickConfig">Cấu hình vùng, lớp &amp; tham số hệ thống</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <section class="stu-panel">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px;">
+          <div>
+            <p class="ui-eyebrow" data-i18n="dash.logsEyebrow">Giám sát vận hành</p>
+            <h2 style="margin-bottom:0;" data-i18n="dash.logsTitle">Nhật ký hoạt động gần đây</h2>
+          </div>
+          <button type="button" id="btn-clear-logs" class="btn btn-outline btn-sm" data-i18n="dash.clearLogs">Xóa nhật ký</button>
+        </div>
+        <div id="dash-logs-container"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="stu-footer">
+    <div class="stu-footer__inner">
+      <span data-i18n="footer.left">GeoAtlas · Học phần Phát triển ứng dụng Web cơ bản (CSE122) · Quản trị viên (Đạt - SV3)</span>
+      <span id="footer-api-status">Đang kiểm tra Mock API...</span>
+    </div>
+  </footer>
+
+  <div id="clear-logs-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="clear-logs-modal-title">
+    <div class="modal stu-modal" style="max-width:420px;">
+      <div class="modal-header">
+        <h2 id="clear-logs-modal-title">Xác nhận xóa nhật ký</h2>
+        <button type="button" id="btn-close-clear-logs" class="modal-close" aria-label="Đóng hộp thoại">×</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-bottom:0;">Bạn có chắc chắn muốn xóa toàn bộ nhật ký hoạt động hệ thống? Thao tác này không thể hoàn tác.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btn-cancel-clear-logs" class="btn btn-outline">Hủy</button>
+        <button type="button" id="btn-confirm-clear-logs" class="btn btn-danger">Xóa nhật ký</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/geo-store.js"></script>
+  <script src="../js/modules/admin-store.js"></script>
+  <script src="../js/modules/admin-nav.js"></script>
+  <script src="../js/modules/admin-dashboard.js"></script>
+</body>
+</html>
