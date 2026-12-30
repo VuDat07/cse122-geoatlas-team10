@@ -1,6 +1,6 @@
 /* ==========================================================================
    GeoAtlas — Dashboard Học sinh & Bài tập theo chương (Vũ Đức Lợi - 2551271177)
-   Hỗ trợ danh sách bài tập xếp theo 4 chương SGK Địa lí 12 (gồm Quiz & Tự luận),
+   Hỗ trợ danh sách bài tập xếp theo 3 chương SGK Địa lí 12 (gồm Quiz & Tự luận),
    kiểm tra hợp lệ URL, hộp thoại xác nhận trước khi nộp và đồng bộ Mock API.
    ========================================================================== */
 
@@ -24,16 +24,9 @@
     },
     {
       id: 'ch3',
-      title: 'Chương 3: Địa lí các ngành kinh tế (Bài 11 – 23)',
+      title: 'Chương 3: Địa lí các vùng kinh tế – xã hội (Bài 11 – 21)',
       quizItems: [
-        { id: 'quiz-ch3', kind: 'quiz', topic: 'dbscl', title: 'Quiz Chương 3: Nông nghiệp, công nghiệp & dịch vụ', dueDate: '2026-12-31', quizHref: 'student-quiz.html' }
-      ]
-    },
-    {
-      id: 'ch4',
-      title: 'Chương 4: Địa lí các vùng kinh tế – xã hội (Bài 24 – 34)',
-      quizItems: [
-        { id: 'quiz-ch4', kind: 'quiz', topic: 'all', title: 'Quiz tổng hợp Chương 4: Các vùng địa lí & Hoàng Sa – Trường Sa', dueDate: '2026-12-31', quizHref: 'student-quiz.html' }
+        { id: 'quiz-ch3', kind: 'quiz', topic: 'all', title: 'Quiz tổng hợp Chương 3: Các vùng địa lí & Hoàng Sa – Trường Sa', dueDate: '2026-12-31', quizHref: 'student-quiz.html' }
       ]
     }
   ];
@@ -283,11 +276,11 @@
       const keyword = normalizeText(searchInput.value);
       const quizResults = store.quizResults || [];
 
-      // Map existing essay assignments into Chapter 4 (or matching chapter)
+      // Map existing essay assignments into Chapter 3 (or matching chapter)
       const essayItems = (store.assignments || []).map(function (a) {
         return Object.assign({}, a, {
           kind: 'essay',
-          chapterId: a.chapterId || 'ch4'
+          chapterId: (a.chapterId && a.chapterId !== 'ch4') ? a.chapterId : 'ch3'
         });
       });
 

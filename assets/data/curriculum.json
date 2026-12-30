@@ -1,680 +1,519 @@
 {
-  "bookTitle": "SGK Địa lí 12 — Kết nối tri thức với cuộc sống (Tái bản lần thứ hai, 2026)",
-  "regionsDataFile": "../assets/data/regions-sgk12.json",
-  "chapters": [
-    {
-      "id": "ch1",
-      "number": 1,
-      "title": "Địa lí tự nhiên",
-      "lessonRange": "Bài 1 – 6",
-      "status": "ready",
-      "lessons": [
-        {
-          "number": 1,
-          "title": "Vị trí địa lí và phạm vi lãnh thổ",
-          "page": 5,
-          "type": "theory",
-          "status": "ready",
-          "source": "Nguồn: SGK Địa lí 12, tr.5",
-          "objectives": [
-            "Trình bày được đặc điểm vị trí địa lí, tọa độ các điểm cực và phạm vi lãnh thổ Việt Nam (vùng đất, vùng biển, vùng trời).",
-            "Phân tích được ảnh hưởng của vị trí địa lí và phạm vi lãnh thổ đến thiên nhiên, kinh tế – xã hội và quốc phòng, an ninh."
-          ],
-          "mainPoints": [
-            "Việt Nam nằm ở rìa phía đông bán đảo Đông Dương, trung tâm khu vực Đông Nam Á; phần đất liền trải từ 23°23'B (Lũng Cú, Tuyên Quang) đến 8°34'B (Đất Mũi, Cà Mau) và từ 102°09'Đ (Sín Thầu, Điện Biên) đến 109°28'Đ (Đại Lãnh, Khánh Hòa).",
-            "Nước ta tiếp giáp Trung Quốc, Lào, Cam-pu-chia trên đất liền và giáp Biển Đông rộng lớn, nằm trên tuyến hàng hải – hàng không quốc tế quan trọng giữa Ấn Độ Dương và Thái Bình Dương.",
-            "Theo Nghị quyết 202/2025/QH15 (12/6/2025), cả nước gồm 34 đơn vị hành chính cấp tỉnh (28 tỉnh, 6 thành phố); vùng đất rộng hơn 331 nghìn km² (năm 2024, tr.6), vùng biển rộng khoảng 1 triệu km² cùng hai quần đảo Hoàng Sa và Trường Sa.",
-            "Vị trí nằm trong vùng nội chí tuyến gió mùa châu Á quy định thiên nhiên mang tính chất nhiệt đới ẩm gió mùa, giàu sinh vật – khoáng sản nhưng cũng chịu nhiều thiên tai (bão, lũ, hạn hán).",
-            "Về kinh tế – xã hội và quốc phòng, vị trí địa lí tạo lợi thế giao lưu hội nhập, phát triển kinh tế biển và đồng thời đòi hỏi gắn phát triển kinh tế với bảo vệ chủ quyền lãnh thổ."
-          ],
-          "keywords": ["Vị trí địa lí", "4 điểm cực", "34 tỉnh/thành (2025)", "Vùng biển 1 triệu km²", "Nội chí tuyến gió mùa"]
-        },
-        {
-          "number": 2,
-          "title": "Thiên nhiên nhiệt đới ẩm gió mùa",
-          "page": 10,
-          "type": "theory",
-          "status": "ready",
-          "source": "Nguồn: SGK Địa lí 12, tr.10",
-          "objectives": [
-            "Trình bày được các biểu hiện của khí hậu nhiệt đới ẩm gió mùa và tác động tới địa hình, sông ngòi, đất, sinh vật.",
-            "Giải thích được ảnh hưởng hai mặt của thiên nhiên nhiệt đới ẩm gió mùa đến sản xuất và đời sống."
-          ],
-          "mainPoints": [
-            "Khí hậu có nền nhiệt cao (nhiệt độ trung bình năm trên 20°C ở hầu hết các vùng, tổng giờ nắng 1.400–3.000 giờ/năm, tr.10), lượng mưa lớn (1.500–2.000 mm/năm, vùng núi cao và sườn đón gió đạt 3.500–4.000 mm/năm) và độ ẩm không khí trên 80%.",
-            "Hoạt động gió mùa gồm gió mùa mùa đông (gió mùa Đông Bắc từ tháng 11 đến tháng 4 gây mùa đông lạnh ở miền Bắc) và gió mùa mùa hạ (gió Tây Nam gây mưa lớn trên cả nước và hiệu ứng phơn khô nóng ở ven biển miền Trung).",
-            "Địa hình chịu quá trình xâm thực mạnh ở miền đồi núi (địa hình các-xtơ, sạt lở) và bồi tụ nhanh ở các đồng bằng hạ lưu sông.",
-            "Mạng lưới sông ngòi dày đặc (2.360 con sông dài trên 10 km, tr.12), nhiều nước, giàu phù sa và có chế độ nước phân mùa rõ rệt theo mùa mưa – mùa khô.",
-            "Đất fe-ra-lit là loại đất chính ở vùng đồi núi; hệ sinh thái rừng nhiệt đới ẩm lá rộng thường xanh chiếm ưu thế; thiên nhiên thuận lợi cho nông nghiệp quanh năm nhưng gây nhiều rủi ro thiên tai và sâu bệnh."
-          ],
-          "keywords": ["Nhiệt đới ẩm gió mùa", "Gió mùa Đông Bắc", "Gió mùa Tây Nam", "Đất fe-ra-lit", "Xâm thực – bồi tụ"]
-        },
-        {
-          "number": 3,
-          "title": "Sự phân hoá đa dạng của thiên nhiên",
-          "page": 17,
-          "type": "theory",
-          "status": "ready",
-          "source": "Nguồn: SGK Địa lí 12, tr.17",
-          "objectives": [
-            "Chứng minh được sự phân hoá đa dạng của thiên nhiên Việt Nam theo chiều Bắc – Nam, Đông – Tây và theo độ cao.",
-            "Trình bày được đặc điểm nổi bật của ba miền địa lí tự nhiên và ảnh hưởng của sự phân hoá đến phát triển kinh tế – xã hội."
-          ],
-          "mainPoints": [
-            "Phân hoá Bắc – Nam với ranh giới dãy Bạch Mã: phần lãnh thổ phía Bắc (từ 16°B trở ra) có khí hậu nhiệt đới ẩm gió mùa có mùa đông lạnh, biên độ nhiệt năm lớn; phần phía Nam có khí hậu cận xích đạo gió mùa nóng quanh năm với hai mùa mưa – khô rõ rệt.",
-            "Phân hoá Đông – Tây thể hiện qua 3 dải địa hình: vùng biển và thềm lục địa nông rộng ở Bắc – Nam, đồng bằng ven biển, và vùng đồi núi phía tây có sự đối lập khí hậu giữa hai sườn dãy Trường Sơn.",
-            "Phân hoá theo độ cao tạo nên 3 đai thiên nhiên: đai nhiệt đới gió mùa (dưới 600–700 m ở miền Bắc, dưới 900–1.000 m ở miền Nam), đai cận nhiệt đới gió mùa trên núi và đai ôn đới gió mùa trên núi (trên 2.600 m, chỉ có ở Hoàng Liên Sơn).",
-            "Cả nước chia thành 3 miền tự nhiên: Miền Bắc và Đông Bắc Bắc Bộ, Miền Tây Bắc và Bắc Trung Bộ, Miền Nam Trung Bộ và Nam Bộ, mỗi miền có thế mạnh tài nguyên và hạn chế riêng.",
-            "Sự phân hoá đa dạng giúp đa dạng hoá cơ cấu cây trồng, vật nuôi và sản phẩm du lịch theo vùng, đồng thời đòi hỏi quy hoạch sản xuất phù hợp với điều kiện tự nhiên từng khu vực."
-          ],
-          "keywords": ["Phân hoá Bắc – Nam", "Phân hoá Đông – Tây", "3 đai cao", "Dãy Bạch Mã", "3 miền tự nhiên"]
-        },
-        {
-          "number": 4,
-          "title": "Thực hành: Viết báo cáo về sự phân hoá tự nhiên Việt Nam",
-          "page": 27,
-          "type": "practice",
-          "status": "ready",
-          "source": "Nguồn: SGK Địa lí 12, tr.27",
-          "objectives": [
-            "Thu thập và xử lí tài liệu về sự phân hoá tự nhiên Việt Nam.",
-            "Viết và trình bày được báo cáo ngắn về sự phân hoá của một thành phần tự nhiên."
-          ],
-          "task": "Chọn một thành phần tự nhiên (địa hình, khí hậu hoặc sinh vật), viết báo cáo theo cấu trúc 2 phần: (1) Giới thiệu chung; (2) Biểu hiện, nguyên nhân và ý nghĩa của sự phân hoá theo chiều Bắc – Nam hoặc theo độ cao địa hình."
-        },
-        {
-          "number": 5,
-          "title": "Vấn đề sử dụng hợp lí tài nguyên thiên nhiên và bảo vệ môi trường",
-          "page": 28,
-          "type": "theory",
-          "status": "ready",
-          "source": "Nguồn: SGK Địa lí 12, tr.28",
-          "objectives": [
-            "Trình bày và giải thích được thực trạng suy giảm tài nguyên đất, sinh vật, nước ở nước ta.",
-            "Chứng minh được hiện trạng ô nhiễm môi trường không khí, nước và đề xuất giải pháp bảo vệ bền vững."
-          ],
-          "mainPoints": [
-            "Tài nguyên đất: năm 2024 tổng diện tích đất tự nhiên hơn 33,1 triệu ha (84,5% đất nông nghiệp, 12,0% đất phi nông nghiệp, 3,5% đất chưa sử dụng, tr.28); đất bị thoái hoá do xói mòn, mặn hoá, phèn hoá và lạm dụng hoá chất.",
-            "Tài nguyên sinh vật: tổng diện tích rừng tăng từ 14,3 triệu ha (1943) lên 14,9 triệu ha (2024, tr.29), nhưng rừng tự nhiên giảm từ 14,3 xuống 10,1 triệu ha (rừng trồng đạt 4,8 triệu ha), đa dạng sinh học vẫn suy giảm.",
-            "Tài nguyên nước đối mặt với suy giảm và ô nhiễm nước mặt, hạ thấp mực nước ngầm và thiếu nước ngọt mùa khô (rõ nhất ở Đồng bằng sông Cửu Long).",
-            "Ô nhiễm môi trường nổi bật nhất là ô nhiễm không khí (bụi mịn ở đô thị, khí thải giao thông – công nghiệp, đốt rơm rạ) và ô nhiễm nguồn nước do nước thải sinh hoạt, khu công nghiệp, làng nghề chưa qua xử lí triệt để.",
-            "Giải pháp trọng tâm là thực thi nghiêm Luật Đất đai, Luật Đa dạng sinh học, Luật Bảo vệ môi trường; trồng bảo vệ rừng, quản lí nước theo lưu vực sông, phát triển kinh tế tuần hoàn – kinh tế xanh và nâng cao ý thức cộng đồng."
-          ],
-          "keywords": ["Thoái hoá đất", "Diện tích rừng 2024", "Tài nguyên nước", "Ô nhiễm không khí", "Kinh tế tuần hoàn"]
-        },
-        {
-          "number": 6,
-          "title": "Thực hành: Tuyên truyền sử dụng hợp lí tài nguyên thiên nhiên hoặc bảo vệ môi trường ở địa phương",
-          "page": 33,
-          "type": "practice",
-          "status": "ready",
-          "source": "Nguồn: SGK Địa lí 12, tr.33",
-          "objectives": [
-            "Vận dụng kiến thức bài học để nhận diện vấn đề tài nguyên hoặc môi trường tại địa phương.",
-            "Viết được đoạn văn ngắn tuyên truyền cộng đồng tham gia sử dụng hợp lí tài nguyên hoặc bảo vệ môi trường."
-          ],
-          "task": "Chọn 1 trong 2 chủ đề (sử dụng hợp lí một loại tài nguyên tiêu biểu hoặc bảo vệ môi trường ở địa phương), nêu rõ hiện trạng, nguyên nhân và đề xuất giải pháp thiết thực phù hợp với cộng đồng."
-        }
-      ]
-    },
-    {
-      "id": "ch2",
-      "number": 2,
-      "title": "Địa lí dân cư",
-      "lessonRange": "Bài 7 – 10",
-      "status": "ready",
-      "lessons": [
-        {
-          "number": 7,
-          "title": "Dân số Việt Nam",
-          "page": 34,
-          "type": "theory",
-          "status": "ready",
-          "source": "Nguồn: SGK Địa lí 12, tr.34",
-          "objectives": [
-            "Trình bày được quy mô, tình hình tăng dân số, cơ cấu dân số (giới tính, tuổi, dân tộc) và phân bố dân cư Việt Nam.",
-            "Phân tích được thế mạnh và hạn chế về dân số đối với phát triển kinh tế – xã hội, nêu các giải pháp dân số."
-          ],
-          "mainPoints": [
-            "Năm 2024, dân số Việt Nam đạt 101,3 triệu người (tr.34), đứng thứ 3 Đông Nam Á và thứ 16 thế giới; tỉ lệ tăng dân số giảm dần từ 1,8% (1990) xuống còn 1,03% (2024), nhưng quy mô dân số tăng thêm hằng năm vẫn lớn.",
-            "Nước ta có 54 dân tộc cùng sinh sống (dân tộc Kinh chiếm 85,3%, 53 dân tộc thiểu số chiếm 14,7%), tạo nên bản sắc văn hoá đa dạng và khối đại đoàn kết toàn dân.",
-            "Việt Nam đang ở thời kì cơ cấu dân số vàng nhưng tốc độ già hoá diễn ra nhanh (nhóm từ 65 tuổi trở lên tăng từ 6,4% năm 2009 lên 9,2% năm 2024, tr.36) kèm tình trạng mất cân bằng giới tính khi sinh.",
-            "Phân bố dân cư chưa đều: mật độ trung bình cả nước năm 2024 là 306 người/km² (tr.37); tập trung rất đông ở Đồng bằng sông Hồng (1.034 người/km²), Đông Nam Bộ (749 người/km²) và thưa ở Trung du và miền núi phía Bắc (136 người/km²).",
-            "Dân số đông tạo thị trường tiêu thụ rộng và nguồn lao động dồi dào, song gây áp lực lên việc làm, hạ tầng và môi trường; cần duy trì mức sinh thay thế, nâng cao chất lượng dân số và thích ứng già hoá."
-          ],
-          "keywords": ["101,3 triệu dân (2024)", "Cơ cấu dân số vàng", "Già hoá dân số", "54 dân tộc", "Mật độ 306 người/km²"]
-        },
-        {
-          "number": 8,
-          "title": "Lao động và việc làm",
-          "page": 39,
-          "type": "theory",
-          "status": "ready",
-          "source": "Nguồn: SGK Địa lí 12, tr.39",
-          "objectives": [
-            "Trình bày được đặc điểm nguồn lao động và tình hình sử dụng lao động theo ngành, theo thành phần kinh tế.",
-            "Phân tích được vấn đề việc làm (thất nghiệp, thiếu việc làm) và đề xuất hướng giải quyết ở nước ta."
-          ],
-          "mainPoints": [
-            "Nguồn lao động nước ta dồi dào: năm 2024 lực lượng lao động từ 15 tuổi trở lên đạt 52,9 triệu người (chiếm 52,2% tổng dân số, tr.39), tập trung nhiều ở nông thôn (hơn 32,5 triệu) so với thành thị (20,4 triệu, tr.40).",
-            "Chất lượng lao động được cải thiện nhưng còn hạn chế: tỉ lệ lao động đã qua đào tạo từ sơ cấp trở lên tăng từ 14,6% (2010) lên 28,4% (2024, tr.40); Đồng bằng sông Hồng cao nhất cả nước (39,2%).",
-            "Cơ cấu lao động theo ngành chuyển dịch tích cực (năm 2024, tr.41): Dịch vụ tăng lên 40,2%, Công nghiệp và xây dựng đạt 33,4%, Nông – lâm – thuỷ sản giảm xuống còn 26,4%.",
-            "Theo thành phần kinh tế năm 2024 (tr.41), kinh tế ngoài Nhà nước chiếm tỉ trọng lớn nhất (81,9%), khu vực có vốn đầu tư nước ngoài tăng lên 10,4%, khu vực Nhà nước giảm còn 7,7%.",
-            "Năm 2024 (tr.42), tỉ lệ thất nghiệp thành thị là 2,53% (cao hơn nông thôn 2,04%), còn thiếu việc làm ở nông thôn là 2,22% (cao hơn thành thị 1,29%); giải pháp trọng tâm là phát triển kinh tế số, đào tạo nghề và kết nối thị trường lao động."
-          ],
-          "keywords": ["52,9 triệu lao động (2024)", "Qua đào tạo 28,4%", "Chuyển dịch lao động", "Thất nghiệp – thiếu việc làm", "Đào tạo nghề"]
-        },
-        {
-          "number": 9,
-          "title": "Đô thị hoá",
-          "page": 43,
-          "type": "theory",
-          "status": "ready",
-          "source": "Nguồn: SGK Địa lí 12, tr.43",
-          "objectives": [
-            "Trình bày được lịch sử và đặc điểm quá trình đô thị hoá ở Việt Nam.",
-            "Phân tích được ảnh hưởng hai mặt (tích cực và tiêu cực) của đô thị hoá đến kinh tế – xã hội và môi trường."
-          ],
-          "mainPoints": [
-            "Đô thị đầu tiên ở nước ta là Thành Cổ Loa (thế kỉ III trước Công nguyên, tr.43); từ sau Đổi mới (1986), quá trình đô thị hoá diễn ra nhanh hơn gắn với công nghiệp hoá, hiện đại hoá.",
-            "Số dân thành thị tăng mạnh từ 10,1 triệu người (19,2% năm 1980) lên 39,0 triệu người (38,5% năm 2024, tr.43), với không gian đô thị mở rộng theo chiều rộng, chiều cao và không gian ngầm.",
-            "Mức độ đô thị hoá chênh lệch rõ giữa các vùng năm 2024 (tr.44): cao nhất là Đông Nam Bộ (62,8%, riêng TP. Hồ Chí Minh đạt 78,1%) và thấp nhất là Trung du và miền núi phía Bắc (23,9%).",
-            "Ảnh hưởng tích cực: năm 2024 các đô thị chỉ chiếm 38,4% lao động nhưng đóng góp tới 70% GDP cả nước (tr.44), nâng cao chất lượng lao động (42,4% qua đào tạo ở thành thị so với 19,7% ở nông thôn) và hiện đại hoá hạ tầng.",
-            "Ảnh hưởng tiêu cực: đô thị hoá tự phát hoặc thiếu quy hoạch gây quá tải hạ tầng, ùn tắc giao thông, ô nhiễm môi trường và áp lực về việc làm, nhà ở, an ninh xã hội."
-          ],
-          "keywords": ["Tỉ lệ đô thị 38,5% (2024)", "Đóng góp 70% GDP", "Đô thị thông minh – xanh", "Chênh lệch theo vùng", "Áp lực hạ tầng"]
-        },
-        {
-          "number": 10,
-          "title": "Thực hành: Viết báo cáo về một chủ đề dân cư ở Việt Nam",
-          "page": 46,
-          "type": "practice",
-          "status": "ready",
-          "source": "Nguồn: SGK Địa lí 12, tr.46",
-          "objectives": [
-            "Sưu tầm, chọn lọc và xử lí số liệu, tư liệu từ nguồn chính thống về dân cư Việt Nam.",
-            "Viết và trình bày được báo cáo ngắn về một trong các chủ đề: dân số, lao động – việc làm hoặc đô thị hoá."
-          ],
-          "task": "Chọn 1 trong 3 chủ đề (Chiến lược dân số Việt Nam; Ngành nghề mới tạo cơ hội việc làm; Xu hướng phát triển đô thị xanh/thông minh), lập đề cương và viết báo cáo ngắn có dẫn số liệu từ Cục Thống kê / SGK."
-        }
-      ]
-    },
-    {
-      "id": "ch3",
-      "number": 3,
-      "title": "Địa lí các ngành kinh tế",
-      "lessonRange": "Bài 11 – 23",
-      "status": "ready",
-      "lessons": [
-        {
-          "number": 11,
-          "title": "Chuyển dịch cơ cấu kinh tế",
-          "page": 47,
-          "type": "theory",
-          "status": "ready",
-          "source": "Nguồn: SGK Địa lí 12, tr.47",
-          "objectives": [
-            "Chứng minh và giải thích được sự chuyển dịch cơ cấu kinh tế Việt Nam theo ngành, theo thành phần kinh tế và theo lãnh thổ.",
-            "Nêu được ý nghĩa của chuyển dịch cơ cấu kinh tế đối với mục tiêu công nghiệp hoá, hiện đại hoá và phát triển bền vững."
-          ],
-          "mainPoints": [
-            "Chuyển dịch cơ cấu kinh tế là động lực thúc đẩy tăng trưởng nhanh, bền vững, nâng cao năng lực cạnh tranh và chủ động hội nhập kinh tế quốc tế.",
-            "Theo ngành kinh tế (2010 – 2024, tr.48): tỉ trọng Nông – lâm – thuỷ sản giảm từ 15,4% xuống 11,9%; Công nghiệp và xây dựng tăng từ 33,0% lên 37,6%; Dịch vụ giữ tỉ trọng cao nhất (42,4% năm 2024).",
-            "Nội bộ từng ngành cũng đổi mới mạnh: nông nghiệp đẩy mạnh thuỷ sản và nông nghiệp sạch; công nghiệp tăng tỉ trọng chế biến – chế tạo; dịch vụ mở rộng tài chính, logistics và du lịch.",
-            "Theo thành phần kinh tế (năm 2024, tr.49): kinh tế ngoài Nhà nước chiếm tỉ trọng lớn nhất (50,6% GDP), khu vực có vốn đầu tư nước ngoài tăng nhanh lên 20,7%, kinh tế Nhà nước đạt 20,6% và giữ vai trò chủ đạo.",
-            "Theo lãnh thổ (tr.49–50): hình thành các vùng động lực kinh tế, khu công nghệ cao, hành lang kinh tế và tổ chức 6 vùng kinh tế – xã hội theo Nghị quyết 252/2025/QH15 (10/12/2025)."
-          ],
-          "keywords": ["Chuyển dịch cơ cấu", "3 nhóm ngành GDP (2024)", "Kinh tế ngoài Nhà nước", "Vốn đầu tư FDI", "6 vùng kinh tế – xã hội"]
-        },
-        {
-          "number": 12,
-          "title": "Vấn đề phát triển ngành nông nghiệp",
-          "page": 51,
-          "type": "theory",
-          "status": "ready",
-          "source": "Nguồn: SGK Địa lí 12, tr.51",
-          "objectives": [
-            "Phân tích được các thế mạnh và hạn chế về tự nhiên, kinh tế – xã hội đối với sản xuất nông nghiệp Việt Nam.",
-            "Trình bày được tình hình phát triển, phân bố ngành trồng trọt và chăn nuôi cùng xu hướng nông nghiệp xanh, công nghệ cao."
-          ],
-          "mainPoints": [
-            "Nông nghiệp có lợi thế về quỹ đất đa dạng (đất phù sa trồng lúa – hoa màu, đất fe-ra-lit và bazan trồng cây công nghiệp – cây ăn quả), khí hậu nhiệt đới ẩm gió mùa phân hoá và mạng lưới sông ngòi dồi dào.",
-            "Khó khăn chính là thiên tai (bão, lũ, hạn mặn), biến đổi khí hậu, dịch bệnh cây trồng vật nuôi và quy mô sản xuất nông hộ còn nhỏ lẻ ở một số nơi.",
-            "Trồng trọt giữ tỉ trọng chủ đạo với lúa gạo tập trung ở Đồng bằng sông Cửu Long và Đồng bằng sông Hồng; cây công nghiệp lâu năm (cà phê, cao su, hồ tiêu, chè) và cây ăn quả phát triển thành các vùng chuyên canh hàng hoá.",
-            "Chăn nuôi (lợn, gia cầm, trâu, bò sữa) đang tăng tỉ trọng trong cơ cấu giá trị nông nghiệp, chuyển mạnh sang mô hình trang trại tập trung, an toàn sinh học.",
-            "Xu hướng hiện nay là ứng dụng công nghệ cao, chuyển đổi số, truy xuất nguồn gốc và phát triển nông nghiệp tuần hoàn gắn với xuất khẩu nông sản."
-          ],
-          "keywords": ["Đất phù sa – fe-ra-lit", "Cây lương thực", "Cây công nghiệp lâu năm", "Chăn nuôi trang trại", "Nông nghiệp công nghệ cao"]
-        },
-        {
-          "number": 13,
-          "title": "Vấn đề phát triển ngành lâm nghiệp và thuỷ sản",
-          "page": 59,
-          "type": "theory",
-          "status": "ready",
-          "source": "Nguồn: SGK Địa lí 12, tr.59",
-          "objectives": [
-            "Trình bày được tình hình phát triển, phân bố của ngành lâm nghiệp (lâm sinh, khai thác – chế biến gỗ) và ngành thuỷ sản.",
-            "Phân tích được điều kiện phát triển và định hướng khai thác bền vững tài nguyên rừng và biển."
-          ],
-          "mainPoints": [
-            "Lâm nghiệp giữ vai trò cung cấp gỗ, lâm sản ngoài gỗ và bảo vệ sinh thái: năm 2024 diện tích rừng trồng mới đạt 304,3 nghìn ha và sản lượng gỗ khai thác đạt 23,6 triệu m³ (tr.60), tập trung mạnh ở Bắc Trung Bộ, Trung du và miền núi phía Bắc.",
-            "Việt Nam đẩy mạnh đóng cửa rừng tự nhiên, bảo vệ rừng phòng hộ – đặc dụng và phát triển rừng trồng kinh tế có chứng chỉ bền vững phục vụ chế biến đồ gỗ xuất khẩu.",
-            "Thuỷ sản có điều kiện tự nhiên thuận lợi với đường bờ biển dài 3.260 km, 4 ngư trường trọng điểm cùng hệ thống sông rạch, đầm phá, bãi triều rộng lớn.",
-            "Tổng sản lượng thuỷ sản tăng mạnh từ 5,2 triệu tấn (2010) lên 9,6 triệu tấn (2024, tr.62), trong đó nuôi trồng đạt 5,7 triệu tấn (chiếm gần 60%, tăng nhanh hơn khai thác 3,9 triệu tấn).",
-            "Đồng bằng sông Cửu Long dẫn đầu cả nước về nuôi trồng thuỷ sản (tôm, cá tra); ngành đang chuyển mạnh sang đánh bắt xa bờ, chống khai thác bất hợp pháp (IUU) và chế biến sâu."
-          ],
-          "keywords": ["Rừng trồng 304,3 nghìn ha (2024)", "Gỗ khai thác 23,6 triệu m³", "Thuỷ sản 9,6 triệu tấn (2024)", "Nuôi trồng vượt khai thác", "4 ngư trường trọng điểm"]
-        },
-        {
-          "number": 14,
-          "title": "Tổ chức lãnh thổ nông nghiệp",
-          "page": 66,
-          "type": "theory",
-          "status": "ready",
-          "source": "Nguồn: SGK Địa lí 12, tr.66",
-          "objectives": [
-            "Phân biệt được vai trò và đặc điểm của 3 hình thức tổ chức lãnh thổ nông nghiệp: trang trại, vùng chuyên canh và vùng nông nghiệp.",
-            "Nêu được định hướng phát triển các hình thức tổ chức lãnh thổ nông nghiệp theo hướng hiện đại, liên kết chuỗi giá trị."
-          ],
-          "mainPoints": [
-            "Trang trại là hình thức sản xuất hàng hoá tập trung, ứng dụng kĩ thuật mới; năm 2024 cả nước có 22.976 trang trại (tr.66), nhiều nhất là trang trại chăn nuôi (16.416), phân bố dày đặc ở Đồng bằng sông Hồng, Đồng bằng sông Cửu Long và Đông Nam Bộ.",
-            "Vùng chuyên canh là vùng tập trung sản xuất một hoặc một vài loại nông sản chủ lực gắn với công nghiệp chế biến (như chuyên canh lúa – thuỷ sản ĐBSCL, cà phê – hồ tiêu ở Nam Trung Bộ và Tây Nguyên, chè ở TD&MNPB).",
-            "Vùng nông nghiệp là hình thức tổ chức lãnh thổ cấp cao nhất (6 vùng tương ứng các vùng kinh tế – xã hội) nhằm khai thác hợp lí thế mạnh sinh thái của từng vùng lớn.",
-            "Các hình thức tổ chức lãnh thổ giúp nâng cao năng suất lao động, chuẩn hoá chất lượng nông sản, giảm chi phí logistics và hình thành liên kết chặt giữa nông dân – hợp tác xã – doanh nghiệp."
-          ],
-          "keywords": ["22.976 trang trại (2024)", "Vùng chuyên canh", "Vùng nông nghiệp", "Liên kết chuỗi giá trị", "Sản xuất hàng hoá"]
-        },
-        {
-          "number": 15,
-          "title": "Thực hành: Tìm hiểu vai trò, tình hình phát triển và chuyển dịch cơ cấu ngành nông nghiệp, lâm nghiệp và thuỷ sản",
-          "page": 69,
-          "type": "practice",
-          "status": "ready",
-          "source": "Nguồn: SGK Địa lí 12, tr.69",
-          "objectives": [
-            "Xử lí bảng số liệu giá trị sản xuất nông, lâm nghiệp và thuỷ sản giai đoạn 2010 – 2024.",
-            "Vẽ được biểu đồ thích hợp và nhận xét, giải thích xu hướng chuyển dịch cơ cấu ngành."
-          ],
-          "task": "Dựa vào bảng số liệu giá trị sản xuất năm 2010, 2015, 2020, 2024 (SGK tr.69), tính tỉ trọng và vẽ biểu đồ thể hiện cơ cấu giá trị sản xuất nông nghiệp, lâm nghiệp, thuỷ sản; nhận xét xu hướng tăng tỉ trọng thuỷ sản và vai trò của ngành trong nền kinh tế."
-        },
-        {
-          "number": 16,
-          "title": "Chuyển dịch cơ cấu ngành công nghiệp",
-          "page": 70,
-          "type": "theory",
-          "status": "ready",
-          "source": "Nguồn: SGK Địa lí 12, tr.70",
-          "objectives": [
-            "Trình bày và giải thích được sự chuyển dịch cơ cấu công nghiệp theo ngành, theo thành phần kinh tế và theo lãnh thổ.",
-            "Hiểu xu hướng phát triển công nghiệp xanh, công nghệ cao và tham gia sâu chuỗi giá trị toàn cầu."
-          ],
-          "mainPoints": [
-            "Theo ngành (2010 – 2024, tr.70): công nghiệp chế biến, chế tạo tăng mạnh tỉ trọng từ 82,0% lên 87,4% (trở thành động lực tăng trưởng chính); công nghiệp khai khoáng giảm từ 10,7% xuống còn 4,4%.",
-            "Trong nội bộ ngành, Việt Nam ưu tiên phát triển sản phẩm có hàm lượng công nghệ và giá trị gia tăng cao (điện tử, bán dẫn, năng lượng tái tạo) và giảm dần gia công giản đơn, gây ô nhiễm.",
-            "Theo thành phần kinh tế (2010 – 2024, tr.71): khu vực có vốn đầu tư nước ngoài (FDI) tăng tỉ trọng từ 41,7% lên 59,0%, khu vực ngoài Nhà nước đạt 32,7%, khu vực Nhà nước giảm còn 8,3% (tập trung vào các ngành then chốt).",
-            "Theo lãnh thổ (tr.72–73): mức độ tập trung công nghiệp cao nhất ở Đông Nam Bộ và Đồng bằng sông Hồng (chiếm tỉ trọng giá trị sản xuất áp đảo), đồng thời đang mở rộng sang Bắc Trung Bộ và duyên hải miền Trung."
-          ],
-          "keywords": ["Chế biến, chế tạo 87,4% (2024)", "Khai khoáng giảm 4,4%", "Khu vực FDI 59,0%", "Đông Nam Bộ – ĐBSH", "Công nghiệp xanh"]
-        },
-        {
-          "number": 17,
-          "title": "Một số ngành công nghiệp",
-          "page": 74,
-          "type": "theory",
-          "status": "ready",
-          "source": "Nguồn: SGK Địa lí 12, tr.74",
-          "objectives": [
-            "Trình bày được tình hình phát triển và phân bố một số ngành công nghiệp chủ yếu: khai khoáng, điện lực, điện tử – tin học, thực phẩm, dệt may – giày dép.",
-            "Giải thích được mối liên hệ giữa phân bố công nghiệp với nguồn tài nguyên, lao động và thị trường."
-          ],
-          "mainPoints": [
-            "Công nghiệp khai khoáng (2024, tr.74–75): sản lượng than sạch đạt 45,4 triệu tấn (tập trung chủ yếu ở Quảng Ninh); dầu thô 10,0 triệu tấn và khí tự nhiên 6,5 tỉ m³ khai thác ở thềm lục địa phía nam (Bạch Hổ, Rồng, Lan Tây...).",
-            "Công nghiệp sản xuất điện (2024, tr.75–76): sản lượng điện đạt 294,4 tỉ kWh (tăng gấp hơn 3 lần so với 91,7 tỉ kWh năm 2010); cơ cấu đa dạng gồm nhiệt điện, thuỷ điện (Sơn La, Hoà Bình, Lai Châu) và năng lượng tái tạo (điện mặt trời, điện gió tăng nhanh).",
-            "Công nghiệp sản xuất sản phẩm điện tử, máy vi tính là ngành mũi nhọn có tốc độ tăng trưởng nhanh và kim ngạch xuất khẩu lớn, phân bố tập trung ở Bắc Ninh, Hà Nội, Thái Nguyên, Hải Phòng, TP. Hồ Chí Minh.",
-            "Công nghiệp chế biến thực phẩm và sản xuất đồ uống dựa trên nguồn nguyên liệu nông – thuỷ sản phong phú và thị trường nội địa rộng, phân bố rộng khắp cả nước.",
-            "Công nghiệp dệt, may và sản xuất giày, dép tận dụng nguồn lao động dồi dào, giữ vị trí xuất khẩu hàng đầu, tập trung ở TP. Hồ Chí Minh, Đồng Nai, Hà Nội, Hải Phòng, Hưng Yên, Đà Nẵng."
-          ],
-          "keywords": ["Than sạch 45,4 triệu tấn (2024)", "Điện 294,4 tỉ kWh (2024)", "Năng lượng tái tạo", "Điện tử – tin học", "Dệt may – thực phẩm"]
-        },
-        {
-          "number": 18,
-          "title": "Một số hình thức tổ chức lãnh thổ công nghiệp",
-          "page": 83,
-          "type": "theory",
-          "status": "ready",
-          "source": "Nguồn: SGK Địa lí 12, tr.83",
-          "objectives": [
-            "Trình bày được khái niệm, vai trò và phân bố của khu công nghiệp, khu công nghệ cao và trung tâm công nghiệp ở Việt Nam.",
-            "Nêu được định hướng phát triển khu công nghiệp sinh thái gắn với bảo vệ môi trường."
-          ],
-          "mainPoints": [
-            "Khu công nghiệp có ranh giới xác định, hạ tầng dùng chung, thu hút mạnh vốn trong và ngoài nước; năm 2024 cả nước có 431 khu công nghiệp (302 khu đã đi vào hoạt động, tr.83), nhiều nhất ở Đông Nam Bộ và Đồng bằng sông Hồng.",
-            "Khu công nghệ cao tập trung nghiên cứu, ươm tạo và sản xuất sản phẩm công nghệ cao; đến năm 2024 nước ta có 4 khu công nghệ cao (Hoà Lạc – Hà Nội, TP. Hồ Chí Minh, Đà Nẵng và Khu công nghệ cao công nghệ sinh học Đồng Nai, tr.84).",
-            "Trung tâm công nghiệp gắn với các đô thị lớn, có nhiều ngành sản xuất kết hợp và hạt nhân động lực; nổi bật là các trung tâm rất lớn như TP. Hồ Chí Minh, Hà Nội, Hải Phòng, Bắc Ninh, Đồng Nai, Đà Nẵng.",
-            "Xu hướng hiện nay là chuyển đổi khu công nghiệp truyền thống sang khu công nghiệp sinh thái, tiết kiệm năng lượng và sử dụng chung hạ tầng xử lí chất thải."
-          ],
-          "keywords": ["431 khu công nghiệp (2024)", "4 khu công nghệ cao", "Trung tâm công nghiệp", "KCN sinh thái", "Thu hút đầu tư"]
-        },
-        {
-          "number": 19,
-          "title": "Thực hành: Vẽ biểu đồ, nhận xét và giải thích tình hình phát triển ngành công nghiệp",
-          "page": 86,
-          "type": "practice",
-          "status": "ready",
-          "source": "Nguồn: SGK Địa lí 12, tr.86",
-          "objectives": [
-            "Xử lí số liệu sản lượng điện phát ra và cơ cấu nguồn điện Việt Nam giai đoạn 2010 – 2024.",
-            "Vẽ được biểu đồ phù hợp, nhận xét và giải thích xu hướng tăng trưởng ngành điện lực."
-          ],
-          "task": "Dựa vào bảng số liệu sản lượng điện (91,7 tỉ kWh năm 2010 lên 294,4 tỉ kWh năm 2024) và cơ cấu nguồn điện (SGK tr.86), vẽ biểu đồ thích hợp, nhận xét tốc độ tăng trưởng và giải thích vai trò ngày càng lớn của năng lượng tái tạo."
-        },
-        {
-          "number": 20,
-          "title": "Vai trò, các nhân tố ảnh hưởng đến sự phát triển và phân bố các ngành dịch vụ",
-          "page": 87,
-          "type": "theory",
-          "status": "ready",
-          "source": "Nguồn: SGK Địa lí 12, tr.87",
-          "objectives": [
-            "Trình bày được vai trò của khu vực dịch vụ trong nền kinh tế và đời sống xã hội.",
-            "Phân tích được các nhóm nhân tố kinh tế – xã hội và tự nhiên ảnh hưởng đến sự phát triển và phân bố dịch vụ."
-          ],
-          "mainPoints": [
-            "Dịch vụ đóng góp tỉ trọng lớn nhất trong GDP (42,4% năm 2024, tr.87), thúc đẩy lưu thông hàng hoá, hỗ trợ nông nghiệp – công nghiệp, tạo nhiều việc làm và nâng cao chất lượng sống.",
-            "Trình độ phát triển kinh tế và năng suất lao động xã hội quyết định quy mô, tính hiện đại và cơ cấu các ngành dịch vụ.",
-            "Quy mô, cơ cấu dân số và mức thu nhập (dân số trên 101 triệu người năm 2024, sức mua tăng nhanh) là nhân tố trực tiếp thúc đẩy thương mại, giáo dục, y tế và du lịch.",
-            "Hệ thống đô thị, kết cấu hạ tầng giao thông – công nghệ thông tin và chính sách hội nhập tạo điều kiện hình thành các trung tâm dịch vụ lớn (Hà Nội, TP. Hồ Chí Minh, Đà Nẵng).",
-            "Vị trí địa lí và tài nguyên thiên nhiên (bãi biển, di sản, sông ngòi, khí hậu) ảnh hưởng trực tiếp đến phân bố du lịch và giao thông vận tải."
-          ],
-          "keywords": ["Đóng góp 42,4% GDP (2024)", "Sức mua thị trường", "Hạ tầng & chuyển đổi số", "Trung tâm dịch vụ", "Tài nguyên du lịch"]
-        },
-        {
-          "number": 21,
-          "title": "Giao thông vận tải và bưu chính viễn thông",
-          "page": 90,
-          "type": "theory",
-          "status": "ready",
-          "source": "Nguồn: SGK Địa lí 12, tr.90",
-          "objectives": [
-            "Trình bày được sự phát triển và phân bố của 5 loại hình giao thông vận tải (đường bộ, đường sắt, đường thuỷ nội địa, đường biển, đường hàng không).",
-            "Nêu được những bước tiến nhanh của ngành bưu chính và viễn thông gắn với chuyển đổi số."
-          ],
-          "mainPoints": [
-            "Giao thông vận tải tăng trưởng mạnh giai đoạn 2010 – 2024 (tr.90): khối lượng vận chuyển hành khách tăng lên 5.059,8 triệu lượt và hàng hoá đạt 2.687,5 triệu tấn (2024), trong đó đường bộ chiếm tỉ trọng lớn nhất.",
-            "Đường ô tô có mạng lưới dày đặc với trục xương sống Quốc lộ 1, đường Hồ Chí Minh và hệ thống cao tốc Bắc – Nam đang mở rộng; đường sắt dài hơn 3.300 km (tr.92) với tuyến Bắc – Nam (Thống Nhất) là trục chính.",
-            "Đường thuỷ nội địa phát triển mạnh ở hệ thống sông Hồng – Thái Bình và sông Cửu Long; đường biển giữ vai trò chủ lực trong xuất nhập khẩu với các cảng lớn (Hải Phòng, TP. Hồ Chí Minh, Đà Nẵng, Quy Nhơn, Vũng Tàu).",
-            "Đường hàng không phát triển nhanh với 22 cảng hàng không (11 cảng quốc tế năm 2024, tr.93), hai đầu mối lớn nhất là Nội Bài (Hà Nội) và Tân Sơn Nhất (TP. Hồ Chí Minh).",
-            "Bưu chính và viễn thông hiện đại hoá mạnh: năm 2024 doanh thu dịch vụ bưu chính đạt 69,4 nghìn tỉ đồng, viễn thông đạt 359,0 nghìn tỉ đồng (tr.94–95), mạng 4G/5G và Internet băng rộng phủ khắp cả nước."
-          ],
-          "keywords": ["5 loại hình giao thông", "22 cảng hàng không (2024)", "Cảng biển xuất nhập khẩu", "Viễn thông 359 nghìn tỉ đồng", "Chuyển đổi số"]
-        },
-        {
-          "number": 22,
-          "title": "Thương mại và du lịch",
-          "page": 96,
-          "type": "theory",
-          "status": "ready",
-          "source": "Nguồn: SGK Địa lí 12, tr.96",
-          "objectives": [
-            "Trình bày được tình hình phát triển và phân bố ngành nội thương, ngoại thương và du lịch Việt Nam.",
-            "Phân biệt được khu du lịch và điểm du lịch, nêu mối quan hệ giữa du lịch với phát triển bền vững."
-          ],
-          "mainPoints": [
-            "Nội thương phát triển sôi động: tổng mức bán lẻ hàng hoá và doanh thu dịch vụ tiêu dùng tăng từ 1.677,3 nghìn tỉ đồng (2010) lên 6.447,4 nghìn tỉ đồng (2024, tr.96); thương mại điện tử tăng trưởng nhanh, tập trung lớn nhất ở Hà Nội và TP. Hồ Chí Minh.",
-            "Ngoại thương tăng mạnh và xuất siêu: năm 2024 tổng trị giá xuất nhập khẩu đạt 786,9 tỉ USD (xuất khẩu 405,9 tỉ USD, nhập khẩu 381,0 tỉ USD, xuất siêu 24,9 tỉ USD, tr.97); mặt hàng chủ lực là điện tử, dệt may, giày dép, nông – thuỷ sản.",
-            "Du lịch là ngành kinh tế mũi nhọn, phục hồi và tăng trưởng mạnh: năm 2024 khách du lịch do cơ sở lữ hành phục vụ đạt 33,6 triệu lượt (23,0 triệu trong nước, 10,7 triệu quốc tế) và doanh thu đạt 79,0 nghìn tỉ đồng (tr.98).",
-            "Lãnh thổ du lịch phân hoá thành các khu du lịch (quy mô lớn, đến năm 2024 có 9 khu du lịch quốc gia được công nhận như Sa Pa, Mộc Châu, Hạ Long – Trà Cổ, Hồ Tuyền Lâm, Côn Đảo..., tr.99) và các điểm du lịch (quy mô nhỏ hơn như Pác Bó, Ngũ Hành Sơn, Cát Tiên).",
-            "Du lịch và phát triển bền vững gắn bó chặt chẽ: du lịch xanh giúp bảo tồn di sản, giữ gìn môi trường sinh thái và nâng cao sinh kế cộng đồng địa phương."
-          ],
-          "keywords": ["Bán lẻ 6.447,4 nghìn tỉ (2024)", "Xuất siêu 24,9 tỉ USD (2024)", "Du lịch 33,6 triệu lượt", "Khu – điểm du lịch", "Du lịch bền vững"]
-        },
-        {
-          "number": 23,
-          "title": "Thực hành: Tìm hiểu sự phát triển một số ngành dịch vụ",
-          "page": 102,
-          "type": "practice",
-          "status": "ready",
-          "source": "Nguồn: SGK Địa lí 12, tr.102",
-          "objectives": [
-            "Tìm hiểu thực tế một hoạt động thương mại hoặc sản phẩm du lịch tiêu biểu của địa phương.",
-            "Viết được đoạn văn ngắn giới thiệu, quảng bá dịch vụ địa phương rõ ràng, hấp dẫn."
-          ],
-          "task": "Chọn 1 trong 2 nội dung (hoạt động thương mại địa phương như chợ truyền thống/trung tâm thương mại, hoặc sản phẩm du lịch đặc sắc của địa phương), viết đoạn văn ngắn nêu tên, điều kiện phát triển, tình hình hiện nay và hướng phát triển."
-        }
-      ]
-    },
-    {
-      "id": "ch4",
-      "number": 4,
-      "title": "Địa lí các vùng kinh tế - xã hội",
-      "lessonRange": "Bài 24 – 34",
-      "status": "ready",
-      "lessons": [
-        {
-          "number": 24,
-          "title": "Khai thác thế mạnh ở Trung du và miền núi phía Bắc",
-          "page": 103,
-          "type": "theory",
-          "status": "ready",
-          "regionId": "tdmnpb",
-          "mapRegionCode": "tdmnpb",
-          "photo": "../assets/images/regions/hoang-su-phi-tdmnpb.jpg",
-          "photoAlt": "Ruộng bậc thang Hoàng Su Phì thuộc Trung du và miền núi phía Bắc",
-          "source": "Nguồn: SGK Địa lí 12, tr.103",
-          "objectives": [
-            "Trình bày được vị trí địa lí, phạm vi 9 tỉnh và đặc điểm dân cư – xã hội của vùng.",
-            "Phân tích được các thế mạnh tự nhiên nổi bật: khoáng sản, thuỷ điện, cây công nghiệp cận nhiệt và chăn nuôi gia súc lớn.",
-            "Hiểu định hướng phát triển kinh tế – xã hội gắn với bảo vệ môi trường và quốc phòng, an ninh biên giới."
-          ],
-          "mainPoints": [
-            "Là vùng duy nhất ở nước ta không giáp biển, tiếp giáp Trung Quốc và Lào, có vị trí chiến lược về quốc phòng và giao thương cửa khẩu.",
-            "Địa hình chủ yếu là đồi núi với hai tiểu vùng rõ rệt: Đông Bắc (núi trung bình, núi thấp, cánh cung) và Tây Bắc (núi cao hiểm trở như dãy Hoàng Liên Sơn).",
-            "Khí hậu nhiệt đới ẩm gió mùa có mùa đông lạnh sâu và phân hoá theo độ cao, thuận lợi trồng chè, cây ăn quả, dược liệu cận nhiệt và ôn đới.",
-            "Giàu tài nguyên khoáng sản (a-pa-tít ở Lào Cai, sắt, thiếc, chì, kẽm...) và có trữ năng thuỷ điện lớn nhất cả nước trên hệ thống sông Hồng – sông Đà (Sơn La, Hoà Bình, Lai Châu).",
-            "Năm 2024, vùng có diện tích khoảng 92.500 km², dân số 12,6 triệu người (12,4% cả nước), mật độ 136 người/km² và tỉ lệ dân thành thị 23,9% — thấp nhất cả nước."
-          ],
-          "keywords": ["Không giáp biển", "Thuỷ điện sông Đà", "Cây cận nhiệt", "Khoáng sản", "Đông Bắc – Tây Bắc"]
-        },
-        {
-          "number": 25,
-          "title": "Phát triển kinh tế – xã hội ở Đồng bằng sông Hồng",
-          "page": 110,
-          "type": "theory",
-          "status": "ready",
-          "regionId": "dbsh",
-          "mapRegionCode": "dbsh",
-          "photo": "../assets/images/regions/dong-bang-bac-bo-1536x102420250313101227.jpg",
-          "photoAlt": "Quang cảnh vùng Đồng bằng sông Hồng",
-          "source": "Nguồn: SGK Địa lí 12, tr.110",
-          "objectives": [
-            "Trình bày được vị trí địa lí, phạm vi 6 tỉnh/thành và đặc điểm dân cư đông đúc của Đồng bằng sông Hồng.",
-            "Phân tích được các thế mạnh tự nhiên – kinh tế (đất phù sa, nguồn lao động trình độ cao, hạ tầng, kinh tế biển) và hạn chế của vùng.",
-            "Nêu được định hướng chuyển dịch cơ cấu kinh tế theo hướng hiện đại, công nghiệp công nghệ cao và dịch vụ."
-          ],
-          "mainPoints": [
-            "Gồm 6 đơn vị cấp tỉnh (Hà Nội, Hải Phòng, Hưng Yên, Ninh Bình, Bắc Ninh, Quảng Ninh), tiếp giáp Trung Quốc, vịnh Bắc Bộ và là cửa ngõ giao thương lớn phía Bắc.",
-            "Địa hình chủ yếu là đồng bằng châu thổ phù sa màu mỡ, kết hợp đồi núi phía bắc và dải ven biển, hải đảo (Quảng Ninh, Hải Phòng) thuận lợi phát triển cảng biển và du lịch.",
-            "Khí hậu nhiệt đới ẩm gió mùa có mùa đông lạnh giúp cơ cấu cây trồng đa dạng, phát triển vụ đông với rau quả cận nhiệt và ôn đới.",
-            "Năm 2024, dân số đạt 24,75 triệu người (24,4% cả nước) trên diện tích 23.940 km², mật độ 1.034 người/km² và tỉ lệ tăng 1,77% — đều cao nhất cả nước.",
-            "Tập trung lực lượng lao động có trình độ chuyên môn cao, kết cấu hạ tầng đồng bộ, giữ vai trò đầu tàu công nghiệp, thương mại, tài chính và dịch vụ của phía Bắc."
-          ],
-          "keywords": ["Châu thổ sông Hồng", "Mật độ cao nhất", "Vụ đông", "Cảng biển Hải Phòng", "Chuyển dịch cơ cấu"]
-        },
-        {
-          "number": 26,
-          "title": "Thực hành: Tìm hiểu vấn đề phát triển kinh tế biển ở Đồng bằng sông Hồng",
-          "page": 118,
-          "type": "practice",
-          "status": "ready",
-          "source": "Nguồn: SGK Địa lí 12, tr.118",
-          "objectives": [
-            "Thu thập và xử lí tư liệu về điều kiện phát triển kinh tế biển ở Đồng bằng sông Hồng.",
-            "Trình bày được thực trạng và định hướng phát triển các ngành kinh tế biển (giao thông biển, du lịch biển, thuỷ sản)."
-          ],
-          "task": "Tìm hiểu và viết báo cáo ngắn về tiềm năng, tình hình phát triển các ngành kinh tế biển (cảng biển Hải Phòng, du lịch vịnh Hạ Long – Cát Bà, khai thác và nuôi trồng thuỷ sản) gắn với bảo vệ môi trường biển ở Đồng bằng sông Hồng."
-        },
-        {
-          "number": 27,
-          "title": "Phát triển kinh tế – xã hội ở Bắc Trung Bộ",
-          "page": 119,
-          "type": "theory",
-          "status": "ready",
-          "regionId": "btb",
-          "mapRegionCode": "btb",
-          "photo": "../assets/images/regions/phong-nha-ke-bang-bac-trung-bo.jpg",
-          "photoAlt": "Cảnh quan Vườn quốc gia Phong Nha – Kẻ Bàng thuộc Bắc Trung Bộ",
-          "source": "Nguồn: SGK Địa lí 12, tr.119",
-          "objectives": [
-            "Trình bày được vị trí cầu nối Bắc – Nam, phạm vi 5 tỉnh/thành và đặc điểm tự nhiên phân hoá tây – đông.",
-            "Phân tích được cơ cấu nông – lâm – ngư nghiệp liên hoàn theo lãnh thổ và các thế mạnh công nghiệp, du lịch của vùng.",
-            "Nhận diện được thách thức từ thiên tai (bão, lũ, gió Tây khô nóng) và yêu cầu thích ứng."
-          ],
-          "mainPoints": [
-            "Gồm 5 tỉnh/thành (Thanh Hóa, Nghệ An, Hà Tĩnh, Quảng Trị, Huế), kéo dài hẹp ngang, giáp Lào ở phía tây và Biển Đông ở phía đông cùng các đảo Hòn Mê, Hòn Ngư, Cồn Cỏ.",
-            "Địa hình phân hoá rõ từ tây sang đông (đồi núi – gò đồi – đồng bằng ven biển – biển, đảo), tạo cơ sở hình thành cơ cấu nông – lâm – ngư nghiệp kết hợp.",
-            "Khí hậu nhiệt đới ẩm gió mùa có mùa đông lạnh giảm dần về phía nam, chịu tác động mạnh của gió phơn Tây Nam khô nóng và bão lũ cuối hạ – thu.",
-            "Tài nguyên khoáng sản nổi bật (đá vôi, sắt, thiếc, crôm, ti-tan...) và di sản văn hoá – thiên nhiên phong phú (Phong Nha – Kẻ Bàng, Cố đô Huế) thúc đẩy công nghiệp vật liệu và du lịch.",
-            "Năm 2024, diện tích khoảng 51.200 km², dân số 11,3 triệu người (11,2% cả nước), mật độ 221 người/km² và tỉ lệ dân thành thị 26,1%."
-          ],
-          "keywords": ["Phân hoá tây – đông", "Nông – lâm – ngư", "Gió Tây khô nóng", "Cầu nối Bắc – Nam", "Di sản miền Trung"]
-        },
-        {
-          "number": 28,
-          "title": "Phát triển kinh tế – xã hội ở Duyên hải Nam Trung Bộ và Tây Nguyên (Nam Trung Bộ)",
-          "page": 129,
-          "type": "theory",
-          "status": "ready",
-          "regionId": "nuntb_tn",
-          "mapRegionCode": "dhntb",
-          "photo": "../assets/images/regions/cay-ca-phe-trong-tren-dat-do-bazan.jpg",
-          "photoAlt": "Cây cà phê trồng trên đất đỏ bazan thuộc vùng Duyên hải Nam Trung Bộ và Tây Nguyên",
-          "source": "Nguồn: SGK Địa lí 12, tr.129",
-          "objectives": [
-            "Trình bày được vị trí địa lí, phạm vi 6 tỉnh/thành sau sáp nhập 2025 (gộp Duyên hải Nam Trung Bộ và Tây Nguyên thành một vùng).",
-            "Phân tích được thế mạnh kết hợp giữa cao nguyên đất đỏ bazan (cây công nghiệp lâu năm, bô-xít, thuỷ điện) và dải ven biển (cảng nước sâu, du lịch biển, điện gió/mặt trời).",
-            "Hiểu vai trò đặc biệt của vùng và các đặc khu biển đảo đối với kinh tế biển và quốc phòng, an ninh."
-          ],
-          "mainPoints": [
-            "Theo SGK 2026, vùng gộp 6 tỉnh/thành (Đà Nẵng, Quảng Ngãi, Gia Lai, Đắk Lắk, Khánh Hòa, Lâm Đồng) với diện tích 99.200 km² — lớn nhất cả nước.",
-            "Bao gồm cả không gian cao nguyên bazan rộng lớn phía tây và dải ven biển nhiều vũng vịnh nước sâu phía đông cùng các đặc khu Lý Sơn, Hoàng Sa (Đà Nẵng), Trường Sa (Khánh Hòa), Phú Quý (Lâm Đồng).",
-            "Khí hậu cận xích đạo gió mùa phân hoá giữa cao nguyên mát mẻ và ven biển nhiều nắng gió, thuận lợi phát triển cây công nghiệp lâu năm (cà phê, hồ tiêu, cao su) và năng lượng tái tạo.",
-            "Năm 2024, dân số đạt 15,9 triệu người (15,7% cả nước), mật độ 160 người/km², tỉ lệ dân thành thị 37,1% với bản sắc văn hoá đa dân tộc phong phú.",
-            "Phát triển kinh tế tổng hợp gắn kết cao nguyên – duyên hải: nông nghiệp hàng hoá, công nghiệp chế biến & năng lượng, kinh tế biển, cảng nước sâu và du lịch biển – sinh thái."
-          ],
-          "keywords": ["Vùng gộp 6 tỉnh", "Đất đỏ bazan", "Kinh tế biển", "Năng lượng tái tạo", "Hoàng Sa – Trường Sa"]
-        },
-        {
-          "number": 29,
-          "title": "Thực hành: Phân tích ý nghĩa của phát triển kinh tế – xã hội đối với quốc phòng, an ninh ở Duyên hải Nam Trung Bộ và Tây Nguyên (Nam Trung Bộ)",
-          "page": 141,
-          "type": "practice",
-          "status": "ready",
-          "source": "Nguồn: SGK Địa lí 12, tr.141",
-          "objectives": [
-            "Thu thập tư liệu về tình hình phát triển kinh tế – xã hội của vùng Duyên hải Nam Trung Bộ và Tây Nguyên.",
-            "Phân tích được mối liên hệ giữa phát triển kinh tế, ổn định đời sống dân cư với giữ vững quốc phòng, an ninh biên giới và biển đảo."
-          ],
-          "task": "Viết báo cáo phân tích ý nghĩa chiến lược của phát triển kinh tế – xã hội ở Duyên hải Nam Trung Bộ và Tây Nguyên đối với bảo vệ chủ quyền biên giới đất liền, các đặc khu biển đảo và an ninh khu vực."
-        },
-        {
-          "number": 30,
-          "title": "Phát triển kinh tế – xã hội ở Đông Nam Bộ",
-          "page": 142,
-          "type": "theory",
-          "status": "ready",
-          "regionId": "dnb",
-          "mapRegionCode": "dnb",
-          "photo": "../assets/images/regions/1-goc-thanh-pho-hcm.jpg",
-          "photoAlt": "Không gian đô thị hiện đại Thành phố Hồ Chí Minh thuộc Đông Nam Bộ",
-          "source": "Nguồn: SGK Địa lí 12, tr.142",
-          "objectives": [
-            "Trình bày được vị trí địa lí, phạm vi 3 tỉnh/thành (TP. Hồ Chí Minh, Đồng Nai, Tây Ninh) và vai trò đầu tàu kinh tế của cả nước.",
-            "Phân tích được thế mạnh về công nghiệp, dịch vụ, đô thị hoá, cây công nghiệp lâu năm và khai thác dầu khí thềm lục địa.",
-            "Nêu được các vấn đề về hạ tầng, môi trường và định hướng phát triển bền vững của vùng."
-          ],
-          "mainPoints": [
-            "Gồm 3 đơn vị cấp tỉnh (TP. Hồ Chí Minh, Đồng Nai, Tây Ninh), giáp Cam-pu-chia, Biển Đông (có quần đảo Côn Sơn) và là đầu mối giao thông đối nội – đối ngoại lớn nhất phía Nam.",
-            "Địa hình bán bình nguyên bằng phẳng, đất xám và đất đỏ bazan màu mỡ, khí hậu cận xích đạo nóng ẩm quanh năm thuận lợi cho sản xuất và xây dựng hạ tầng.",
-            "Năm 2024, vùng rộng hơn 28.000 km², dân số gần 21 triệu người (20,7% cả nước), mật độ 749 người/km² và tỉ lệ đô thị hoá đạt 62,8% — cao nhất cả nước.",
-            "Là trung tâm công nghiệp, tài chính, thương mại, logistics và khoa học – công nghệ hàng đầu, thu hút vốn đầu tư nước ngoài và lao động chuyên môn cao lớn nhất cả nước.",
-            "Phát triển mạnh nông nghiệp công nghệ cao (cao su, điều, hồ tiêu, cây ăn quả) song song với yêu cầu giải quyết áp lực giao thông, nhà ở và bảo vệ môi trường đô thị."
-          ],
-          "keywords": ["Đầu tàu kinh tế", "Đô thị hoá 62,8%", "Công nghiệp – dịch vụ", "Bán bình nguyên", "TP. Hồ Chí Minh"]
-        },
-        {
-          "number": 31,
-          "title": "Sử dụng hợp lí tự nhiên để phát triển kinh tế ở Đồng bằng sông Cửu Long",
-          "page": 153,
-          "type": "theory",
-          "status": "ready",
-          "regionId": "dbscl",
-          "mapRegionCode": "dbscl",
-          "photo": "../assets/images/regions/canh-dong-lua-tom-1780029866771703231720.webp",
-          "photoAlt": "Mô hình canh tác lúa – tôm tại Đồng bằng sông Cửu Long",
-          "source": "Nguồn: SGK Địa lí 12, tr.153",
-          "objectives": [
-            "Trình bày được vị trí địa lí, phạm vi 5 tỉnh/thành và đặc điểm tự nhiên (đất, sông ngòi, khí hậu, sinh vật) của Đồng bằng sông Cửu Long.",
-            "Giải thích được sự cần thiết phải sử dụng hợp lí tự nhiên và cải tạo đất phèn, đất mặn thích ứng với biến đổi khí hậu.",
-            "Nêu được vị thế hàng đầu cả nước về sản xuất lương thực, cây ăn quả và thuỷ sản."
-          ],
-          "mainPoints": [
-            "Gồm 5 tỉnh/thành (Cần Thơ, Vĩnh Long, Đồng Tháp, An Giang, Cà Mau), giáp Cam-pu-chia và ba mặt giáp biển, có mạng lưới sông Tiền, sông Hậu và kênh rạch chằng chịt.",
-            "Địa hình thấp và bằng phẳng, quỹ đất gồm đất phù sa ngọt, đất phèn và đất mặn ven biển; khí hậu cận xích đạo nóng ẩm, nguồn nước dồi dào nhưng có mùa khô sâu.",
-            "Năm 2024, diện tích khoảng 36.400 km², dân số 15,8 triệu người (15,6% cả nước), mật độ 434 người/km², tỉ lệ đô thị hoá 28,6% và tỉ lệ tăng dân số 0,46% — thấp nhất cả nước.",
-            "Giữ vai trò vùng trọng điểm lương thực, thực phẩm, cây ăn quả nhiệt đới và nuôi trồng – đánh bắt thuỷ sản lớn nhất cả nước.",
-            "Định hướng phát triển bền vững tập trung vào quản lí tài nguyên nước, chuyển đổi cơ cấu mùa vụ (mô hình lúa – tôm), bảo vệ rừng ngập mặn và thích ứng với xâm nhập mặn, nước biển dâng."
-          ],
-          "keywords": ["Châu thổ Cửu Long", "Đất phèn – đất mặn", "Lương thực – thuỷ sản", "Xâm nhập mặn", "Thích ứng khí hậu"]
-        },
-        {
-          "number": 32,
-          "title": "Thực hành: Viết báo cáo về biến đổi khí hậu ở Đồng bằng sông Cửu Long",
-          "page": 162,
-          "type": "practice",
-          "status": "ready",
-          "source": "Nguồn: SGK Địa lí 12, tr.162",
-          "objectives": [
-            "Thu thập tư liệu về tác động của biến đổi khí hậu đến tự nhiên, kinh tế và đời sống dân cư ở Đồng bằng sông Cửu Long.",
-            "Đề xuất được các nhóm giải pháp giảm nhẹ và thích ứng với biến đổi khí hậu tại vùng."
-          ],
-          "task": "Xây dựng báo cáo ngắn gồm 2 phần: (1) Ảnh hưởng của biến đổi khí hậu (hạn hán, xâm nhập mặn, sạt lở, nước biển dâng) đến tự nhiên, sản xuất và sinh hoạt; (2) Giải pháp giảm nhẹ và thích ứng ở Đồng bằng sông Cửu Long."
-        },
-        {
-          "number": 33,
-          "title": "Phát triển kinh tế và đảm bảo quốc phòng, an ninh ở Biển Đông và các đảo, quần đảo",
-          "page": 163,
-          "type": "theory",
-          "status": "ready",
-          "source": "Nguồn: SGK Địa lí 12, tr.163",
-          "objectives": [
-            "Trình bày được khái quát Biển Đông, phạm vi vùng biển, 13 đặc khu biển đảo (năm 2025) cùng hai quần đảo Hoàng Sa và Trường Sa.",
-            "Chứng minh được sự giàu có của tài nguyên biển, đảo (sinh vật, khoáng sản, du lịch, năng lượng gió, hàng hải).",
-            "Hiểu hướng khai thác tổng hợp kinh tế biển gắn với bảo vệ môi trường và chủ quyền biển đảo."
-          ],
-          "mainPoints": [
-            "Biển Đông rộng 3,447 triệu km² (lớn thứ ba thế giới); vùng biển Việt Nam rộng khoảng 1 triệu km², đường bờ biển dài khoảng 3.260 km qua 21 tỉnh/thành có biển (năm 2025).",
-            "Vùng biển nước ta gồm nội thuỷ, lãnh hải, vùng tiếp giáp lãnh hải, vùng đặc quyền kinh tế và thềm lục địa, với hàng nghìn đảo cùng quần đảo Hoàng Sa (TP. Đà Nẵng) và quần đảo Trường Sa (tỉnh Khánh Hòa).",
-            "Đến năm 2025, nước ta tổ chức 13 đặc khu biển, đảo có ý nghĩa chiến lược cả về phát triển kinh tế – xã hội lẫn quốc phòng, an ninh.",
-            "Tài nguyên biển đa dạng: hơn 2.000 loài cá (trữ lượng hải sản khoảng 4 triệu tấn), dầu khí thềm lục địa ước khoảng 10 tỉ tấn dầu quy đổi, nhiều bãi tắm – di sản (Hạ Long – Cát Bà) và tiềm năng điện gió ngoài khơi.",
-            "Phát triển tổng hợp 4 nhóm ngành kinh tế biển (du lịch biển, giao thông vận tải biển, khai thác – nuôi trồng hải sản, khai thác khoáng sản & năng lượng) đi đôi với bảo vệ môi trường và khẳng định chủ quyền."
-          ],
-          "keywords": ["Biển Đông", "Hoàng Sa – Trường Sa", "13 đặc khu (2025)", "Khai thác tổng hợp", "Chủ quyền biển đảo"]
-        },
-        {
-          "number": 34,
-          "title": "Thực hành: Viết báo cáo tuyên truyền về bảo vệ chủ quyền biển, đảo của Việt Nam",
-          "page": 171,
-          "type": "practice",
-          "status": "ready",
-          "source": "Nguồn: SGK Địa lí 12, tr.171",
-          "objectives": [
-            "Củng cố kiến thức về chủ quyền vùng biển, quần đảo Hoàng Sa và Trường Sa của Việt Nam.",
-            "Biết trình bày nội dung tuyên truyền ngắn gọn, chính xác, có trách nhiệm công dân về bảo vệ biển, đảo."
-          ],
-          "task": "Soạn một bài báo cáo / thông điệp tuyên truyền ngắn nêu rõ tầm quan trọng của Biển Đông, chủ quyền hợp pháp đối với quần đảo Hoàng Sa và Trường Sa, và trách nhiệm của học sinh trong bảo vệ môi trường, chủ quyền biển đảo."
-        }
-      ]
-    }
-  ]
+    "bookTitle":  "SGK Địa lí 12 — Kết nối tri thức với cuộc sống (Tái bản lần thứ hai, 2026)",
+    "regionsDataFile":  "../assets/data/regions-sgk12.json",
+    "chapters":  [
+                     {
+                         "id":  "ch1",
+                         "number":  1,
+                         "title":  "Địa lí tự nhiên",
+                         "lessonRange":  "Bài 1 – 6",
+                         "status":  "ready",
+                         "lessons":  [
+                                         {
+                                             "number":  1,
+                                             "title":  "Vị trí địa lí và phạm vi lãnh thổ",
+                                             "page":  5,
+                                             "type":  "theory",
+                                             "status":  "ready",
+                                             "source":  "Nguồn: SGK Địa lí 12, tr.5",
+                                             "objectives":  [
+                                                                "Trình bày được đặc điểm vị trí địa lí, tọa độ các điểm cực và phạm vi lãnh thổ Việt Nam (vùng đất, vùng biển, vùng trời).",
+                                                                "Phân tích được ảnh hưởng của vị trí địa lí và phạm vi lãnh thổ đến thiên nhiên, kinh tế – xã hội và quốc phòng, an ninh."
+                                                            ],
+                                             "mainPoints":  [
+                                                                "Việt Nam nằm ở rìa phía đông bán đảo Đông Dương, trung tâm khu vực Đông Nam Á; phần đất liền trải từ 23°23\u0027B (Lũng Cú, Tuyên Quang) đến 8°34\u0027B (Đất Mũi, Cà Mau) và từ 102°09\u0027Đ (Sín Thầu, Điện Biên) đến 109°28\u0027Đ (Đại Lãnh, Khánh Hòa).",
+                                                                "Nước ta tiếp giáp Trung Quốc, Lào, Cam-pu-chia trên đất liền và giáp Biển Đông rộng lớn, nằm trên tuyến hàng hải – hàng không quốc tế quan trọng giữa Ấn Độ Dương và Thái Bình Dương.",
+                                                                "Theo Nghị quyết 202/2025/QH15 (12/6/2025), cả nước gồm 34 đơn vị hành chính cấp tỉnh (28 tỉnh, 6 thành phố); vùng đất rộng hơn 331 nghìn km² (năm 2024, tr.6), vùng biển rộng khoảng 1 triệu km² cùng hai quần đảo Hoàng Sa và Trường Sa.",
+                                                                "Vị trí nằm trong vùng nội chí tuyến gió mùa châu Á quy định thiên nhiên mang tính chất nhiệt đới ẩm gió mùa, giàu sinh vật – khoáng sản nhưng cũng chịu nhiều thiên tai (bão, lũ, hạn hán).",
+                                                                "Về kinh tế – xã hội và quốc phòng, vị trí địa lí tạo lợi thế giao lưu hội nhập, phát triển kinh tế biển và đồng thời đòi hỏi gắn phát triển kinh tế với bảo vệ chủ quyền lãnh thổ."
+                                                            ],
+                                             "keywords":  [
+                                                              "Vị trí địa lí",
+                                                              "4 điểm cực",
+                                                              "34 tỉnh/thành (2025)",
+                                                              "Vùng biển 1 triệu km²",
+                                                              "Nội chí tuyến gió mùa"
+                                                          ]
+                                         },
+                                         {
+                                             "number":  2,
+                                             "title":  "Thiên nhiên nhiệt đới ẩm gió mùa",
+                                             "page":  10,
+                                             "type":  "theory",
+                                             "status":  "ready",
+                                             "source":  "Nguồn: SGK Địa lí 12, tr.10",
+                                             "objectives":  [
+                                                                "Trình bày được các biểu hiện của khí hậu nhiệt đới ẩm gió mùa và tác động tới địa hình, sông ngòi, đất, sinh vật.",
+                                                                "Giải thích được ảnh hưởng hai mặt của thiên nhiên nhiệt đới ẩm gió mùa đến sản xuất và đời sống."
+                                                            ],
+                                             "mainPoints":  [
+                                                                "Khí hậu có nền nhiệt cao (nhiệt độ trung bình năm trên 20°C ở hầu hết các vùng, tổng giờ nắng 1.400–3.000 giờ/năm, tr.10), lượng mưa lớn (1.500–2.000 mm/năm, vùng núi cao và sườn đón gió đạt 3.500–4.000 mm/năm) và độ ẩm không khí trên 80%.",
+                                                                "Hoạt động gió mùa gồm gió mùa mùa đông (gió mùa Đông Bắc từ tháng 11 đến tháng 4 gây mùa đông lạnh ở miền Bắc) và gió mùa mùa hạ (gió Tây Nam gây mưa lớn trên cả nước và hiệu ứng phơn khô nóng ở ven biển miền Trung).",
+                                                                "Địa hình chịu quá trình xâm thực mạnh ở miền đồi núi (địa hình các-xtơ, sạt lở) và bồi tụ nhanh ở các đồng bằng hạ lưu sông.",
+                                                                "Mạng lưới sông ngòi dày đặc (2.360 con sông dài trên 10 km, tr.12), nhiều nước, giàu phù sa và có chế độ nước phân mùa rõ rệt theo mùa mưa – mùa khô.",
+                                                                "Đất fe-ra-lit là loại đất chính ở vùng đồi núi; hệ sinh thái rừng nhiệt đới ẩm lá rộng thường xanh chiếm ưu thế; thiên nhiên thuận lợi cho nông nghiệp quanh năm nhưng gây nhiều rủi ro thiên tai và sâu bệnh."
+                                                            ],
+                                             "keywords":  [
+                                                              "Nhiệt đới ẩm gió mùa",
+                                                              "Gió mùa Đông Bắc",
+                                                              "Gió mùa Tây Nam",
+                                                              "Đất fe-ra-lit",
+                                                              "Xâm thực – bồi tụ"
+                                                          ]
+                                         },
+                                         {
+                                             "number":  3,
+                                             "title":  "Sự phân hoá đa dạng của thiên nhiên",
+                                             "page":  17,
+                                             "type":  "theory",
+                                             "status":  "ready",
+                                             "source":  "Nguồn: SGK Địa lí 12, tr.17",
+                                             "objectives":  [
+                                                                "Chứng minh được sự phân hoá đa dạng của thiên nhiên Việt Nam theo chiều Bắc – Nam, Đông – Tây và theo độ cao.",
+                                                                "Trình bày được đặc điểm nổi bật của ba miền địa lí tự nhiên và ảnh hưởng của sự phân hoá đến phát triển kinh tế – xã hội."
+                                                            ],
+                                             "mainPoints":  [
+                                                                "Phân hoá Bắc – Nam với ranh giới dãy Bạch Mã: phần lãnh thổ phía Bắc (từ 16°B trở ra) có khí hậu nhiệt đới ẩm gió mùa có mùa đông lạnh, biên độ nhiệt năm lớn; phần phía Nam có khí hậu cận xích đạo gió mùa nóng quanh năm với hai mùa mưa – khô rõ rệt.",
+                                                                "Phân hoá Đông – Tây thể hiện qua 3 dải địa hình: vùng biển và thềm lục địa nông rộng ở Bắc – Nam, đồng bằng ven biển, và vùng đồi núi phía tây có sự đối lập khí hậu giữa hai sườn dãy Trường Sơn.",
+                                                                "Phân hoá theo độ cao tạo nên 3 đai thiên nhiên: đai nhiệt đới gió mùa (dưới 600–700 m ở miền Bắc, dưới 900–1.000 m ở miền Nam), đai cận nhiệt đới gió mùa trên núi và đai ôn đới gió mùa trên núi (trên 2.600 m, chỉ có ở Hoàng Liên Sơn).",
+                                                                "Cả nước chia thành 3 miền tự nhiên: Miền Bắc và Đông Bắc Bắc Bộ, Miền Tây Bắc và Bắc Trung Bộ, Miền Nam Trung Bộ và Nam Bộ, mỗi miền có thế mạnh tài nguyên và hạn chế riêng.",
+                                                                "Sự phân hoá đa dạng giúp đa dạng hoá cơ cấu cây trồng, vật nuôi và sản phẩm du lịch theo vùng, đồng thời đòi hỏi quy hoạch sản xuất phù hợp với điều kiện tự nhiên từng khu vực."
+                                                            ],
+                                             "keywords":  [
+                                                              "Phân hoá Bắc – Nam",
+                                                              "Phân hoá Đông – Tây",
+                                                              "3 đai cao",
+                                                              "Dãy Bạch Mã",
+                                                              "3 miền tự nhiên"
+                                                          ]
+                                         },
+                                         {
+                                             "number":  4,
+                                             "title":  "Thực hành: Viết báo cáo về sự phân hoá tự nhiên Việt Nam",
+                                             "page":  27,
+                                             "type":  "practice",
+                                             "status":  "ready",
+                                             "source":  "Nguồn: SGK Địa lí 12, tr.27",
+                                             "objectives":  [
+                                                                "Thu thập và xử lí tài liệu về sự phân hoá tự nhiên Việt Nam.",
+                                                                "Viết và trình bày được báo cáo ngắn về sự phân hoá của một thành phần tự nhiên."
+                                                            ],
+                                             "task":  "Chọn một thành phần tự nhiên (địa hình, khí hậu hoặc sinh vật), viết báo cáo theo cấu trúc 2 phần: (1) Giới thiệu chung; (2) Biểu hiện, nguyên nhân và ý nghĩa của sự phân hoá theo chiều Bắc – Nam hoặc theo độ cao địa hình."
+                                         },
+                                         {
+                                             "number":  5,
+                                             "title":  "Vấn đề sử dụng hợp lí tài nguyên thiên nhiên và bảo vệ môi trường",
+                                             "page":  28,
+                                             "type":  "theory",
+                                             "status":  "ready",
+                                             "source":  "Nguồn: SGK Địa lí 12, tr.28",
+                                             "objectives":  [
+                                                                "Trình bày và giải thích được thực trạng suy giảm tài nguyên đất, sinh vật, nước ở nước ta.",
+                                                                "Chứng minh được hiện trạng ô nhiễm môi trường không khí, nước và đề xuất giải pháp bảo vệ bền vững."
+                                                            ],
+                                             "mainPoints":  [
+                                                                "Tài nguyên đất: năm 2024 tổng diện tích đất tự nhiên hơn 33,1 triệu ha (84,5% đất nông nghiệp, 12,0% đất phi nông nghiệp, 3,5% đất chưa sử dụng, tr.28); đất bị thoái hoá do xói mòn, mặn hoá, phèn hoá và lạm dụng hoá chất.",
+                                                                "Tài nguyên sinh vật: tổng diện tích rừng tăng từ 14,3 triệu ha (1943) lên 14,9 triệu ha (2024, tr.29), nhưng rừng tự nhiên giảm từ 14,3 xuống 10,1 triệu ha (rừng trồng đạt 4,8 triệu ha), đa dạng sinh học vẫn suy giảm.",
+                                                                "Tài nguyên nước đối mặt với suy giảm và ô nhiễm nước mặt, hạ thấp mực nước ngầm và thiếu nước ngọt mùa khô (rõ nhất ở Đồng bằng sông Cửu Long).",
+                                                                "Ô nhiễm môi trường nổi bật nhất là ô nhiễm không khí (bụi mịn ở đô thị, khí thải giao thông – công nghiệp, đốt rơm rạ) và ô nhiễm nguồn nước do nước thải sinh hoạt, khu công nghiệp, làng nghề chưa qua xử lí triệt để.",
+                                                                "Giải pháp trọng tâm là thực thi nghiêm Luật Đất đai, Luật Đa dạng sinh học, Luật Bảo vệ môi trường; trồng bảo vệ rừng, quản lí nước theo lưu vực sông, phát triển kinh tế tuần hoàn – kinh tế xanh và nâng cao ý thức cộng đồng."
+                                                            ],
+                                             "keywords":  [
+                                                              "Thoái hoá đất",
+                                                              "Diện tích rừng 2024",
+                                                              "Tài nguyên nước",
+                                                              "Ô nhiễm không khí",
+                                                              "Kinh tế tuần hoàn"
+                                                          ]
+                                         },
+                                         {
+                                             "number":  6,
+                                             "title":  "Thực hành: Tuyên truyền sử dụng hợp lí tài nguyên thiên nhiên hoặc bảo vệ môi trường ở địa phương",
+                                             "page":  33,
+                                             "type":  "practice",
+                                             "status":  "ready",
+                                             "source":  "Nguồn: SGK Địa lí 12, tr.33",
+                                             "objectives":  [
+                                                                "Vận dụng kiến thức bài học để nhận diện vấn đề tài nguyên hoặc môi trường tại địa phương.",
+                                                                "Viết được đoạn văn ngắn tuyên truyền cộng đồng tham gia sử dụng hợp lí tài nguyên hoặc bảo vệ môi trường."
+                                                            ],
+                                             "task":  "Chọn 1 trong 2 chủ đề (sử dụng hợp lí một loại tài nguyên tiêu biểu hoặc bảo vệ môi trường ở địa phương), nêu rõ hiện trạng, nguyên nhân và đề xuất giải pháp thiết thực phù hợp với cộng đồng."
+                                         }
+                                     ]
+                     },
+                     {
+                         "id":  "ch2",
+                         "number":  2,
+                         "title":  "Địa lí dân cư",
+                         "lessonRange":  "Bài 7 – 10",
+                         "status":  "ready",
+                         "lessons":  [
+                                         {
+                                             "number":  7,
+                                             "title":  "Dân số Việt Nam",
+                                             "page":  34,
+                                             "type":  "theory",
+                                             "status":  "ready",
+                                             "source":  "Nguồn: SGK Địa lí 12, tr.34",
+                                             "objectives":  [
+                                                                "Trình bày được quy mô, tình hình tăng dân số, cơ cấu dân số (giới tính, tuổi, dân tộc) và phân bố dân cư Việt Nam.",
+                                                                "Phân tích được thế mạnh và hạn chế về dân số đối với phát triển kinh tế – xã hội, nêu các giải pháp dân số."
+                                                            ],
+                                             "mainPoints":  [
+                                                                "Năm 2024, dân số Việt Nam đạt 101,3 triệu người (tr.34), đứng thứ 3 Đông Nam Á và thứ 16 thế giới; tỉ lệ tăng dân số giảm dần từ 1,8% (1990) xuống còn 1,03% (2024), nhưng quy mô dân số tăng thêm hằng năm vẫn lớn.",
+                                                                "Nước ta có 54 dân tộc cùng sinh sống (dân tộc Kinh chiếm 85,3%, 53 dân tộc thiểu số chiếm 14,7%), tạo nên bản sắc văn hoá đa dạng và khối đại đoàn kết toàn dân.",
+                                                                "Việt Nam đang ở thời kì cơ cấu dân số vàng nhưng tốc độ già hoá diễn ra nhanh (nhóm từ 65 tuổi trở lên tăng từ 6,4% năm 2009 lên 9,2% năm 2024, tr.36) kèm tình trạng mất cân bằng giới tính khi sinh.",
+                                                                "Phân bố dân cư chưa đều: mật độ trung bình cả nước năm 2024 là 306 người/km² (tr.37); tập trung rất đông ở Đồng bằng sông Hồng (1.034 người/km²), Đông Nam Bộ (749 người/km²) và thưa ở Trung du và miền núi phía Bắc (136 người/km²).",
+                                                                "Dân số đông tạo thị trường tiêu thụ rộng và nguồn lao động dồi dào, song gây áp lực lên việc làm, hạ tầng và môi trường; cần duy trì mức sinh thay thế, nâng cao chất lượng dân số và thích ứng già hoá."
+                                                            ],
+                                             "keywords":  [
+                                                              "101,3 triệu dân (2024)",
+                                                              "Cơ cấu dân số vàng",
+                                                              "Già hoá dân số",
+                                                              "54 dân tộc",
+                                                              "Mật độ 306 người/km²"
+                                                          ]
+                                         },
+                                         {
+                                             "number":  8,
+                                             "title":  "Lao động và việc làm",
+                                             "page":  39,
+                                             "type":  "theory",
+                                             "status":  "ready",
+                                             "source":  "Nguồn: SGK Địa lí 12, tr.39",
+                                             "objectives":  [
+                                                                "Trình bày được đặc điểm nguồn lao động và tình hình sử dụng lao động theo ngành, theo thành phần kinh tế.",
+                                                                "Phân tích được vấn đề việc làm (thất nghiệp, thiếu việc làm) và đề xuất hướng giải quyết ở nước ta."
+                                                            ],
+                                             "mainPoints":  [
+                                                                "Nguồn lao động nước ta dồi dào: năm 2024 lực lượng lao động từ 15 tuổi trở lên đạt 52,9 triệu người (chiếm 52,2% tổng dân số, tr.39), tập trung nhiều ở nông thôn (hơn 32,5 triệu) so với thành thị (20,4 triệu, tr.40).",
+                                                                "Chất lượng lao động được cải thiện nhưng còn hạn chế: tỉ lệ lao động đã qua đào tạo từ sơ cấp trở lên tăng từ 14,6% (2010) lên 28,4% (2024, tr.40); Đồng bằng sông Hồng cao nhất cả nước (39,2%).",
+                                                                "Cơ cấu lao động theo ngành chuyển dịch tích cực (năm 2024, tr.41): Dịch vụ tăng lên 40,2%, Công nghiệp và xây dựng đạt 33,4%, Nông – lâm – thuỷ sản giảm xuống còn 26,4%.",
+                                                                "Theo thành phần kinh tế năm 2024 (tr.41), kinh tế ngoài Nhà nước chiếm tỉ trọng lớn nhất (81,9%), khu vực có vốn đầu tư nước ngoài tăng lên 10,4%, khu vực Nhà nước giảm còn 7,7%.",
+                                                                "Năm 2024 (tr.42), tỉ lệ thất nghiệp thành thị là 2,53% (cao hơn nông thôn 2,04%), còn thiếu việc làm ở nông thôn là 2,22% (cao hơn thành thị 1,29%); giải pháp trọng tâm là phát triển kinh tế số, đào tạo nghề và kết nối thị trường lao động."
+                                                            ],
+                                             "keywords":  [
+                                                              "52,9 triệu lao động (2024)",
+                                                              "Qua đào tạo 28,4%",
+                                                              "Chuyển dịch lao động",
+                                                              "Thất nghiệp – thiếu việc làm",
+                                                              "Đào tạo nghề"
+                                                          ]
+                                         },
+                                         {
+                                             "number":  9,
+                                             "title":  "Đô thị hoá",
+                                             "page":  43,
+                                             "type":  "theory",
+                                             "status":  "ready",
+                                             "source":  "Nguồn: SGK Địa lí 12, tr.43",
+                                             "objectives":  [
+                                                                "Trình bày được lịch sử và đặc điểm quá trình đô thị hoá ở Việt Nam.",
+                                                                "Phân tích được ảnh hưởng hai mặt (tích cực và tiêu cực) của đô thị hoá đến kinh tế – xã hội và môi trường."
+                                                            ],
+                                             "mainPoints":  [
+                                                                "Đô thị đầu tiên ở nước ta là Thành Cổ Loa (thế kỉ III trước Công nguyên, tr.43); từ sau Đổi mới (1986), quá trình đô thị hoá diễn ra nhanh hơn gắn với công nghiệp hoá, hiện đại hoá.",
+                                                                "Số dân thành thị tăng mạnh từ 10,1 triệu người (19,2% năm 1980) lên 39,0 triệu người (38,5% năm 2024, tr.43), với không gian đô thị mở rộng theo chiều rộng, chiều cao và không gian ngầm.",
+                                                                "Mức độ đô thị hoá chênh lệch rõ giữa các vùng năm 2024 (tr.44): cao nhất là Đông Nam Bộ (62,8%, riêng TP. Hồ Chí Minh đạt 78,1%) và thấp nhất là Trung du và miền núi phía Bắc (23,9%).",
+                                                                "Ảnh hưởng tích cực: năm 2024 các đô thị chỉ chiếm 38,4% lao động nhưng đóng góp tới 70% GDP cả nước (tr.44), nâng cao chất lượng lao động (42,4% qua đào tạo ở thành thị so với 19,7% ở nông thôn) và hiện đại hoá hạ tầng.",
+                                                                "Ảnh hưởng tiêu cực: đô thị hoá tự phát hoặc thiếu quy hoạch gây quá tải hạ tầng, ùn tắc giao thông, ô nhiễm môi trường và áp lực về việc làm, nhà ở, an ninh xã hội."
+                                                            ],
+                                             "keywords":  [
+                                                              "Tỉ lệ đô thị 38,5% (2024)",
+                                                              "Đóng góp 70% GDP",
+                                                              "Đô thị thông minh – xanh",
+                                                              "Chênh lệch theo vùng",
+                                                              "Áp lực hạ tầng"
+                                                          ]
+                                         },
+                                         {
+                                             "number":  10,
+                                             "title":  "Thực hành: Viết báo cáo về một chủ đề dân cư ở Việt Nam",
+                                             "page":  46,
+                                             "type":  "practice",
+                                             "status":  "ready",
+                                             "source":  "Nguồn: SGK Địa lí 12, tr.46",
+                                             "objectives":  [
+                                                                "Sưu tầm, chọn lọc và xử lí số liệu, tư liệu từ nguồn chính thống về dân cư Việt Nam.",
+                                                                "Viết và trình bày được báo cáo ngắn về một trong các chủ đề: dân số, lao động – việc làm hoặc đô thị hoá."
+                                                            ],
+                                             "task":  "Chọn 1 trong 3 chủ đề (Chiến lược dân số Việt Nam; Ngành nghề mới tạo cơ hội việc làm; Xu hướng phát triển đô thị xanh/thông minh), lập đề cương và viết báo cáo ngắn có dẫn số liệu từ Cục Thống kê / SGK."
+                                         }
+                                     ]
+                     },
+                     {
+                         "id":  "ch3",
+                         "number":  3,
+                         "title":  "Địa lí các vùng kinh tế - xã hội",
+                         "lessonRange":  "Bài 11 – 21",
+                         "status":  "ready",
+                         "lessons":  [
+                                         {
+                                             "number":  11,
+                                             "title":  "Khai thác thế mạnh ở Trung du và miền núi phía Bắc",
+                                             "page":  103,
+                                             "type":  "theory",
+                                             "status":  "ready",
+                                             "regionId":  "tdmnpb",
+                                             "mapRegionCode":  "tdmnpb",
+                                             "photo":  "../assets/images/regions/hoang-su-phi-tdmnpb.jpg",
+                                             "photoAlt":  "Ruộng bậc thang Hoàng Su Phì thuộc Trung du và miền núi phía Bắc",
+                                             "source":  "Nguồn: SGK Địa lí 12, tr.103",
+                                             "objectives":  [
+                                                                "Trình bày được vị trí địa lí, phạm vi 9 tỉnh và đặc điểm dân cư – xã hội của vùng.",
+                                                                "Phân tích được các thế mạnh tự nhiên nổi bật: khoáng sản, thuỷ điện, cây công nghiệp cận nhiệt và chăn nuôi gia súc lớn.",
+                                                                "Hiểu định hướng phát triển kinh tế – xã hội gắn với bảo vệ môi trường và quốc phòng, an ninh biên giới."
+                                                            ],
+                                             "mainPoints":  [
+                                                                "Là vùng duy nhất ở nước ta không giáp biển, tiếp giáp Trung Quốc và Lào, có vị trí chiến lược về quốc phòng và giao thương cửa khẩu.",
+                                                                "Địa hình chủ yếu là đồi núi với hai tiểu vùng rõ rệt: Đông Bắc (núi trung bình, núi thấp, cánh cung) và Tây Bắc (núi cao hiểm trở như dãy Hoàng Liên Sơn).",
+                                                                "Khí hậu nhiệt đới ẩm gió mùa có mùa đông lạnh sâu và phân hoá theo độ cao, thuận lợi trồng chè, cây ăn quả, dược liệu cận nhiệt và ôn đới.",
+                                                                "Giàu tài nguyên khoáng sản (a-pa-tít ở Lào Cai, sắt, thiếc, chì, kẽm...) và có trữ năng thuỷ điện lớn nhất cả nước trên hệ thống sông Hồng – sông Đà (Sơn La, Hoà Bình, Lai Châu).",
+                                                                "Năm 2024, vùng có diện tích khoảng 92.500 km², dân số 12,6 triệu người (12,4% cả nước), mật độ 136 người/km² và tỉ lệ dân thành thị 23,9% — thấp nhất cả nước."
+                                                            ],
+                                             "keywords":  [
+                                                              "Không giáp biển",
+                                                              "Thuỷ điện sông Đà",
+                                                              "Cây cận nhiệt",
+                                                              "Khoáng sản",
+                                                              "Đông Bắc – Tây Bắc"
+                                                          ]
+                                         },
+                                         {
+                                             "number":  12,
+                                             "title":  "Phát triển kinh tế – xã hội ở Đồng bằng sông Hồng",
+                                             "page":  110,
+                                             "type":  "theory",
+                                             "status":  "ready",
+                                             "regionId":  "dbsh",
+                                             "mapRegionCode":  "dbsh",
+                                             "photo":  "../assets/images/regions/dong-bang-bac-bo-1536x102420250313101227.jpg",
+                                             "photoAlt":  "Quang cảnh vùng Đồng bằng sông Hồng",
+                                             "source":  "Nguồn: SGK Địa lí 12, tr.110",
+                                             "objectives":  [
+                                                                "Trình bày được vị trí địa lí, phạm vi 6 tỉnh/thành và đặc điểm dân cư đông đúc của Đồng bằng sông Hồng.",
+                                                                "Phân tích được các thế mạnh tự nhiên – kinh tế (đất phù sa, nguồn lao động trình độ cao, hạ tầng, kinh tế biển) và hạn chế của vùng.",
+                                                                "Nêu được định hướng chuyển dịch cơ cấu kinh tế theo hướng hiện đại, công nghiệp công nghệ cao và dịch vụ."
+                                                            ],
+                                             "mainPoints":  [
+                                                                "Gồm 6 đơn vị cấp tỉnh (Hà Nội, Hải Phòng, Hưng Yên, Ninh Bình, Bắc Ninh, Quảng Ninh), tiếp giáp Trung Quốc, vịnh Bắc Bộ và là cửa ngõ giao thương lớn phía Bắc.",
+                                                                "Địa hình chủ yếu là đồng bằng châu thổ phù sa màu mỡ, kết hợp đồi núi phía bắc và dải ven biển, hải đảo (Quảng Ninh, Hải Phòng) thuận lợi phát triển cảng biển và du lịch.",
+                                                                "Khí hậu nhiệt đới ẩm gió mùa có mùa đông lạnh giúp cơ cấu cây trồng đa dạng, phát triển vụ đông với rau quả cận nhiệt và ôn đới.",
+                                                                "Năm 2024, dân số đạt 24,75 triệu người (24,4% cả nước) trên diện tích 23.940 km², mật độ 1.034 người/km² và tỉ lệ tăng 1,77% — đều cao nhất cả nước.",
+                                                                "Tập trung lực lượng lao động có trình độ chuyên môn cao, kết cấu hạ tầng đồng bộ, giữ vai trò đầu tàu công nghiệp, thương mại, tài chính và dịch vụ của phía Bắc."
+                                                            ],
+                                             "keywords":  [
+                                                              "Châu thổ sông Hồng",
+                                                              "Mật độ cao nhất",
+                                                              "Vụ đông",
+                                                              "Cảng biển Hải Phòng",
+                                                              "Chuyển dịch cơ cấu"
+                                                          ]
+                                         },
+                                         {
+                                             "number":  13,
+                                             "title":  "Thực hành: Tìm hiểu vấn đề phát triển kinh tế biển ở Đồng bằng sông Hồng",
+                                             "page":  118,
+                                             "type":  "practice",
+                                             "status":  "ready",
+                                             "source":  "Nguồn: SGK Địa lí 12, tr.118",
+                                             "objectives":  [
+                                                                "Thu thập và xử lí tư liệu về điều kiện phát triển kinh tế biển ở Đồng bằng sông Hồng.",
+                                                                "Trình bày được thực trạng và định hướng phát triển các ngành kinh tế biển (giao thông biển, du lịch biển, thuỷ sản)."
+                                                            ],
+                                             "task":  "Tìm hiểu và viết báo cáo ngắn về tiềm năng, tình hình phát triển các ngành kinh tế biển (cảng biển Hải Phòng, du lịch vịnh Hạ Long – Cát Bà, khai thác và nuôi trồng thuỷ sản) gắn với bảo vệ môi trường biển ở Đồng bằng sông Hồng."
+                                         },
+                                         {
+                                             "number":  14,
+                                             "title":  "Phát triển kinh tế – xã hội ở Bắc Trung Bộ",
+                                             "page":  119,
+                                             "type":  "theory",
+                                             "status":  "ready",
+                                             "regionId":  "btb",
+                                             "mapRegionCode":  "btb",
+                                             "photo":  "../assets/images/regions/phong-nha-ke-bang-bac-trung-bo.jpg",
+                                             "photoAlt":  "Cảnh quan Vườn quốc gia Phong Nha – Kẻ Bàng thuộc Bắc Trung Bộ",
+                                             "source":  "Nguồn: SGK Địa lí 12, tr.119",
+                                             "objectives":  [
+                                                                "Trình bày được vị trí cầu nối Bắc – Nam, phạm vi 5 tỉnh/thành và đặc điểm tự nhiên phân hoá tây – đông.",
+                                                                "Phân tích được cơ cấu nông – lâm – ngư nghiệp liên hoàn theo lãnh thổ và các thế mạnh công nghiệp, du lịch của vùng.",
+                                                                "Nhận diện được thách thức từ thiên tai (bão, lũ, gió Tây khô nóng) và yêu cầu thích ứng."
+                                                            ],
+                                             "mainPoints":  [
+                                                                "Gồm 5 tỉnh/thành (Thanh Hóa, Nghệ An, Hà Tĩnh, Quảng Trị, Huế), kéo dài hẹp ngang, giáp Lào ở phía tây và Biển Đông ở phía đông cùng các đảo Hòn Mê, Hòn Ngư, Cồn Cỏ.",
+                                                                "Địa hình phân hoá rõ từ tây sang đông (đồi núi – gò đồi – đồng bằng ven biển – biển, đảo), tạo cơ sở hình thành cơ cấu nông – lâm – ngư nghiệp kết hợp.",
+                                                                "Khí hậu nhiệt đới ẩm gió mùa có mùa đông lạnh giảm dần về phía nam, chịu tác động mạnh của gió phơn Tây Nam khô nóng và bão lũ cuối hạ – thu.",
+                                                                "Tài nguyên khoáng sản nổi bật (đá vôi, sắt, thiếc, crôm, ti-tan...) và di sản văn hoá – thiên nhiên phong phú (Phong Nha – Kẻ Bàng, Cố đô Huế) thúc đẩy công nghiệp vật liệu và du lịch.",
+                                                                "Năm 2024, diện tích khoảng 51.200 km², dân số 11,3 triệu người (11,2% cả nước), mật độ 221 người/km² và tỉ lệ dân thành thị 26,1%."
+                                                            ],
+                                             "keywords":  [
+                                                              "Phân hoá tây – đông",
+                                                              "Nông – lâm – ngư",
+                                                              "Gió Tây khô nóng",
+                                                              "Cầu nối Bắc – Nam",
+                                                              "Di sản miền Trung"
+                                                          ]
+                                         },
+                                         {
+                                             "number":  15,
+                                             "title":  "Phát triển kinh tế – xã hội ở Duyên hải Nam Trung Bộ và Tây Nguyên (Nam Trung Bộ)",
+                                             "page":  129,
+                                             "type":  "theory",
+                                             "status":  "ready",
+                                             "regionId":  "nuntb_tn",
+                                             "mapRegionCode":  "dhntb",
+                                             "photo":  "../assets/images/regions/cay-ca-phe-trong-tren-dat-do-bazan.jpg",
+                                             "photoAlt":  "Cây cà phê trồng trên đất đỏ bazan thuộc vùng Duyên hải Nam Trung Bộ và Tây Nguyên",
+                                             "source":  "Nguồn: SGK Địa lí 12, tr.129",
+                                             "objectives":  [
+                                                                "Trình bày được vị trí địa lí, phạm vi 6 tỉnh/thành sau sáp nhập 2025 (gộp Duyên hải Nam Trung Bộ và Tây Nguyên thành một vùng).",
+                                                                "Phân tích được thế mạnh kết hợp giữa cao nguyên đất đỏ bazan (cây công nghiệp lâu năm, bô-xít, thuỷ điện) và dải ven biển (cảng nước sâu, du lịch biển, điện gió/mặt trời).",
+                                                                "Hiểu vai trò đặc biệt của vùng và các đặc khu biển đảo đối với kinh tế biển và quốc phòng, an ninh."
+                                                            ],
+                                             "mainPoints":  [
+                                                                "Theo SGK 2026, vùng gộp 6 tỉnh/thành (Đà Nẵng, Quảng Ngãi, Gia Lai, Đắk Lắk, Khánh Hòa, Lâm Đồng) với diện tích 99.200 km² — lớn nhất cả nước.",
+                                                                "Bao gồm cả không gian cao nguyên bazan rộng lớn phía tây và dải ven biển nhiều vũng vịnh nước sâu phía đông cùng các đặc khu Lý Sơn, Hoàng Sa (Đà Nẵng), Trường Sa (Khánh Hòa), Phú Quý (Lâm Đồng).",
+                                                                "Khí hậu cận xích đạo gió mùa phân hoá giữa cao nguyên mát mẻ và ven biển nhiều nắng gió, thuận lợi phát triển cây công nghiệp lâu năm (cà phê, hồ tiêu, cao su) và năng lượng tái tạo.",
+                                                                "Năm 2024, dân số đạt 15,9 triệu người (15,7% cả nước), mật độ 160 người/km², tỉ lệ dân thành thị 37,1% với bản sắc văn hoá đa dân tộc phong phú.",
+                                                                "Phát triển kinh tế tổng hợp gắn kết cao nguyên – duyên hải: nông nghiệp hàng hoá, công nghiệp chế biến \u0026 năng lượng, kinh tế biển, cảng nước sâu và du lịch biển – sinh thái."
+                                                            ],
+                                             "keywords":  [
+                                                              "Vùng gộp 6 tỉnh",
+                                                              "Đất đỏ bazan",
+                                                              "Kinh tế biển",
+                                                              "Năng lượng tái tạo",
+                                                              "Hoàng Sa – Trường Sa"
+                                                          ]
+                                         },
+                                         {
+                                             "number":  16,
+                                             "title":  "Thực hành: Phân tích ý nghĩa của phát triển kinh tế – xã hội đối với quốc phòng, an ninh ở Duyên hải Nam Trung Bộ và Tây Nguyên (Nam Trung Bộ)",
+                                             "page":  141,
+                                             "type":  "practice",
+                                             "status":  "ready",
+                                             "source":  "Nguồn: SGK Địa lí 12, tr.141",
+                                             "objectives":  [
+                                                                "Thu thập tư liệu về tình hình phát triển kinh tế – xã hội của vùng Duyên hải Nam Trung Bộ và Tây Nguyên.",
+                                                                "Phân tích được mối liên hệ giữa phát triển kinh tế, ổn định đời sống dân cư với giữ vững quốc phòng, an ninh biên giới và biển đảo."
+                                                            ],
+                                             "task":  "Viết báo cáo phân tích ý nghĩa chiến lược của phát triển kinh tế – xã hội ở Duyên hải Nam Trung Bộ và Tây Nguyên đối với bảo vệ chủ quyền biên giới đất liền, các đặc khu biển đảo và an ninh khu vực."
+                                         },
+                                         {
+                                             "number":  17,
+                                             "title":  "Phát triển kinh tế – xã hội ở Đông Nam Bộ",
+                                             "page":  142,
+                                             "type":  "theory",
+                                             "status":  "ready",
+                                             "regionId":  "dnb",
+                                             "mapRegionCode":  "dnb",
+                                             "photo":  "../assets/images/regions/1-goc-thanh-pho-hcm.jpg",
+                                             "photoAlt":  "Không gian đô thị hiện đại Thành phố Hồ Chí Minh thuộc Đông Nam Bộ",
+                                             "source":  "Nguồn: SGK Địa lí 12, tr.142",
+                                             "objectives":  [
+                                                                "Trình bày được vị trí địa lí, phạm vi 3 tỉnh/thành (TP. Hồ Chí Minh, Đồng Nai, Tây Ninh) và vai trò đầu tàu kinh tế của cả nước.",
+                                                                "Phân tích được thế mạnh về công nghiệp, dịch vụ, đô thị hoá, cây công nghiệp lâu năm và khai thác dầu khí thềm lục địa.",
+                                                                "Nêu được các vấn đề về hạ tầng, môi trường và định hướng phát triển bền vững của vùng."
+                                                            ],
+                                             "mainPoints":  [
+                                                                "Gồm 3 đơn vị cấp tỉnh (TP. Hồ Chí Minh, Đồng Nai, Tây Ninh), giáp Cam-pu-chia, Biển Đông (có quần đảo Côn Sơn) và là đầu mối giao thông đối nội – đối ngoại lớn nhất phía Nam.",
+                                                                "Địa hình bán bình nguyên bằng phẳng, đất xám và đất đỏ bazan màu mỡ, khí hậu cận xích đạo nóng ẩm quanh năm thuận lợi cho sản xuất và xây dựng hạ tầng.",
+                                                                "Năm 2024, vùng rộng hơn 28.000 km², dân số gần 21 triệu người (20,7% cả nước), mật độ 749 người/km² và tỉ lệ đô thị hoá đạt 62,8% — cao nhất cả nước.",
+                                                                "Là trung tâm công nghiệp, tài chính, thương mại, logistics và khoa học – công nghệ hàng đầu, thu hút vốn đầu tư nước ngoài và lao động chuyên môn cao lớn nhất cả nước.",
+                                                                "Phát triển mạnh nông nghiệp công nghệ cao (cao su, điều, hồ tiêu, cây ăn quả) song song với yêu cầu giải quyết áp lực giao thông, nhà ở và bảo vệ môi trường đô thị."
+                                                            ],
+                                             "keywords":  [
+                                                              "Đầu tàu kinh tế",
+                                                              "Đô thị hoá 62,8%",
+                                                              "Công nghiệp – dịch vụ",
+                                                              "Bán bình nguyên",
+                                                              "TP. Hồ Chí Minh"
+                                                          ]
+                                         },
+                                         {
+                                             "number":  18,
+                                             "title":  "Sử dụng hợp lí tự nhiên để phát triển kinh tế ở Đồng bằng sông Cửu Long",
+                                             "page":  153,
+                                             "type":  "theory",
+                                             "status":  "ready",
+                                             "regionId":  "dbscl",
+                                             "mapRegionCode":  "dbscl",
+                                             "photo":  "../assets/images/regions/canh-dong-lua-tom-1780029866771703231720.webp",
+                                             "photoAlt":  "Mô hình canh tác lúa – tôm tại Đồng bằng sông Cửu Long",
+                                             "source":  "Nguồn: SGK Địa lí 12, tr.153",
+                                             "objectives":  [
+                                                                "Trình bày được vị trí địa lí, phạm vi 5 tỉnh/thành và đặc điểm tự nhiên (đất, sông ngòi, khí hậu, sinh vật) của Đồng bằng sông Cửu Long.",
+                                                                "Giải thích được sự cần thiết phải sử dụng hợp lí tự nhiên và cải tạo đất phèn, đất mặn thích ứng với biến đổi khí hậu.",
+                                                                "Nêu được vị thế hàng đầu cả nước về sản xuất lương thực, cây ăn quả và thuỷ sản."
+                                                            ],
+                                             "mainPoints":  [
+                                                                "Gồm 5 tỉnh/thành (Cần Thơ, Vĩnh Long, Đồng Tháp, An Giang, Cà Mau), giáp Cam-pu-chia và ba mặt giáp biển, có mạng lưới sông Tiền, sông Hậu và kênh rạch chằng chịt.",
+                                                                "Địa hình thấp và bằng phẳng, quỹ đất gồm đất phù sa ngọt, đất phèn và đất mặn ven biển; khí hậu cận xích đạo nóng ẩm, nguồn nước dồi dào nhưng có mùa khô sâu.",
+                                                                "Năm 2024, diện tích khoảng 36.400 km², dân số 15,8 triệu người (15,6% cả nước), mật độ 434 người/km², tỉ lệ đô thị hoá 28,6% và tỉ lệ tăng dân số 0,46% — thấp nhất cả nước.",
+                                                                "Giữ vai trò vùng trọng điểm lương thực, thực phẩm, cây ăn quả nhiệt đới và nuôi trồng – đánh bắt thuỷ sản lớn nhất cả nước.",
+                                                                "Định hướng phát triển bền vững tập trung vào quản lí tài nguyên nước, chuyển đổi cơ cấu mùa vụ (mô hình lúa – tôm), bảo vệ rừng ngập mặn và thích ứng với xâm nhập mặn, nước biển dâng."
+                                                            ],
+                                             "keywords":  [
+                                                              "Châu thổ Cửu Long",
+                                                              "Đất phèn – đất mặn",
+                                                              "Lương thực – thuỷ sản",
+                                                              "Xâm nhập mặn",
+                                                              "Thích ứng khí hậu"
+                                                          ]
+                                         },
+                                         {
+                                             "number":  19,
+                                             "title":  "Thực hành: Viết báo cáo về biến đổi khí hậu ở Đồng bằng sông Cửu Long",
+                                             "page":  162,
+                                             "type":  "practice",
+                                             "status":  "ready",
+                                             "source":  "Nguồn: SGK Địa lí 12, tr.162",
+                                             "objectives":  [
+                                                                "Thu thập tư liệu về tác động của biến đổi khí hậu đến tự nhiên, kinh tế và đời sống dân cư ở Đồng bằng sông Cửu Long.",
+                                                                "Đề xuất được các nhóm giải pháp giảm nhẹ và thích ứng với biến đổi khí hậu tại vùng."
+                                                            ],
+                                             "task":  "Xây dựng báo cáo ngắn gồm 2 phần: (1) Ảnh hưởng của biến đổi khí hậu (hạn hán, xâm nhập mặn, sạt lở, nước biển dâng) đến tự nhiên, sản xuất và sinh hoạt; (2) Giải pháp giảm nhẹ và thích ứng ở Đồng bằng sông Cửu Long."
+                                         },
+                                         {
+                                             "number":  20,
+                                             "title":  "Phát triển kinh tế và đảm bảo quốc phòng, an ninh ở Biển Đông và các đảo, quần đảo",
+                                             "page":  163,
+                                             "type":  "theory",
+                                             "status":  "ready",
+                                             "source":  "Nguồn: SGK Địa lí 12, tr.163",
+                                             "objectives":  [
+                                                                "Trình bày được khái quát Biển Đông, phạm vi vùng biển, 13 đặc khu biển đảo (năm 2025) cùng hai quần đảo Hoàng Sa và Trường Sa.",
+                                                                "Chứng minh được sự giàu có của tài nguyên biển, đảo (sinh vật, khoáng sản, du lịch, năng lượng gió, hàng hải).",
+                                                                "Hiểu hướng khai thác tổng hợp kinh tế biển gắn với bảo vệ môi trường và chủ quyền biển đảo."
+                                                            ],
+                                             "mainPoints":  [
+                                                                "Biển Đông rộng 3,447 triệu km² (lớn thứ ba thế giới); vùng biển Việt Nam rộng khoảng 1 triệu km², đường bờ biển dài khoảng 3.260 km qua 21 tỉnh/thành có biển (năm 2025).",
+                                                                "Vùng biển nước ta gồm nội thuỷ, lãnh hải, vùng tiếp giáp lãnh hải, vùng đặc quyền kinh tế và thềm lục địa, với hàng nghìn đảo cùng quần đảo Hoàng Sa (TP. Đà Nẵng) và quần đảo Trường Sa (tỉnh Khánh Hòa).",
+                                                                "Đến năm 2025, nước ta tổ chức 13 đặc khu biển, đảo có ý nghĩa chiến lược cả về phát triển kinh tế – xã hội lẫn quốc phòng, an ninh.",
+                                                                "Tài nguyên biển đa dạng: hơn 2.000 loài cá (trữ lượng hải sản khoảng 4 triệu tấn), dầu khí thềm lục địa ước khoảng 10 tỉ tấn dầu quy đổi, nhiều bãi tắm – di sản (Hạ Long – Cát Bà) và tiềm năng điện gió ngoài khơi.",
+                                                                "Phát triển tổng hợp 4 nhóm ngành kinh tế biển (du lịch biển, giao thông vận tải biển, khai thác – nuôi trồng hải sản, khai thác khoáng sản \u0026 năng lượng) đi đôi với bảo vệ môi trường và khẳng định chủ quyền."
+                                                            ],
+                                             "keywords":  [
+                                                              "Biển Đông",
+                                                              "Hoàng Sa – Trường Sa",
+                                                              "13 đặc khu (2025)",
+                                                              "Khai thác tổng hợp",
+                                                              "Chủ quyền biển đảo"
+                                                          ]
+                                         },
+                                         {
+                                             "number":  21,
+                                             "title":  "Thực hành: Viết báo cáo tuyên truyền về bảo vệ chủ quyền biển, đảo của Việt Nam",
+                                             "page":  171,
+                                             "type":  "practice",
+                                             "status":  "ready",
+                                             "source":  "Nguồn: SGK Địa lí 12, tr.171",
+                                             "objectives":  [
+                                                                "Củng cố kiến thức về chủ quyền vùng biển, quần đảo Hoàng Sa và Trường Sa của Việt Nam.",
+                                                                "Biết trình bày nội dung tuyên truyền ngắn gọn, chính xác, có trách nhiệm công dân về bảo vệ biển, đảo."
+                                                            ],
+                                             "task":  "Soạn một bài báo cáo / thông điệp tuyên truyền ngắn nêu rõ tầm quan trọng của Biển Đông, chủ quyền hợp pháp đối với quần đảo Hoàng Sa và Trường Sa, và trách nhiệm của học sinh trong bảo vệ môi trường, chủ quyền biển đảo."
+                                         }
+                                     ]
+                     }
+                 ]
 }

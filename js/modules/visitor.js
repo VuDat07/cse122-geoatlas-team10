@@ -9,14 +9,12 @@
   /* Phần trình bày của thẻ vùng: ảnh, lược đồ vị trí, tông màu và nhãn chuyên đề.
      Tên và mô tả vẫn lấy từ GeoStore, tra theo region.code. */
   const REGION_PRESENTATION = {
-    'tay-nguyen': {
-      photo: '../assets/images/regions/cay-ca-phe-trong-tren-dat-do-bazan.jpg',
-      photoAlt: 'Cây cà phê trồng trên đất đỏ bazan ở Tây Nguyên',
-      photoPosition: '50% 55%',
-      locator: '../assets/images/vn-focus-tn.svg',
-      locatorAlt: 'Vị trí Tây Nguyên trên lược đồ Việt Nam',
-      tone: 'var(--r-tn)',
-      chips: ['Đất đỏ bazan', 'Cà phê', 'Cao nguyên xếp tầng']
+    'tdmnpb': {
+      photo: '../assets/images/regions/hoang-su-phi-tdmnpb.jpg',
+      photoAlt: 'Ruộng bậc thang Hoàng Su Phì ở Trung du và miền núi phía Bắc',
+      photoPosition: '50% 50%',
+      tone: 'var(--r-tdmnpb)',
+      chips: ['Đồi núi cao', 'Thủy điện', 'Khoáng sản']
     },
     'dbsh': {
       photo: '../assets/images/regions/dong-bang-bac-bo-1536x102420250313101227.jpg',
@@ -26,6 +24,36 @@
       locatorAlt: 'Vị trí đồng bằng sông Hồng trên lược đồ Việt Nam',
       tone: 'var(--r-dbsh)',
       chips: ['Đất phù sa', 'Lúa nước', 'Hệ thống đê']
+    },
+    'btb': {
+      photo: '../assets/images/regions/phong-nha-ke-bang-bac-trung-bo.jpg',
+      photoAlt: 'Cảnh quan Phong Nha - Kẻ Bàng ở Bắc Trung Bộ',
+      photoPosition: '50% 48%',
+      tone: 'var(--r-btb)',
+      chips: ['Địa hình hẹp ngang', 'Hang động đá vôi', 'Kinh tế biển']
+    },
+    'dhntb': {
+      photo: '../assets/images/regions/ganh-da-dia-duyen-hai-nam-trung-bo.jpg',
+      photoAlt: 'Gành Đá Đĩa ở Duyên hải Nam Trung Bộ',
+      photoPosition: '50% 50%',
+      tone: 'var(--r-dhntb)',
+      chips: ['Vũng vịnh sâu', 'Đánh bắt xa bờ', 'Du lịch biển']
+    },
+    'tay-nguyen': {
+      photo: '../assets/images/regions/cay-ca-phe-trong-tren-dat-do-bazan.jpg',
+      photoAlt: 'Cây cà phê trồng trên đất đỏ bazan ở Tây Nguyên',
+      photoPosition: '50% 55%',
+      locator: '../assets/images/vn-focus-tn.svg',
+      locatorAlt: 'Vị trí Tây Nguyên trên lược đồ Việt Nam',
+      tone: 'var(--r-tn)',
+      chips: ['Đất đỏ bazan', 'Cà phê', 'Cao nguyên xếp tầng']
+    },
+    'dnb': {
+      photo: '../assets/images/regions/1-goc-thanh-pho-hcm.jpg',
+      photoAlt: 'Đô thị Thành phố Hồ Chí Minh ở Đông Nam Bộ',
+      photoPosition: '50% 48%',
+      tone: 'var(--r-dnb)',
+      chips: ['Công nghiệp hiện đại', 'Đô thị hóa cao', 'Dịch vụ']
     },
     'dbscl': {
       photo: '../assets/images/regions/canh-dong-lua-tom-1780029866771703231720.webp',

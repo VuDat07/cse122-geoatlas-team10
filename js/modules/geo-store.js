@@ -295,7 +295,7 @@
     return 'student-dashboard.html';
   }
 
-  function getCurrentUser() {
+  function getAuthenticatedUser() {
     try {
       const raw = localStorage.getItem(CURRENT_USER_KEY);
       if (raw) {
@@ -303,6 +303,12 @@
         if (parsed && parsed.email) return parsed;
       }
     } catch (e) {}
+    return null;
+  }
+
+  function getCurrentUser() {
+    const authUser = getAuthenticatedUser();
+    if (authUser) return authUser;
     const store = getStore();
     return store.profile || SEED_USERS[0];
   }
@@ -450,6 +456,7 @@
   };
 
   window.GeoAuth = {
+    getAuthenticatedUser: getAuthenticatedUser,
     getCurrentUser: getCurrentUser,
     setCurrentUser: setCurrentUser,
     loadUsers: loadUsers,
