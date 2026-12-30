@@ -396,7 +396,13 @@
         });
       }
 
+      const quizLink = document.createElement('a');
+      quizLink.className = 'btn btn-primary';
+      quizLink.href = 'student-quiz.html?chapter=' + encodeURIComponent(ch.id);
+      quizLink.textContent = 'Làm Quiz Chương ' + ch.number + ' →';
+
       navRow.appendChild(prevBtn);
+      navRow.appendChild(quizLink);
       navRow.appendChild(nextBtn);
       readerEl.appendChild(navRow);
     }
@@ -423,6 +429,20 @@
         if (!curriculum || !Array.isArray(curriculum.chapters) || curriculum.chapters.length === 0) {
           showEmpty('Chưa có chương bài học nào trong giáo trình.');
           return;
+        }
+
+        // Hỗ trợ mở thẳng đúng Chương & Bài khi điều hướng từ trang Quiz
+        const urlParams = new URLSearchParams(window.location.search);
+        const qChapter = urlParams.get('chapter');
+        const qLesson = parseInt(urlParams.get('lesson'), 10);
+        if (qChapter && curriculum.chapters.some(function (c) { return c.id === qChapter; })) {
+          activeChapterId = qChapter;
+          const targetCh = curriculum.chapters.find(function (c) { return c.id === qChapter; });
+          if (qLesson && targetCh && (targetCh.lessons || []).some(function (l) { return l.number === qLesson; })) {
+            activeLessonNumber = qLesson;
+          } else if (targetCh && targetCh.lessons && targetCh.lessons.length > 0) {
+            activeLessonNumber = targetCh.lessons[0].number;
+          }
         }
 
         if (stateEl) stateEl.innerHTML = '';

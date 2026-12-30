@@ -12,21 +12,21 @@
       id: 'ch1',
       title: 'Chương 1: Địa lí tự nhiên (Bài 1 – 6)',
       quizItems: [
-        { id: 'quiz-ch1', kind: 'quiz', topic: 'bien-dao', title: 'Quiz Chương 1: Vị trí địa lí, phạm vi lãnh thổ & Biển Đông', dueDate: '2026-12-30', quizHref: 'student-quiz.html' }
+        { id: 'quiz-ch1', kind: 'quiz', topic: 'ch1', title: 'Quiz Chương 1: Vị trí địa lí, thiên nhiên & tài nguyên', dueDate: '2026-12-30', quizHref: 'student-quiz.html?chapter=ch1' }
       ]
     },
     {
       id: 'ch2',
       title: 'Chương 2: Địa lí dân cư (Bài 7 – 10)',
       quizItems: [
-        { id: 'quiz-ch2', kind: 'quiz', topic: 'dbsh', title: 'Quiz Chương 2: Dân số, mật độ & đô thị hoá Việt Nam', dueDate: '2026-12-30', quizHref: 'student-quiz.html' }
+        { id: 'quiz-ch2', kind: 'quiz', topic: 'ch2', title: 'Quiz Chương 2: Dân số, lao động & đô thị hoá', dueDate: '2026-12-30', quizHref: 'student-quiz.html?chapter=ch2' }
       ]
     },
     {
       id: 'ch3',
       title: 'Chương 3: Địa lí các vùng kinh tế – xã hội (Bài 11 – 21)',
       quizItems: [
-        { id: 'quiz-ch3', kind: 'quiz', topic: 'all', title: 'Quiz tổng hợp Chương 3: Các vùng địa lí & Hoàng Sa – Trường Sa', dueDate: '2026-12-31', quizHref: 'student-quiz.html' }
+        { id: 'quiz-ch3', kind: 'quiz', topic: 'ch3', title: 'Quiz Chương 3: Các vùng kinh tế – xã hội & Biển Đông', dueDate: '2026-12-31', quizHref: 'student-quiz.html?chapter=ch3' }
       ]
     }
   ];

@@ -17,27 +17,26 @@
   <main class="stu-main">
     <div class="stu-page-head">
       <div>
-        <p class="ui-eyebrow">Địa lí 10–12 · Luyện tập trực quan</p>
-        <h1>Quiz ôn tập Địa lí kèm bản đồ &amp; hình ảnh</h1>
-        <p class="stu-page-head__sub">Chọn chủ đề hoặc vùng địa lí muốn ôn tập, kiểm tra đáp án có giải thích ngay, xem thống kê theo từng vùng và làm lại các câu sai.</p>
+        <p class="ui-eyebrow">Giáo trình Địa lí 12 · Luyện tập theo chương</p>
+        <h1>Quiz ôn tập Địa lí theo Giáo trình</h1>
+        <p class="stu-page-head__sub">Bộ câu hỏi gắn trực tiếp với từng chương và từng bài học trong Giáo trình Địa lí 12 (3 chương · 21 bài), có bản đồ/hình ảnh minh họa, giải thích ngay và liên kết đọc lại bài học.</p>
       </div>
     </div>
 
-    <section class="stu-filter-bar" aria-label="Chọn chủ đề Quiz">
+    <section class="stu-filter-bar" aria-label="Chọn chương ôn tập Quiz">
       <div class="form-group">
-        <label for="quiz-topic-filter">Chủ đề / Vùng địa lí</label>
+        <label for="quiz-topic-filter">Chương trong Giáo trình</label>
         <select id="quiz-topic-filter" class="form-control">
-          <option value="all">Tất cả chủ đề (10 câu)</option>
-          <option value="tay-nguyen">Tây Nguyên</option>
-          <option value="dbsh">Đồng bằng sông Hồng</option>
-          <option value="dbscl">Đồng bằng sông Cửu Long</option>
-          <option value="bien-dao">Biển đảo &amp; Lãnh thổ 2025</option>
+          <option value="all">Tất cả 3 chương (12 câu)</option>
+          <option value="ch1">Chương 1: Địa lí tự nhiên (Bài 1 – 6)</option>
+          <option value="ch2">Chương 2: Địa lí dân cư (Bài 7 – 10)</option>
+          <option value="ch3">Chương 3: Địa lí các vùng KT-XH (Bài 11 – 21)</option>
         </select>
       </div>
       <div class="form-group">
-        <label>Chế độ luyện tập</label>
+        <label>Liên kết Giáo trình</label>
         <div id="quiz-mode-status" style="min-height:42px; display:flex; align-items:center; font-size:0.875rem; color:var(--color-muted);">
-          Bộ câu hỏi soạn từ học liệu GeoAtlas &amp; dữ liệu hành chính 2025.
+          Bộ câu hỏi soạn trực tiếp từ 3 chương – 21 bài trong Giáo trình Địa lí 12 (SGK Kết nối tri thức 2026).
         </div>
       </div>
       <button type="button" id="btn-quiz-restart" class="btn btn-outline">Bắt đầu lại</button>
@@ -47,13 +46,18 @@
       <div>
         <section id="quiz-card" class="stu-panel" aria-live="polite">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
-            <span id="quiz-progress" class="stu-badge stu-badge--success">Câu 1 / 10</span>
-            <span id="quiz-topic-badge" class="stu-badge">Tây Nguyên</span>
+            <span id="quiz-progress" class="stu-badge stu-badge--success">Câu 1 / 12</span>
+            <span id="quiz-topic-badge" class="stu-badge">Chương 1 · Bài 1</span>
             <span id="quiz-score-live" style="font-family:var(--ui-mono); font-size:0.875rem; font-weight:600; color:var(--color-primary);">Điểm: 0</span>
           </div>
 
           <div class="stu-quiz-progress-bar" aria-hidden="true">
             <div id="quiz-progress-fill" class="stu-quiz-progress-fill"></div>
+          </div>
+
+          <div id="quiz-lesson-bar" style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px; font-size:0.8125rem; color:var(--color-muted);">
+            <span id="quiz-lesson-ref">Nguồn bài học: Giáo trình Địa lí 12</span>
+            <a id="quiz-lesson-link" class="ui-link" href="student-dashboard.html#giao-trinh" style="font-size:0.8125rem;">Xem lại bài trong Giáo trình →</a>
           </div>
 
           <h2 id="quiz-question-text" style="margin:0 0 8px; font-size:1.25rem;">Đang tải câu hỏi...</h2>
@@ -80,7 +84,7 @@
           <p class="ui-eyebrow">Kết quả lượt ôn tập</p>
           <h2>Hoàn thành Quiz ôn tập!</h2>
           <p id="quiz-final-text" style="font-family:var(--ui-display); font-style:italic; font-size:1.5rem; font-weight:700; color:var(--color-primary); margin:8px 0 16px;"></p>
-          <p class="ui-eyebrow" style="text-align:left; margin-top:16px;">Thống kê theo vùng / chủ đề</p>
+          <p class="ui-eyebrow" style="text-align:left; margin-top:16px;">Thống kê theo chương Giáo trình</p>
           <ul id="quiz-region-breakdown" class="stu-breakdown-list"></ul>
           <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:16px;">
             <button type="button" id="btn-quiz-retry-wrong" class="btn btn-primary hidden">Làm lại câu sai</button>
@@ -101,7 +105,7 @@
   <footer class="site-footer">
     <div class="ui-shell site-footer__inner">
       <p class="site-footer__course">GeoAtlas · Học phần Phát triển ứng dụng Web cơ bản (CSE122) · Vũ Đức Lợi (2551271177)</p>
-      <p class="site-footer__course">Nguồn câu hỏi: Học liệu GeoAtlas &amp; Nguyễn Duy Liêm (Free-GIS-Data, 2025)</p>
+      <p class="site-footer__course">Nguồn câu hỏi: Giáo trình Địa lí 12 — SGK Kết nối tri thức (tái bản 2026)</p>
     </div>
   </footer>
 
@@ -110,6 +114,6 @@
   <script src="../js/modules/geo-store.js?v=2"></script>
   <script src="../js/modules/student-nav.js?v=5"></script>
   <script src="../js/modules/vn-map.js?v=2"></script>
-  <script src="../js/modules/student-quiz.js?v=2"></script>
+  <script src="../js/modules/student-quiz.js?v=4"></script>
 </body>
 </html>
