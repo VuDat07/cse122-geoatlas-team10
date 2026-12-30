@@ -29,8 +29,8 @@
     let curriculum = null;
     let regionsById = {};
     let regionsSource = '';
-    let activeChapterId = 'ch4';
-    let activeLessonNumber = 24;
+    let activeChapterId = 'ch3';
+    let activeLessonNumber = 11;
 
     function showLoading() {
       if (workspaceEl) workspaceEl.classList.add('hidden');
@@ -280,7 +280,7 @@
         pendingBox.style.marginTop = '16px';
         pendingBox.innerHTML =
           '<p style="margin:0 0 8px; font-weight:600; color:var(--color-text);">Nội dung tóm tắt Chương ' + ch.number + ' đang được biên soạn.</p>' +
-          '<p style="margin:0; font-size:0.875rem; color:var(--color-muted);">Hiện tại <strong>Chương 4 (Bài 24 – 34: Địa lí các vùng kinh tế - xã hội &amp; Biển Đông)</strong> đã hoàn thiện đầy đủ theo SGK Địa lí 12 (tái bản 2026). Bạn có thể chuyển sang Chương 4 để đọc ngay.</p>';
+          '<p style="margin:0; font-size:0.875rem; color:var(--color-muted);">Hiện tại <strong>Chương 3 (Bài 11 – 21: Địa lí các vùng kinh tế - xã hội &amp; Biển Đông)</strong> đã hoàn thiện đầy đủ theo SGK Địa lí 12 (tái bản 2026). Bạn có thể chuyển sang Chương 3 để đọc ngay.</p>';
         readerEl.appendChild(pendingBox);
       } else {
         if (lesson.photo) {
