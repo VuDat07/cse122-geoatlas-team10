@@ -11,13 +11,22 @@
     const header = document.getElementById('stu-topbar');
     if (!header) return;
 
+    // Bắt buộc đăng nhập trước khi vào không gian Học sinh
+    const currentUser = window.GeoAuth ? window.GeoAuth.getCurrentUser() : null;
+    if (!currentUser) {
+      window.location.replace('register.html?tab=login');
+      return;
+    }
+    if (currentUser.role && currentUser.role !== 'student') {
+      const target = window.GeoAuth && window.GeoAuth.getDefaultRedirect
+        ? window.GeoAuth.getDefaultRedirect(currentUser.role)
+        : 'register.html?tab=login';
+      window.location.replace(target);
+      return;
+    }
+
     const store = window.GeoStore ? window.GeoStore.getStore() : null;
-    const profile = (window.GeoAuth && window.GeoAuth.getCurrentUser()) || (store && store.profile) || {
-      name: 'Vũ Đức Lợi',
-      mssv: '2551271177',
-      email: 'vuducloi@geoatlas.edu.vn',
-      className: '12A3'
-    };
+    const profile = currentUser;
     const notifications = (store && Array.isArray(store.notifications)) ? store.notifications : [];
     const unreadCount = notifications.filter(function (n) { return !n.read; }).length;
 
@@ -242,7 +251,7 @@
       } else if (kind === 'profile') {
         openModal('Hồ sơ cá nhân', function (body) {
           const cur = window.GeoStore.getStore();
-          const p = cur.profile;
+          const p = (window.GeoAuth && window.GeoAuth.getCurrentUser()) || cur.profile;
           const dl = document.createElement('dl');
           dl.className = 'stu-profile-dl';
           [

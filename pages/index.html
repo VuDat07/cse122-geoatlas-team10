@@ -32,7 +32,7 @@
         </ul>
       </nav>
       <div class="topbar-actions">
-        <a class="btn btn-outline" href="register.html">Đăng nhập</a>
+        <a class="btn btn-outline" href="register.html?tab=login">Đăng nhập</a>
         <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Mở menu">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <path d="M4 6h16M4 12h16M4 18h16"/>
@@ -67,7 +67,7 @@
               <span>Xem bản đồ mẫu</span>
               <span aria-hidden="true">→</span>
             </a>
-            <a class="home-link-quiet" href="register.html">Đăng nhập học sinh</a>
+            <a class="home-link-quiet" href="register.html?tab=login">Đăng nhập học sinh</a>
           </div>
         </div>
 
@@ -140,13 +140,13 @@
       </div>
     </section>
 
-    <!-- 4. Pinned scroll: 3 regions rendered from GeoStore -->
+    <!-- 4. Pinned scroll: 7 regions rendered from GeoStore -->
     <section class="home-section home-section--white home-regions" id="home-regions-section" aria-labelledby="regions-heading">
       <div class="home-regions__track" id="home-regions-track">
         <div class="home-regions__sticky">
           <div class="home-shell home-regions__header">
             <div>
-              <p class="home-eyebrow">Ba vùng trọng điểm</p>
+              <p class="home-eyebrow">Bảy vùng trọng điểm</p>
               <h2 id="regions-heading" class="home-section__title">Vùng địa lí nổi bật</h2>
             </div>
             <p class="home-regions__hint" aria-hidden="true">Cuộn để chuyển từng vùng</p>
@@ -212,7 +212,7 @@
         </div>
         <div class="cta-band__actions">
           <a class="btn btn-primary" href="register.html">Đăng ký</a>
-          <a class="btn btn-outline" href="register.html">Đăng nhập</a>
+          <a class="btn btn-outline" href="register.html?tab=login">Đăng nhập</a>
         </div>
       </div>
     </section>
@@ -220,14 +220,8 @@
 
   <footer class="site-footer">
     <div class="home-shell site-footer__inner">
-      <p class="site-footer__course">Học phần Phát triển ứng dụng Web cơ bản (CSE122)</p>
-      <div class="role-switcher">
-        <label for="role-switcher-select">Chuyển vai trò:</label>
-        <select id="role-switcher-select" class="form-control">
-          <option value="index.html" selected>Khách (Visitor)</option>
-          <option value="student-dashboard.html">Học sinh (Student)</option>
-        </select>
-      </div>
+      <p class="site-footer__course">GeoAtlas · Học phần Phát triển ứng dụng Web cơ bản (CSE122) · Không gian Khách</p>
+      <a class="ui-link" href="register.html?tab=login">Đăng nhập hệ thống →</a>
     </div>
   </footer>
 
