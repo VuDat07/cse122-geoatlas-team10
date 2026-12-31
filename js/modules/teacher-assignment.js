@@ -6,12 +6,22 @@
 (function () {
   'use strict';
 
+  const CHAPTER_GROUPS = [
+    { id: 'ch1', title: 'Chương 1: Địa lí tự nhiên (Bài 1 – 6)' },
+    { id: 'ch2', title: 'Chương 2: Địa lí dân cư (Bài 7 – 10)' },
+    { id: 'ch3', title: 'Chương 3: Địa lí các vùng kinh tế – xã hội (Bài 11 – 21)' }
+  ];
+
   const CHAPTER_LABELS = {
-    ch1: 'Chương 1: Địa lí tự nhiên',
-    ch2: 'Chương 2: Địa lí dân cư',
-    ch3: 'Chương 3: Các ngành kinh tế',
-    ch4: 'Chương 4: Các vùng KT–XH'
+    ch1: 'Chương 1: Địa lí tự nhiên (Bài 1 – 6)',
+    ch2: 'Chương 2: Địa lí dân cư (Bài 7 – 10)',
+    ch3: 'Chương 3: Địa lí các vùng kinh tế – xã hội (Bài 11 – 21)'
   };
+
+  function normalizeChapterId(rawId) {
+    if (rawId === 'ch1' || rawId === 'ch2' || rawId === 'ch3') return rawId;
+    return 'ch3';
+  }
 
   function normalizeText(val) {
     return String(val === null || val === undefined ? '' : val)
@@ -43,6 +53,7 @@
     const assignForm = document.getElementById('assign-form');
 
     let selectedId = (store.assignments && store.assignments[0]) ? store.assignments[0].id : null;
+    const collapsedChapters = {};
 
     function switchTab(tabName) {
       document.querySelectorAll('[data-assign-tab]').forEach(function (btn) {
@@ -99,36 +110,70 @@
         return;
       }
 
-      filtered.forEach(function (a) {
-        const isSel = selectedId !== null && String(selectedId) === String(a.id);
-        const isGraded = a.status === 'Completed' && a.score !== null && a.score !== undefined;
-        const matchedSubs = subs.filter(function (s) { return String(s.assignmentId) === String(a.id); });
-        const chLabel = CHAPTER_LABELS[a.chapterId || 'ch4'] || CHAPTER_LABELS.ch4;
+      CHAPTER_GROUPS.forEach(function (ch) {
+        const itemsInChapter = filtered.filter(function (a) {
+          return normalizeChapterId(a.chapterId) === ch.id;
+        });
 
-        const card = document.createElement('div');
-        card.className = 'tea-item-card' + (isSel ? ' is-selected' : '');
-        card.innerHTML =
-          '<div class="tea-item-card__head">' +
-            '<div>' +
-              '<h3 class="tea-item-card__title">' + window.GeoUI.escapeHtml(a.title) + '</h3>' +
-              '<p class="tea-mono" style="margin:2px 0 0;">' + window.GeoUI.escapeHtml(chLabel) + ' · Hạn: ' + window.GeoUI.escapeHtml(a.dueDate || '--') + '</p>' +
-            '</div>' +
-            '<span class="stu-badge ' + (isGraded ? 'stu-badge--success' : 'stu-badge--pending') + '">' +
-              (isGraded ? ('Đã chấm · ' + formatScore(a.score)) : 'Chờ chấm') +
-            '</span>' +
-          '</div>' +
-          '<p class="tea-item-card__meta">' +
-            '<strong>Bài nộp:</strong> ' + matchedSubs.length + ' lượt' +
-            (a.feedback ? (' · <strong>Phản hồi:</strong> ' + window.GeoUI.escapeHtml(a.feedback)) : '') +
-          '</p>' +
-          '<div class="tea-item-card__foot">' +
-            '<button type="button" class="btn btn-secondary btn-sm" data-grade-assign="' + a.id + '">Chấm điểm</button>' +
-            '<div class="tea-actions-row">' +
-              '<button type="button" class="btn btn-outline btn-sm" data-edit-assign="' + a.id + '">Sửa đề</button>' +
-              '<button type="button" class="btn btn-danger-outline btn-sm" data-del-assign="' + a.id + '">Xóa</button>' +
-            '</div>' +
-          '</div>';
-        listEl.appendChild(card);
+        const group = document.createElement('section');
+        group.className = 'stu-ch-group' + (collapsedChapters[ch.id] ? ' is-collapsed' : '');
+
+        const headBtn = document.createElement('button');
+        headBtn.type = 'button';
+        headBtn.className = 'stu-ch-group__head';
+        headBtn.setAttribute('aria-expanded', String(!collapsedChapters[ch.id]));
+        headBtn.innerHTML =
+          '<span class="stu-ch-group__head-left">' +
+            '<span aria-hidden="true">' + (collapsedChapters[ch.id] ? '▸' : '▾') + '</span>' +
+            '<span>' + window.GeoUI.escapeHtml(ch.title) + '</span>' +
+          '</span>' +
+          '<span class="stu-ch-group__meta">' + itemsInChapter.length + ' bài</span>';
+        headBtn.addEventListener('click', function () {
+          collapsedChapters[ch.id] = !collapsedChapters[ch.id];
+          renderList();
+        });
+        group.appendChild(headBtn);
+
+        const bodyList = document.createElement('div');
+        bodyList.className = 'stu-ch-group__list';
+
+        if (itemsInChapter.length === 0) {
+          bodyList.innerHTML = '<div style="padding:12px 16px; font-size:0.8125rem; color:var(--color-muted);">Chưa có bài tập tự luận trong chương này.</div>';
+        } else {
+          itemsInChapter.forEach(function (a) {
+            const isSel = selectedId !== null && String(selectedId) === String(a.id);
+            const isGraded = a.status === 'Completed' && a.score !== null && a.score !== undefined;
+            const matchedSubs = subs.filter(function (s) { return String(s.assignmentId) === String(a.id); });
+
+            const card = document.createElement('div');
+            card.className = 'tea-item-card' + (isSel ? ' is-selected' : '');
+            card.style.borderLeft = isSel ? '3px solid var(--color-primary)' : '0';
+            card.style.borderRight = '0';
+            card.style.borderTop = '0';
+            card.innerHTML =
+              '<div class="tea-item-card__head">' +
+                '<div>' +
+                  '<h3 class="tea-item-card__title">' + window.GeoUI.escapeHtml(a.title) + '</h3>' +
+                  '<p class="tea-mono" style="margin:2px 0 0;">Hạn: ' + window.GeoUI.escapeHtml(a.dueDate || '--') + ' · ' + matchedSubs.length + ' lượt nộp</p>' +
+                '</div>' +
+                '<span class="stu-badge ' + (isGraded ? 'stu-badge--success' : 'stu-badge--pending') + '">' +
+                  (isGraded ? ('Đã chấm · ' + formatScore(a.score)) : 'Chờ chấm') +
+                '</span>' +
+              '</div>' +
+              (a.feedback ? ('<p class="tea-item-card__meta"><strong>Phản hồi:</strong> ' + window.GeoUI.escapeHtml(a.feedback) + '</p>') : '') +
+              '<div class="tea-item-card__foot">' +
+                '<button type="button" class="btn btn-secondary btn-sm" data-grade-assign="' + a.id + '">Chấm điểm</button>' +
+                '<div class="tea-actions-row">' +
+                  '<button type="button" class="btn btn-outline btn-sm" data-edit-assign="' + a.id + '">Sửa đề</button>' +
+                  '<button type="button" class="btn btn-danger-outline btn-sm" data-del-assign="' + a.id + '">Xóa</button>' +
+                '</div>' +
+              '</div>';
+            bodyList.appendChild(card);
+          });
+        }
+
+        group.appendChild(bodyList);
+        listEl.appendChild(group);
       });
     }
 
@@ -149,7 +194,7 @@
       document.getElementById('grade-assign-id').value = String(found.id);
       document.getElementById('grade-assign-title').textContent = found.title;
       document.getElementById('grade-assign-meta').textContent =
-        (CHAPTER_LABELS[found.chapterId || 'ch4'] || CHAPTER_LABELS.ch4) + ' · Hạn nộp: ' + (found.dueDate || '--');
+        CHAPTER_LABELS[normalizeChapterId(found.chapterId)] + ' · Hạn nộp: ' + (found.dueDate || '--');
       document.getElementById('grade-score').value = (found.score !== null && found.score !== undefined) ? String(found.score) : '';
       document.getElementById('grade-status').value = found.status === 'Completed' ? 'Completed' : 'Pending';
       document.getElementById('grade-feedback').value = found.feedback || '';
@@ -261,7 +306,7 @@
       switchTab('create');
       document.getElementById('assign-id').value = assign ? String(assign.id) : '';
       document.getElementById('assign-title').value = assign ? (assign.title || '') : '';
-      document.getElementById('assign-chapter').value = assign ? (assign.chapterId || 'ch4') : 'ch4';
+      document.getElementById('assign-chapter').value = assign ? normalizeChapterId(assign.chapterId) : 'ch3';
       document.getElementById('assign-due').value = assign ? (assign.dueDate || '2026-12-31') : '2026-12-31';
       document.getElementById('assign-desc').value = assign ? (assign.description || '') : '';
       document.getElementById('assign-form-heading').textContent = assign ? 'Chỉnh sửa đề bài tập' : 'Giao bài tập mới cho lớp';
@@ -274,7 +319,7 @@
 
       const idRaw = document.getElementById('assign-id').value.trim();
       const title = document.getElementById('assign-title').value.trim();
-      const chapterId = document.getElementById('assign-chapter').value || 'ch4';
+      const chapterId = normalizeChapterId(document.getElementById('assign-chapter').value);
       const dueDate = document.getElementById('assign-due').value.trim();
       const description = document.getElementById('assign-desc').value.trim();
 

@@ -122,7 +122,30 @@
       </div>
     </section>
 
-    <section class="stu-dash-grid">
+    <section id="giao-trinh" class="stu-panel sgk-curriculum" aria-labelledby="tea-curriculum-heading">
+      <div id="tea-curriculum-root">
+        <div class="sgk-curriculum__head">
+          <div>
+            <p class="ui-eyebrow" style="margin-bottom:4px;">SGK Địa lí 12 · Kết nối tri thức (Tái bản 2026)</p>
+            <h2 id="tea-curriculum-heading" class="stu-panel__title" style="margin:0;">Giáo trình Địa lí 12 (3 chương)</h2>
+            <p style="margin:6px 0 0; font-size:0.875rem; color:var(--color-muted);">Chọn chương, chọn bài để tra cứu mục tiêu, nội dung trọng tâm, từ khóa và số liệu 6 vùng – 34 tỉnh (năm 2024) đồng bộ với học sinh.</p>
+          </div>
+          <a class="ui-link" href="teacher-lesson-build.html">Soạn bài giảng →</a>
+        </div>
+
+        <div id="tea-curriculum-state"></div>
+
+        <div id="tea-curriculum-workspace" class="hidden">
+          <div id="tea-chapter-tabs" class="sgk-ch-tabs" role="tablist" aria-label="Chọn chương Địa lí 12"></div>
+          <div class="sgk-layout">
+            <nav id="tea-lesson-list" class="sgk-lesson-list" aria-label="Danh sách bài học trong chương"></nav>
+            <article id="tea-lesson-reader" class="sgk-reader" aria-live="polite"></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stu-dash-grid" style="margin-top:24px;">
       <div>
         <article class="stu-panel" aria-labelledby="tea-chart-title">
           <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap;">
@@ -219,6 +242,7 @@
   <script src="../js/main.js?v=2"></script>
   <script src="../js/modules/geo-store.js?v=3"></script>
   <script src="../js/modules/teacher-nav.js?v=1"></script>
+  <script src="../js/modules/teacher-curriculum.js?v=1"></script>
   <script src="../js/modules/teacher-dashboard.js?v=1"></script>
 </body>
 </html>

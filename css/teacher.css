@@ -260,17 +260,48 @@ body.ui-v2.page-teacher .tea-filter-bar-inline .form-control {
   min-height: 38px;
 }
 
+/* --- 3-Chapter SGK 12 Tabs (Scoped to Teacher) --- */
+body.ui-v2.page-teacher .sgk-ch-tabs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+body.ui-v2.page-teacher .sgk-ch-tab {
+  border-top: 0;
+}
+
 /* --- Responsive Breakpoints (1023px / 767px) --- */
 @media (max-width: 1023px) {
   body.ui-v2.page-teacher .tea-split-workspace {
     grid-template-columns: 1fr;
   }
+
+  body.ui-v2.page-teacher .sgk-ch-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  body.ui-v2.page-teacher .sgk-ch-tab:nth-child(2) {
+    border-right: 1px solid var(--color-border);
+  }
+
+  body.ui-v2.page-teacher .sgk-ch-tab:nth-child(3) {
+    border-top: 0;
+    border-right: 0;
+  }
 }
 
 @media (max-width: 767px) {
   body.ui-v2.page-teacher .tea-form-grid,
-  body.ui-v2.page-teacher .tea-check-grid {
+  body.ui-v2.page-teacher .tea-check-grid,
+  body.ui-v2.page-teacher .sgk-ch-tabs {
     grid-template-columns: 1fr;
+  }
+
+  body.ui-v2.page-teacher .sgk-ch-tab:nth-child(2) {
+    border-right: 0;
+  }
+
+  body.ui-v2.page-teacher .sgk-ch-tab:nth-child(3) {
+    border-top: 1px solid var(--color-border);
   }
 
   body.ui-v2.page-teacher .tea-filter-bar-inline .form-control {

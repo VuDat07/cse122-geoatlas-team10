@@ -6,6 +6,17 @@
 (function () {
   'use strict';
 
+  const CHAPTER_LABELS = {
+    ch1: 'Chương 1: Địa lí tự nhiên (Bài 1 – 6)',
+    ch2: 'Chương 2: Địa lí dân cư (Bài 7 – 10)',
+    ch3: 'Chương 3: Địa lí các vùng KT – XH (Bài 11 – 21)'
+  };
+
+  function normalizeChapterId(rawId) {
+    if (rawId === 'ch1' || rawId === 'ch2' || rawId === 'ch3') return rawId;
+    return 'ch3';
+  }
+
   function normalizeText(val) {
     return String(val === null || val === undefined ? '' : val)
       .normalize('NFD')
@@ -30,6 +41,7 @@
     const searchInput = document.getElementById('lesson-search');
     const formEl = document.getElementById('lesson-form');
     const regionSelect = document.getElementById('lesson-region');
+    const chapterSelect = document.getElementById('lesson-chapter');
     const placesChecksEl = document.getElementById('lesson-places-checks');
     const layersChecksEl = document.getElementById('lesson-layers-checks');
     const mapCanvas = document.getElementById('teacher-lesson-map');
@@ -153,7 +165,7 @@
           '<div class="tea-item-card__head">' +
             '<div>' +
               '<h3 class="tea-item-card__title">' + window.GeoUI.escapeHtml(ls.title) + '</h3>' +
-              '<p class="tea-mono" style="margin:2px 0 0;">Vùng: ' + window.GeoUI.escapeHtml(getRegionName(ls.regionCode)) + '</p>' +
+              '<p class="tea-mono" style="margin:2px 0 0;">' + window.GeoUI.escapeHtml(CHAPTER_LABELS[normalizeChapterId(ls.chapterId)]) + ' · Vùng: ' + window.GeoUI.escapeHtml(getRegionName(ls.regionCode)) + '</p>' +
             '</div>' +
             '<span class="stu-badge ' + (isPub ? 'stu-badge--success' : 'stu-badge--pending') + '">' +
               (isPub ? 'Đã xuất bản' : 'Bản nháp') +
@@ -181,6 +193,7 @@
       editingId = lesson ? lesson.id : null;
       document.getElementById('lesson-id').value = lesson ? String(lesson.id) : '';
       document.getElementById('lesson-title').value = lesson ? (lesson.title || '') : '';
+      if (chapterSelect) chapterSelect.value = lesson ? normalizeChapterId(lesson.chapterId) : 'ch3';
       regionSelect.value = lesson ? (lesson.regionCode || '') : '';
       document.getElementById('lesson-summary').value = lesson ? (lesson.summary || '') : '';
       document.getElementById('lesson-published').checked = lesson ? (lesson.completed !== false) : true;
@@ -196,6 +209,7 @@
 
       const idRaw = document.getElementById('lesson-id').value.trim();
       const title = document.getElementById('lesson-title').value.trim();
+      const chapterId = chapterSelect ? normalizeChapterId(chapterSelect.value) : 'ch3';
       const regionCode = regionSelect.value.trim();
       const summary = document.getElementById('lesson-summary').value.trim();
       const places = getCheckedValues('lesson-place');
@@ -225,6 +239,7 @@
         if (idx !== -1) {
           const updated = Object.assign({}, store.lessons[idx], {
             title: title,
+            chapterId: chapterId,
             regionCode: regionCode,
             summary: summary,
             places: places,
@@ -240,6 +255,7 @@
       } else {
         const newLesson = {
           id: Date.now(),
+          chapterId: chapterId,
           regionCode: regionCode,
           title: title,
           summary: summary,
