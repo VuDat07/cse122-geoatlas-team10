@@ -1,14 +1,10 @@
 /* ==========================================================================
    GeoAtlas (BTL-10 CSE122) — Entry Stylesheet (Tách module theo vai trò)
-   - base.css         : Biến màu :root, nền & ui-v2 dùng chung cả nhóm
-   - visitor.css      : Khu vực Khách vãng lai — Vũ Đức Lợi (SV1)
-   - shared-shell.css : Khung App Shell & component dùng chung 3 vai trò
-   - student.css      : Tính năng khu vực Học sinh — Vũ Đức Lợi (SV1)
-   - admin.css        : Khu vực Quản trị viên — Vũ Thành Đạt (SV3)
-   - teacher.css      : Khu vực Giáo viên — Hoàng Ngọc Quyền (SV2, nhúng riêng)
+   - base.css            : Biến màu :root, nền & ui-v2 dùng chung cả nhóm
+   - visitor-student.css : Khu vực Khách & Học sinh — Vũ Đức Lợi (SV1)
+   - admin.css           : Khu vực Quản trị viên — Vũ Thành Đạt (SV3)
+   - teacher.css         : Khu vực Giáo viên — Hoàng Ngọc Quyền (SV2, nhúng riêng)
    ========================================================================== */
 @import url('./base.css');
-@import url('./visitor.css');
-@import url('./shared-shell.css');
-@import url('./student.css');
+@import url('./visitor-student.css');
 @import url('./admin.css');
