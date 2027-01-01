@@ -69,7 +69,6 @@
                       '<span class="stu-dropdown__item-left">Thông báo</span>' +
                       '<span class="stu-badge-dot hidden" data-stu-unread></span>' +
                     '</button>' +
-                    '<a class="stu-dropdown__item" role="menuitem" href="student-dashboard.html"><span class="stu-dropdown__item-left">Lớp của tôi</span></a>' +
                     '<button type="button" class="stu-dropdown__item" role="menuitem" data-stu-modal="guide"><span class="stu-dropdown__item-left">Hướng dẫn sử dụng</span></button>' +
                   '</div>' +
                 '</li>' +
